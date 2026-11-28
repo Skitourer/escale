@@ -246,7 +246,8 @@ approved. An approval covers the proposed action only.
   manages development tools ([ADR 0001](docs/adr/0001-javascript-tooling.md)). Add
   dependencies with `npx npm@11 install` (npm 10 fails on vitest's peers).
 - `AGENTS.md` is not formatted by prettier, to stay identical to the shared template.
-- Docs are a single README for now; MkDocs comes when there is more than one page of docs.
+- No MkDocs yet: docs are the bilingual README, CONTRIBUTING, SECURITY and `docs/adr`;
+  MkDocs comes when guides grow beyond that. Screenshots: `npm run screenshot -- <code>`.
 
 ## Project specifics
 
