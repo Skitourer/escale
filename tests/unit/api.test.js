@@ -1,0 +1,132 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  ApiError,
+  geocodeUrl,
+  planUrl,
+  rankStations,
+  searchItineraries,
+  searchStations,
+} from "../../src/api.js";
+
+/** @typedef {import("../../src/types.js").GeocodeMatch} GeocodeMatch */
+
+afterEach(() => vi.unstubAllGlobals());
+
+describe("request URLs", () => {
+  it("builds the geocode request", () => {
+    const url = geocodeUrl("Alpha", "de");
+    expect(url.pathname).toBe("/api/v1/geocode");
+    expect(url.searchParams.get("text")).toBe("Alpha");
+    expect(url.searchParams.get("language")).toBe("de");
+  });
+
+  it("builds the plan request with train-only modes", () => {
+    const url = planUrl({
+      fromId: "a",
+      toId: "b",
+      departureMs: Date.parse("2026-12-08T07:00:00Z"),
+      options: { trainOnly: true, minTransfer: 15, maxTransfers: 4 },
+      language: "fr",
+    });
+    expect(url.pathname).toBe("/api/v5/plan");
+    expect(Object.fromEntries(url.searchParams)).toMatchObject({
+      fromPlace: "a",
+      toPlace: "b",
+      time: "2026-12-08T07:00:00.000Z",
+      maxTransfers: "4",
+      minTransferTime: "15",
+      transitModes: "RAIL,SUBWAY,TRAM,FERRY",
+    });
+  });
+
+  it("omits transit modes when coaches are allowed", () => {
+    const url = planUrl({
+      fromId: "a",
+      toId: "b",
+      departureMs: 0,
+      options: { trainOnly: false, minTransfer: 0, maxTransfers: 6 },
+      language: "fr",
+    });
+    expect(url.searchParams.has("transitModes")).toBe(false);
+  });
+});
+
+describe("rankStations", () => {
+  it("keeps stops only, rail first", () => {
+    /** @type {GeocodeMatch[]} */
+    const matches = [
+      {
+        type: "STOP",
+        id: "bus",
+        name: "Bus stop",
+        lat: 0,
+        lon: 0,
+        modes: ["BUS"],
+      },
+      { type: "ADDRESS", id: "street", name: "Street", lat: 0, lon: 0 },
+      {
+        type: "STOP",
+        id: "rail",
+        name: "Station",
+        lat: 0,
+        lon: 0,
+        modes: ["REGIONAL_RAIL"],
+      },
+    ];
+    expect(rankStations(matches).map((match) => match.id)).toEqual([
+      "rail",
+      "bus",
+    ]);
+  });
+});
+
+describe("searchItineraries", () => {
+  it("raises an ApiError with the HTTP status", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(new Response("", { status: 503 })),
+    );
+    const request = {
+      fromId: "a",
+      toId: "b",
+      departureMs: 0,
+      options: { trainOnly: true, minTransfer: 0, maxTransfers: 6 },
+      language: "fr",
+    };
+    await expect(searchItineraries(request)).rejects.toMatchObject({
+      status: 503,
+    });
+    await expect(searchItineraries(request)).rejects.toBeInstanceOf(ApiError);
+  });
+});
+
+describe("successful requests", () => {
+  it("returns ranked stations", async () => {
+    const body = [{ type: "STOP", id: "a", name: "Alpha", lat: 0, lon: 0 }];
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(body)));
+    await expect(searchStations("Alp", "fr")).resolves.toEqual(body);
+  });
+
+  it("returns cleaned itineraries and tolerates a missing list", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({})));
+    const request = {
+      fromId: "a",
+      toId: "b",
+      departureMs: 0,
+      options: { trainOnly: true, minTransfer: 0, maxTransfers: 6 },
+      language: "fr",
+    };
+    await expect(searchItineraries(request)).resolves.toEqual([]);
+  });
+
+  it("reports geocoding failures", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(new Response("", { status: 500 })),
+    );
+    await expect(searchStations("Alp", "fr")).rejects.toMatchObject({
+      operation: "geocode",
+      status: 500,
+    });
+  });
+});

@@ -1,11 +1,27 @@
-// Service worker minimal : garde l'interface disponible hors connexion.
-// Les horaires (api.transitous.org) et les tuiles de carte passent toujours par le réseau.
+// Minimal service worker: keeps the interface available offline.
+// Timetables (api.transitous.org) and map tiles always go through the network.
 // The WebWorker lib types `self` as a generic worker; this file runs as a service worker.
 const worker = /** @type {ServiceWorkerGlobalScope} */ (
   /** @type {unknown} */ (self)
 );
-const CACHE = "escale-v1";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
+const CACHE = "escale-v2";
+const SHELL = [
+  "./",
+  "./index.html",
+  "./styles.css",
+  "./manifest.webmanifest",
+  "./icon.svg",
+  "./src/api.js",
+  "./src/app.js",
+  "./src/dom.js",
+  "./src/format.js",
+  "./src/itinerary.js",
+  "./src/map.js",
+  "./src/share.js",
+  "./src/storage.js",
+  "./src/time.js",
+  "./src/types.js",
+];
 
 worker.addEventListener("install", (e) => {
   e.waitUntil(
@@ -32,7 +48,7 @@ worker.addEventListener("activate", (e) => {
 worker.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
-  // Réseau d'abord, cache en secours
+  // Network first, cache as a fallback.
   e.respondWith(
     fetch(e.request)
       .then((r) => {

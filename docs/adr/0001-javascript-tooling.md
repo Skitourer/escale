@@ -22,7 +22,8 @@ in strict mode, vitest, Playwright, and gitleaks in a pre-commit hook.
 ## Consequences
 
 - The inline script of `index.html` is not type-checked or unit-tested until it is split
-  into ES modules (roadmap v0.2, item 3); vitest passes with no tests until then.
+  into ES modules (roadmap v0.2, item 3); vitest passes with no tests until then. Done in
+  [ADR 0003](0003-es-modules.md).
 - npm 10 fails to resolve vitest's optional peers when adding packages; use
   `npx npm@11 install` to add dependencies. `npm ci` works with npm 10.
 

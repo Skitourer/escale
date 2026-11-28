@@ -1,6 +1,7 @@
 /** Playwright fixture that keeps tests offline: only the local server is reachable. */
 import { test as base } from "@playwright/test";
 import { readFile } from "node:fs/promises";
+import { geocodeResponse, planResponse } from "./fake-transitous.js";
 import { fileURLToPath } from "node:url";
 
 const leafletDist = fileURLToPath(
@@ -24,11 +25,19 @@ export const test = base.extend({
         });
       },
     );
-    // Everything else outside the local server (API, tiles, fonts) is blocked.
+    await page.route("https://api.transitous.org/api/**", async (route) => {
+      const url = new URL(route.request().url());
+      const body = url.pathname.endsWith("/plan")
+        ? planResponse(url)
+        : geocodeResponse();
+      await route.fulfill({ json: body });
+    });
+    // Everything else outside the local server (tiles, fonts) is blocked.
     await page.route(
       (url) =>
         !url.href.startsWith(baseURL ?? "") &&
-        url.hostname !== "cdnjs.cloudflare.com",
+        url.hostname !== "cdnjs.cloudflare.com" &&
+        url.hostname !== "api.transitous.org",
       (route) => route.abort(),
     );
     await use(page);
