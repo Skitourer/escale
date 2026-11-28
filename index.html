@@ -12,10 +12,19 @@
       content="Voyages en train à travers l'Europe, avec des étapes choisies."
       data-i18n-content="app.description"
     />
-    <meta name="theme-color" content="#0b4f78" />
+    <meta
+      name="theme-color"
+      content="#0b4f78"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0e141a"
+      media="(prefers-color-scheme: dark)"
+    />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="icon.svg" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
@@ -37,7 +46,54 @@
 
     <main id="panel">
       <header class="brand">
-        <h1>Esc<span>a</span>le</h1>
+        <h1>
+          <svg
+            class="mark"
+            viewBox="88 96 336 290"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <mask
+              id="mark-gaps"
+              maskUnits="userSpaceOnUse"
+              x="0"
+              y="0"
+              width="512"
+              height="512"
+            >
+              <rect width="512" height="512" fill="#fff" />
+              <circle cx="256" cy="340" r="56" fill="#000" />
+            </mask>
+            <mask
+              id="mark-crescent"
+              maskUnits="userSpaceOnUse"
+              x="0"
+              y="0"
+              width="512"
+              height="512"
+            >
+              <rect width="512" height="512" fill="#fff" />
+              <circle cx="292" cy="170" r="66" fill="#000" />
+            </mask>
+            <path
+              class="mark-line"
+              d="M118 340 H 394"
+              stroke-width="28"
+              stroke-linecap="round"
+              mask="url(#mark-gaps)"
+            />
+            <circle class="mark-station" cx="118" cy="340" r="30" />
+            <circle class="mark-station" cx="394" cy="340" r="30" />
+            <circle class="mark-stopover" cx="256" cy="340" r="40" />
+            <circle
+              class="mark-stopover"
+              cx="256"
+              cy="196"
+              r="84"
+              mask="url(#mark-crescent)"
+            /></svg
+          ><span class="wordmark">Esc<span>a</span>le</span>
+        </h1>
         <small data-i18n-html="app.tagline"
           >Trains en Europe<br />avec étapes choisies</small
         >

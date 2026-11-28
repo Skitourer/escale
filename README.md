@@ -1,3 +1,5 @@
+<img src="icon.svg" alt="" width="72" align="right">
+
 # Escale
 
 [Français](README.fr.md)
@@ -51,6 +53,7 @@ Without installing anything: `python3 -m http.server 8000`.
 
 - [Contributing](CONTRIBUTING.md), including translations.
 - [Security policy](SECURITY.md).
+- [Visual identity](docs/brand.md): mark, colours, icons (`npm run icons`).
 - Decisions: [tooling](docs/adr/0001-javascript-tooling.md),
   [continuous integration](docs/adr/0002-continuous-integration.md),
   [ES modules](docs/adr/0003-es-modules.md),
