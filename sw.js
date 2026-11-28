@@ -16,6 +16,7 @@ const SHELL = [
   "./src/dom.js",
   "./src/format.js",
   "./src/itinerary.js",
+  "./src/journey.js",
   "./src/map.js",
   "./src/share.js",
   "./src/storage.js",
