@@ -45,4 +45,4 @@ Settings → Pages → Deploy from branch → `main` / racine. L'appli est alors
 
 ## Licence
 
-MIT. Horaires © contributeurs Transitous et opérateurs ; carte © contributeurs OpenStreetMap.
+MIT. Développé avec l'aide de Claude (Anthropic). Horaires © contributeurs Transitous et opérateurs ; carte © contributeurs OpenStreetMap.
