@@ -1,0 +1,44 @@
+# Escale
+
+Planificateur de voyages en train à travers l'Europe, avec des étapes choisies : une nuit à Francfort, une pause de 4 h à Munich, etc.
+
+Application web installable sur téléphone (PWA), sans serveur : elle interroge directement l'API ouverte [Transitous](https://transitous.org) (moteur MOTIS, données GTFS/NeTEx des opérateurs européens).
+
+## Fonctions
+
+- Recherche de gares avec suggestions.
+- Étapes ajoutées **avant** la recherche (bouton « Ajouter une étape ») ou **après** (bouton « Étape ici » sur une gare de correspondance, un arrêt intermédiaire ou un point de la carte).
+- Pour chaque étape : nuit sur place (départ le lendemain à l'heure choisie), pause de 2 à 24 h, ou simple passage.
+- Recherche enchaînée tronçon par tronçon : changer de train sur un tronçon recalcule automatiquement la suite.
+- Alerte sur les longues attentes en gare (plus de 90 min).
+- Carte du parcours réel des trains, couleur par type de train.
+- Frise du voyage jour par jour.
+- Voyages enregistrés sur l'appareil et partage par lien.
+- Options : train uniquement, correspondance minimale, nombre maximal de correspondances.
+
+## Lancer en local
+
+```bash
+python3 -m http.server 8000
+# puis http://localhost:8000
+```
+
+## Publier sur GitHub Pages
+
+Settings → Pages → Deploy from branch → `main` / racine. L'appli est alors installable depuis le navigateur du téléphone (« Ajouter à l'écran d'accueil »).
+
+## Limites
+
+- Pas de prix ni de réservation : aucune source ouverte ne les fournit.
+- La couverture ferroviaire dépend des données publiées par chaque pays ; certains trains transfrontaliers peuvent manquer.
+- L'API Transitous est gratuite pour les projets open source non commerciaux, sur la base du meilleur effort ([conditions](https://transitous.org/api/)).
+
+## Pistes
+
+- Plusieurs options par étape (ex. « nuit à Munich ou à Berlin, la plus rapide »).
+- Liens directs vers la billetterie de chaque opérateur.
+- Gares favorites et préférences (trains de nuit, couchettes).
+
+## Licence
+
+MIT. Horaires © contributeurs Transitous et opérateurs ; carte © contributeurs OpenStreetMap.
