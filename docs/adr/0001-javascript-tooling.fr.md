@@ -25,7 +25,7 @@ Escale est une PWA statique, sans étape de build. `AGENTS.md` impose prettier,
 
 - Le script inline d'`index.html` n'est ni vérifié par TypeScript ni testé unitairement
   tant qu'il n'est pas découpé en modules ES (feuille de route v0.2, point 3) ; vitest
-  passe sans tests d'ici là.
+  passe sans tests d'ici là. Fait dans [ADR 0003](0003-es-modules.fr.md).
 - npm 10 échoue à résoudre les peers optionnels de vitest lors d'un ajout de paquet ;
   utiliser `npx npm@11 install` pour ajouter des dépendances. `npm ci` fonctionne avec
   npm 10.

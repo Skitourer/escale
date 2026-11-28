@@ -269,9 +269,13 @@ Playwright can use an existing Chromium through `CHROMIUM_EXECUTABLE_PATH` (`.en
 
 Published with GitHub Pages from `main` at https://skitourer.github.io/escale/.
 
-**Layout.** `index.html` (UI, styles and logic, to be split into ES modules) · `sw.js`
-(offline shell) · `manifest.webmanifest` · `icon.svg` · `scripts/serve.js` (local static
-server) · `tests/unit` (vitest) · `tests/e2e` (Playwright, offline) · `docs/adr`.
+**Layout.** `index.html` (markup) · `styles.css` · `src/` ES modules, no bundler
+([ADR 0003](docs/adr/0003-es-modules.md)): pure logic in `time.js`, `itinerary.js`,
+`share.js`, `api.js` (unit-tested, 80 % coverage floor); UI in `app.js`, `map.js`,
+`format.js`, `dom.js`, `storage.js`; JSDoc types in `types.js` · `sw.js` (offline shell;
+list new files in `SHELL` and bump `CACHE`) · `manifest.webmanifest` · `icon.svg` ·
+`scripts/serve.js` (local static server) · `tests/unit` (vitest) · `tests/e2e`
+(Playwright, offline, fake Transitous in `fake-transitous.js`) · `docs/adr`.
 
 **External services.** Transitous API: free for open-source, non-commercial use, best
 effort; keep requests user-triggered, no scraping (full dataset is downloadable).

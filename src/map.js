@@ -1,0 +1,133 @@
+/** Map of the journey (Leaflet, loaded as a global script from cdnjs). */
+
+import { escapeHtml } from "./dom.js";
+import { legLabel } from "./format.js";
+import { decodePolyline, modeFamily, transitLegs } from "./itinerary.js";
+
+/** @typedef {import("./types.js").Place} Place */
+/** @typedef {import("./types.js").StopPoint} StopPoint */
+/** @typedef {{ itineraries: import("./types.js").Itinerary[] | null, selected: number }} MapSegment */
+
+const EUROPE_CENTER = /** @type {[number, number]} */ ([48.5, 9]);
+
+/** @param {string} name */
+function cssVariable(name) {
+  return getComputedStyle(document.documentElement)
+    .getPropertyValue(name)
+    .trim();
+}
+
+function prefersDark() {
+  const theme = document.documentElement.dataset.theme;
+  return (
+    theme === "dark" ||
+    (theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)
+  );
+}
+
+/**
+ * @param {string} elementId
+ * @param {(stop: StopPoint, segmentIndex: number) => HTMLButtonElement} createStopoverButton
+ */
+export function createJourneyMap(elementId, createStopoverButton) {
+  const element = /** @type {HTMLElement} */ (
+    document.getElementById(elementId)
+  );
+  const map = L.map(element, {
+    zoomControl: true,
+    attributionControl: true,
+  }).setView(EUROPE_CENTER, 5);
+  // OpenStreetMap standard tiles; in dark mode a CSS filter inverts them (CARTO now needs a key).
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 18,
+    attribution:
+      '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  }).addTo(map);
+  const layer = L.layerGroup().addTo(map);
+
+  function applyTheme() {
+    element.classList.toggle("dark-tiles", prefersDark());
+  }
+  applyTheme();
+
+  /**
+   * @param {MapSegment[]} segments
+   * @param {(Place | null)[]} places
+   */
+  function render(segments, places) {
+    layer.clearLayers();
+    /** @type {[number, number][]} */
+    const bounds = [];
+    segments.forEach((segment, segmentIndex) => {
+      if (!segment || !segment.itineraries || segment.itineraries.length === 0)
+        return;
+      const itinerary = segment.itineraries[segment.selected];
+      itinerary.legs.forEach((leg) => {
+        /** @type {[number, number][]} */
+        const path = leg.legGeometry?.points
+          ? decodePolyline(leg.legGeometry.points, leg.legGeometry.precision)
+          : [
+              [leg.from.lat, leg.from.lon],
+              [leg.to.lat, leg.to.lon],
+            ];
+        if (path.length === 0) return;
+        const walking = leg.mode === "WALK";
+        const style = {
+          color: walking
+            ? cssVariable("--muted")
+            : cssVariable("--m-" + modeFamily(leg.mode)),
+          weight: walking ? 3 : 5,
+          opacity: 0.9,
+          ...(walking ? { dashArray: "4 6" } : {}),
+        };
+        L.polyline(path, style)
+          // Leaflet renders tooltip strings as HTML.
+          .bindTooltip(escapeHtml(legLabel(leg)), { sticky: true })
+          .addTo(layer);
+        bounds.push(...path);
+      });
+      // Transfer stations: a click offers to make them a stopover.
+      transitLegs(itinerary)
+        .slice(0, -1)
+        .forEach((leg) => {
+          const marker = L.marker([leg.to.lat, leg.to.lon], {
+            icon: L.divIcon({
+              className: "",
+              html: '<div class="map-xfer"></div>',
+              iconSize: [10, 10],
+              iconAnchor: [5, 5],
+            }),
+          }).addTo(layer);
+          const popup = document.createElement("div");
+          popup.innerHTML = `<b>${escapeHtml(leg.to.name)}</b><br><span style="color:var(--muted)">Correspondance</span><br>`;
+          const button = createStopoverButton(leg.to, segmentIndex);
+          button.textContent = "Passer la nuit ici";
+          button.addEventListener("click", () => map.closePopup());
+          popup.appendChild(button);
+          marker.bindPopup(popup);
+        });
+    });
+    places.forEach((place, index) => {
+      if (!place) return;
+      const isEnd = index === 0 || index === places.length - 1;
+      const label = isEnd ? (index === 0 ? "A" : "B") : String(index);
+      L.marker([place.lat, place.lon], {
+        icon: L.divIcon({
+          className: "",
+          html: `<div class="map-pin ${isEnd ? "end" : "stop"}">${label}</div>`,
+          iconSize: [26, 26],
+          iconAnchor: [13, 13],
+        }),
+        zIndexOffset: 1000,
+      })
+        .bindTooltip(escapeHtml(place.name))
+        .addTo(layer);
+      bounds.push([place.lat, place.lon]);
+    });
+    if (bounds.length > 1)
+      map.fitBounds(bounds, { padding: [24, 24], maxZoom: 9 });
+    else if (bounds.length === 1) map.setView(bounds[0], 8);
+  }
+
+  return { render, applyTheme };
+}

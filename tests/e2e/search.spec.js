@@ -1,0 +1,75 @@
+import { expect, test } from "./fixtures.js";
+
+test("search, add a night stopover at a transfer station, see the timeline", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Chercher les trains" }).click();
+
+  const firstSegment = page.locator(".seg").first();
+  await expect(firstSegment.locator(".it")).toHaveCount(2);
+  await expect(firstSegment.locator(".it.sel .chips")).toContainText("Fast");
+  await expect(page.locator("#frise")).toBeVisible();
+
+  await firstSegment
+    .locator(".it.sel .stopline")
+    .getByRole("button", { name: "Étape ici" })
+    .first()
+    .click();
+
+  await expect(page.locator(".seg")).toHaveCount(2);
+  await expect(page.getByLabel("Ville étape")).toHaveValue("Gamma Junction");
+  await expect(page.locator("#frise")).toContainText("Nuit");
+  await expect(page.locator("#frise")).toContainText("Gamma Junction");
+});
+
+test("station suggestions list rail stations only", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel("Gare de départ").fill("Alpha");
+  await expect(page.getByRole("option")).toHaveCount(1);
+  await page.getByRole("option", { name: /Alpha Central/ }).click();
+  await expect(page.getByLabel("Gare de départ")).toHaveValue("Alpha Central");
+});
+
+test("a shared link restores the journey", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Chercher les trains" }).click();
+  await expect(page.locator("#frise")).toBeVisible();
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.getByRole("button", { name: "Copier le lien" }).click();
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  expect(link).toContain("?v=");
+
+  await page.goto(new URL(link).pathname + new URL(link).search);
+  await expect(page.getByLabel("Gare d'arrivée")).toHaveValue(
+    "Warszawa Centralna",
+  );
+  await expect(page.locator(".seg .it")).toHaveCount(2);
+});
+
+test("a tampered share link is rejected without running its content", async ({
+  page,
+}) => {
+  /** @type {string[]} */
+  const dialogs = [];
+  page.on("dialog", async (dialog) => {
+    dialogs.push(dialog.message());
+    await dialog.dismiss();
+  });
+  const journey = {
+    v: 1,
+    points: [
+      { id: "a", name: "Alpha", lat: 45, lon: 5 },
+      { id: "s", name: "Stop", lat: 46, lon: 6 },
+      { id: "b", name: "Beta", lat: 47, lon: 7 },
+    ],
+    stays: [{ type: "nuit", dep: '"><img src=x onerror=alert(1)>' }],
+    date: "2026-12-08",
+    time: "07:00",
+  };
+  const encoded = Buffer.from(JSON.stringify(journey)).toString("base64url");
+  await page.goto("/?v=" + encoded);
+  await expect(page.locator("#status")).toContainText("illisible");
+  await expect(page.locator("img[src=x]")).toHaveCount(0);
+  expect(dialogs).toEqual([]);
+});

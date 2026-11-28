@@ -1,0 +1,91 @@
+/** Transitous (MOTIS 2) API client: https://transitous.org/api/ */
+
+import { cleanItineraries } from "./itinerary.js";
+
+const API_BASE = "https://api.transitous.org/api";
+const PLAN_PATH = "/v5/plan";
+const GEOCODE_PATH = "/v1/geocode";
+const MAX_SUGGESTIONS = 8;
+/** 36 hours: long enough for two night trains in one segment. */
+const MAX_TRAVEL_MINUTES = 2160;
+/** Rail and the urban modes needed to cross a city between two stations. */
+const TRAIN_ONLY_MODES = "RAIL,SUBWAY,TRAM,FERRY";
+
+/** Error with the HTTP status of a failed request. */
+export class ApiError extends Error {
+  /**
+   * @param {"geocode" | "plan"} operation
+   * @param {number} status
+   */
+  constructor(operation, status) {
+    super(`${operation} failed with HTTP ${status}`);
+    this.operation = operation;
+    this.status = status;
+  }
+}
+
+/**
+ * @param {string} text
+ * @param {string} language
+ */
+export function geocodeUrl(text, language) {
+  const url = new URL(API_BASE + GEOCODE_PATH);
+  url.searchParams.set("text", text);
+  url.searchParams.set("language", language);
+  return url;
+}
+
+/**
+ * @param {{ fromId: string, toId: string, departureMs: number, options: import("./types.js").SearchOptions, language: string }} request
+ */
+export function planUrl({ fromId, toId, departureMs, options, language }) {
+  const url = new URL(API_BASE + PLAN_PATH);
+  url.searchParams.set("fromPlace", fromId);
+  url.searchParams.set("toPlace", toId);
+  url.searchParams.set("time", new Date(departureMs).toISOString());
+  url.searchParams.set("numItineraries", "6");
+  url.searchParams.set("maxTravelTime", String(MAX_TRAVEL_MINUTES));
+  url.searchParams.set("maxTransfers", String(options.maxTransfers));
+  url.searchParams.set("minTransferTime", String(options.minTransfer));
+  url.searchParams.set("language", language);
+  if (options.trainOnly) url.searchParams.set("transitModes", TRAIN_ONLY_MODES);
+  return url;
+}
+
+/**
+ * Keeps stations only, rail stations first.
+ * @param {import("./types.js").GeocodeMatch[]} matches
+ */
+export function rankStations(matches) {
+  /** @param {import("./types.js").GeocodeMatch} match */
+  const servesRail = (match) =>
+    (match.modes || []).some((mode) =>
+      /RAIL|LONG_DISTANCE|SUBURBAN/.test(mode),
+    );
+  return matches
+    .filter((match) => match.type === "STOP")
+    .sort((a, b) => Number(servesRail(b)) - Number(servesRail(a)))
+    .slice(0, MAX_SUGGESTIONS);
+}
+
+/**
+ * @param {string} text
+ * @param {string} language
+ * @param {AbortSignal} [signal]
+ */
+export async function searchStations(text, language, signal) {
+  const response = await fetch(geocodeUrl(text, language), { signal });
+  if (!response.ok) throw new ApiError("geocode", response.status);
+  return rankStations(await response.json());
+}
+
+/**
+ * @param {Parameters<typeof planUrl>[0]} request
+ * @returns {Promise<import("./types.js").Itinerary[]>}
+ */
+export async function searchItineraries(request) {
+  const response = await fetch(planUrl(request));
+  if (!response.ok) throw new ApiError("plan", response.status);
+  const body = await response.json();
+  return cleanItineraries(body.itineraries || []);
+}

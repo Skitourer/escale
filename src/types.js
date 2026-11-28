@@ -1,0 +1,81 @@
+/**
+ * Shared JSDoc types for Transitous (MOTIS 2) responses and the journey model.
+ * This module exports nothing at runtime.
+ */
+
+/**
+ * A station the traveller chose (origin, stopover or destination).
+ * @typedef {object} Place
+ * @property {string} id Transitous stop id.
+ * @property {string} name
+ * @property {number} lat
+ * @property {number} lon
+ * @property {string} [tz] IANA time zone of the station.
+ * @property {string} [country]
+ */
+
+/**
+ * How long the traveller stays at a stopover. Stored values are kept as is for
+ * compatibility with saved journeys and share links ("nuit" means night).
+ * @typedef {{ type: "nuit", dep: string } | { type: "pause", min: number }} Stay
+ */
+
+/**
+ * @typedef {object} StopPoint
+ * @property {string} name
+ * @property {string} [stopId]
+ * @property {number} lat
+ * @property {number} lon
+ * @property {string} [tz]
+ * @property {string} [arrival]
+ * @property {string} [departure]
+ */
+
+/**
+ * @typedef {object} Leg
+ * @property {string} mode
+ * @property {string} startTime ISO date-time.
+ * @property {string} endTime ISO date-time.
+ * @property {number} duration Seconds.
+ * @property {StopPoint} from
+ * @property {StopPoint} to
+ * @property {string} [displayName]
+ * @property {string} [routeShortName]
+ * @property {string} [tripShortName]
+ * @property {string} [tripId]
+ * @property {string} [agencyName]
+ * @property {string} [reservation]
+ * @property {boolean} [realTime]
+ * @property {StopPoint[]} [intermediateStops]
+ * @property {{ points: string, precision?: number }} [legGeometry]
+ */
+
+/**
+ * @typedef {object} Itinerary
+ * @property {string} startTime
+ * @property {string} endTime
+ * @property {number} transfers
+ * @property {Leg[]} legs
+ */
+
+/**
+ * @typedef {object} GeocodeMatch
+ * @property {string} type
+ * @property {string} id
+ * @property {string} name
+ * @property {number} lat
+ * @property {number} lon
+ * @property {string} [tz]
+ * @property {string} [country]
+ * @property {string[]} [modes]
+ * @property {{ name: string, default?: boolean }[]} [areas]
+ */
+
+/**
+ * @typedef {object} SearchOptions
+ * @property {boolean} trainOnly
+ * @property {number} minTransfer Minutes.
+ * @property {number} maxTransfers
+ */
+
+export {};
