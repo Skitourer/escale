@@ -269,10 +269,10 @@ Playwright can use an existing Chromium through `CHROMIUM_EXECUTABLE_PATH` (`.en
 
 Published with GitHub Pages from `main` at https://skitourer.github.io/escale/.
 
-**Layout.** `index.html` (markup) · `styles.css` · `src/` ES modules, no bundler
+**Layout.** `index.html` (markup) · `styles.css` · `locales/` (translations) · `src/` ES modules, no bundler
 ([ADR 0003](docs/adr/0003-es-modules.md)): pure logic in `time.js`, `itinerary.js`,
-`share.js`, `api.js` (unit-tested, 80 % coverage floor); UI in `app.js`, `map.js`,
-`format.js`, `dom.js`, `storage.js`; JSDoc types in `types.js` · `sw.js` (offline shell;
+`share.js`, `api.js`, `i18n.js` (unit-tested, 80 % coverage floor); UI in `app.js`, `map.js`,
+`format.js`, `dom.js`, `storage.js`, `locale.js`; JSDoc types in `types.js` · `sw.js` (offline shell;
 list new files in `SHELL` and bump `CACHE`) · `manifest.webmanifest` · `icon.svg` ·
 `scripts/serve.js` (local static server) · `tests/unit` (vitest) · `tests/e2e`
 (Playwright, offline, fake Transitous in `fake-transitous.js`) · `docs/adr`.
@@ -294,9 +294,15 @@ Map tiles: OpenStreetMap standard tiles (attribution required, light use only).
 | transfer | correspondance | change of vehicle inside an itinerary |
 | module | option | an optional feature the user turns on (bike, accessibility…) |
 
-**Known gaps against these conventions** (to fix in the "Conventions" milestone): code
-comments and UI texts are in French and hard-coded (move texts to i18n resources,
-comments to English); the first two commits use French messages.
+**Translations.** UI texts live in `locales/<code>.json` (i18next JSON v4, English is the
+source; [ADR 0004](docs/adr/0004-internationalisation.md)). Languages: en, fr, de, es, it,
+pl, nl, pt (European), ro, cs, sv, el, uk, ar (right-to-left), zh (Simplified); never
+Russian (user decision). Any new text gets a key in every file; `tests/unit/locales.test.js`
+checks keys, plural forms, placeholders and markup. Translations other than French were
+written by the agent and need review by native speakers. CSS uses logical properties
+(`inline-start`/`inline-end`) so that Arabic mirrors correctly.
+
+**Known gaps against these conventions**: the first two commits use French messages.
 
 **Start-of-project answers.** Personal (repo-local Skitourer identity) · Licence: MIT · Linux environments: none needed (static site) · Professional
 network: not applicable · Generated API reference: no (no public API) · Deliverables:

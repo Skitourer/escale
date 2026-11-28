@@ -1,0 +1,136 @@
+{
+  "app": {
+    "tagline": "Потягами Європою<br />з обраними зупинками",
+    "description": "Подорожі потягом Європою із зупинками на ваш вибір."
+  },
+  "language": {
+    "label": "Мова"
+  },
+  "common": {
+    "arrow": "→"
+  },
+  "map": {
+    "label": "Мапа подорожі",
+    "transfer": "Пересадка",
+    "nightHere": "Заночувати тут"
+  },
+  "route": {
+    "label": "Подорож",
+    "origin": "Станція відправлення",
+    "destination": "Станція прибуття",
+    "stopover": "Місто зупинки",
+    "remove": "Видалити цю зупинку",
+    "add": "＋ Додати зупинку"
+  },
+  "stay": {
+    "label": "Тип зупинки",
+    "night": "Ночівля",
+    "break": "Перерва {{hours}} год",
+    "fullDay": "24 год",
+    "passThrough": "Лише проїзд",
+    "nextMorning": "відправлення наступного дня о"
+  },
+  "departure": {
+    "label": "Відправлення та параметри",
+    "date": "Дата відправлення",
+    "time": "з"
+  },
+  "options": {
+    "title": "Параметри пошуку",
+    "trainOnly": "Лише потяги (без автобусів)",
+    "minTransfer": "Мінімальний час пересадки",
+    "minutes": "хв",
+    "maxTransfers": "Макс. пересадок на відрізку"
+  },
+  "actions": {
+    "search": "Шукати потяги",
+    "swap": "⇅ Поміняти",
+    "swapTitle": "Поміняти напрямок подорожі"
+  },
+  "status": {
+    "searching": "Пошук {{from}} → {{to}}…",
+    "chooseStations": "Виберіть станцію зі списку для кожного пункту подорожі.",
+    "chooseDate": "Вкажіть дату відправлення.",
+    "noItinerary": "На цьому відрізку не знайдено жодного сполучення. Спробуйте інший час, проміжну зупинку або дозвольте автобуси.",
+    "serviceDown": "Сервіс розкладів не відповідає. Перевірте з’єднання та спробуйте ще раз.",
+    "badLink": "Посилання на подорож неможливо прочитати.",
+    "example": "Приклад готовий: Монпельє → Варшава. Запустіть пошук, а потім торкніться «Зупинка тут» на станції пересадки, щоб там заночувати."
+  },
+  "errors": {
+    "geocode": "Пошук станцій недоступний ({{status}})",
+    "plan": "Не вдалося прокласти маршрут ({{status}})",
+    "network": "Помилка мережі"
+  },
+  "results": {
+    "segment": "Відрізок {{number}}",
+    "from": "{{day}} з {{time}}",
+    "loading": "Пошук потягів…",
+    "longWait": "Очікування {{duration}} у {{station}}: можливо, зручніше зробити там зупинку.",
+    "stopoverHere": "Зупинка тут",
+    "stopover": "Зупинка",
+    "addStopoverTitle": "Додати {{name}} як зупинку",
+    "nightAdded": "Ночівлю в {{name}} додано",
+    "walk": "Пішки {{minutes}} хв до {{station}}",
+    "reservationRequired": "обов’язкове бронювання",
+    "realTime": "у реальному часі",
+    "transfers_one": "{{count}} пересадка",
+    "transfers_few": "{{count}} пересадки",
+    "transfers_many": "{{count}} пересадок",
+    "transfers_other": "{{count}} пересадки",
+    "stops_one": "{{count}} зупинка",
+    "stops_few": "{{count}} зупинки",
+    "stops_many": "{{count}} зупинок",
+    "stops_other": "{{count}} зупинки"
+  },
+  "timeline": {
+    "label": "Хронологія подорожі",
+    "title": "Ваша подорож",
+    "doorToDoor": "<b>{{duration}}</b> від дверей до дверей",
+    "night": "Ніч",
+    "break": "Перерва",
+    "nightAt": "у <b>{{place}}</b> · {{duration}} на місці",
+    "breakAt": "у <b>{{place}}</b> · {{duration}}",
+    "save": "Зберегти подорож",
+    "share": "Копіювати посилання",
+    "trains_one": "<b>{{count}}</b> потяг",
+    "trains_few": "<b>{{count}}</b> потяги",
+    "trains_many": "<b>{{count}}</b> потягів",
+    "trains_other": "<b>{{count}}</b> потяга",
+    "nights_one": "<b>{{count}}</b> ночівля в дорозі",
+    "nights_few": "<b>{{count}}</b> ночівлі в дорозі",
+    "nights_many": "<b>{{count}}</b> ночівель у дорозі",
+    "nights_other": "<b>{{count}}</b> ночівлі в дорозі"
+  },
+  "share": {
+    "copied": "Посилання скопійовано",
+    "prompt": "Скопіюйте це посилання:"
+  },
+  "saved": {
+    "title": "Збережені подорожі",
+    "empty": "Немає збережених подорожей. Після пошуку кнопка «Зберегти подорож» збереже її на цьому пристрої.",
+    "stored": "Подорож збережено на цьому пристрої",
+    "failed": "Не вдалося зберегти: сховище браузера недоступне",
+    "delete": "Видалити",
+    "deleteNamed": "Видалити {{name}}"
+  },
+  "duration": {
+    "hoursMinutes": "{{hours}} год {{minutes}} хв",
+    "minutes": "{{minutes}} хв"
+  },
+  "mode": {
+    "HIGHSPEED_RAIL": "Швидкісний",
+    "LONG_DISTANCE": "Далекого сполучення",
+    "NIGHT_RAIL": "Нічний потяг",
+    "REGIONAL_RAIL": "Регіональний",
+    "REGIONAL_FAST_RAIL": "Регіональний",
+    "SUBURBAN": "Приміський",
+    "SUBWAY": "Метро",
+    "METRO": "Метро",
+    "TRAM": "Трамвай",
+    "BUS": "Автобус",
+    "COACH": "Міжміський автобус",
+    "FERRY": "Пором",
+    "WALK": "Пішки"
+  },
+  "footer": "Розклади: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (відкриті дані, без цін і бронювання). Мапа © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Перш ніж бронювати, завжди перевіряйте сполучення в перевізників."
+}

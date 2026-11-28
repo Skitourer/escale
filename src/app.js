@@ -3,12 +3,12 @@
 import { ApiError, searchItineraries, searchStations } from "./api.js";
 import { byId, escapeHtml, inputById, toast } from "./dom.js";
 import {
-  LANGUAGE,
   formatDay,
   formatDayWithoutWeekday,
   formatDuration,
   legLabel,
 } from "./format.js";
+import { LANGUAGES } from "./i18n.js";
 import {
   bestItineraryIndex,
   longestWait,
@@ -16,6 +16,12 @@ import {
   shortTrainName,
   transitLegs,
 } from "./itinerary.js";
+import {
+  loadTranslator,
+  preferredLanguage,
+  saveLanguage,
+  translatePage,
+} from "./locale.js";
 import { createJourneyMap } from "./map.js";
 import { parseJourney } from "./journey.js";
 import { decodeJourney, encodeJourney } from "./share.js";
@@ -36,6 +42,7 @@ import {
 /** @typedef {import("./types.js").Leg} Leg */
 /** @typedef {import("./types.js").SearchOptions} SearchOptions */
 /** @typedef {import("./journey.js").SavedJourney} SavedJourney */
+/** @typedef {import("./i18n.js").Params} Params */
 
 /**
  * @typedef {object} Segment
@@ -45,7 +52,7 @@ import {
  * @property {Itinerary[] | null} itineraries
  * @property {number} selected Index of the chosen itinerary.
  * @property {boolean} loading
- * @property {string} [error]
+ * @property {{ key: string, params?: Params }} [error] Translation key of the error.
  */
 
 const HOME_TIME_ZONE =
@@ -56,6 +63,8 @@ const SUGGESTION_DELAY_MS = 250;
 const MIN_QUERY_LENGTH = 2;
 /** Walks shorter than this are not listed. */
 const MIN_LISTED_WALK_MINUTES = 3;
+/** Break lengths offered for a stopover, in hours. */
+const BREAK_HOURS = [2, 4, 8];
 
 /** @returns {Stay} */
 const nightStay = () => ({ type: "nuit", dep: DEFAULT_NIGHT_DEPARTURE });
@@ -70,11 +79,17 @@ let stays = [];
 let segments = [];
 /** Incremented by each search, so that answers of an outdated search are ignored. */
 let searchRun = 0;
+/** Last status message, kept as a key so that it follows a change of language. */
+/** @type {{ key: string, params?: Params, isError?: boolean, busy?: boolean } | null} */
+let status = null;
+let i18n = await loadTranslator(preferredLanguage());
 
 /** @param {Place | StopPoint | null | undefined} place */
 const timeZoneOf = (place) => place?.tz || HOME_TIME_ZONE;
 
-const journeyMap = createJourneyMap("map", stopoverButton);
+const arrow = () => i18n.t("common.arrow");
+
+const journeyMap = createJourneyMap("map", stopoverButton, () => i18n);
 
 /* ---------- Station input ---------- */
 
@@ -85,12 +100,16 @@ function stationField(index) {
   const place = places[index];
   const isFirst = index === 0;
   const isLast = index === places.length - 1;
-  const placeholder = isFirst
-    ? "Gare de départ"
-    : isLast
-      ? "Gare d'arrivée"
-      : "Ville étape";
-  wrapper.innerHTML = `<input type="text" id="pt-${index}" autocomplete="off" spellcheck="false" placeholder="${placeholder}" aria-label="${placeholder}" value="${escapeHtml(place ? place.name : "")}">`;
+  const placeholder = escapeHtml(
+    i18n.t(
+      isFirst
+        ? "route.origin"
+        : isLast
+          ? "route.destination"
+          : "route.stopover",
+    ),
+  );
+  wrapper.innerHTML = `<input type="text" id="pt-${index}" autocomplete="off" spellcheck="false" dir="auto" placeholder="${placeholder}" aria-label="${placeholder}" value="${escapeHtml(place ? place.name : "")}">`;
   const input = /** @type {HTMLInputElement} */ (
     wrapper.querySelector("input")
   );
@@ -139,7 +158,7 @@ function stationField(index) {
       const where = [area !== match.name ? area : "", match.country]
         .filter(Boolean)
         .join(" · ");
-      item.innerHTML = `<span>${escapeHtml(match.name)}</span><small>${escapeHtml(where)}</small>`;
+      item.innerHTML = `<bdi>${escapeHtml(match.name)}</bdi><small><bdi>${escapeHtml(where)}</bdi></small>`;
       item.addEventListener("mousedown", (event) => {
         event.preventDefault();
         choose(match);
@@ -163,7 +182,7 @@ function stationField(index) {
       try {
         suggestions = await searchStations(
           query,
-          LANGUAGE,
+          i18n.language,
           pendingRequest.signal,
         );
         active = -1;
@@ -171,7 +190,8 @@ function stationField(index) {
       } catch (error) {
         if (error instanceof DOMException && error.name === "AbortError")
           return;
-        setStatus(errorMessage(error), true);
+        const { key, params } = describeError(error);
+        setStatus(key, params, true);
       }
     }, SUGGESTION_DELAY_MS);
   });
@@ -203,16 +223,18 @@ function stayControl(index) {
   const stay = stays[index - 1];
   const box = document.createElement("div");
   box.className = "stay";
+  const breaks = BREAK_HOURS.map(
+    (hours) =>
+      `<option value="${hours * 60}">${escapeHtml(i18n.t("stay.break", { hours }))}</option>`,
+  ).join("");
   box.innerHTML = `
-    <select id="stay-${index}" aria-label="Type d'arrêt">
-      <option value="nuit">Nuit sur place</option>
-      <option value="120">Pause 2 h</option>
-      <option value="240">Pause 4 h</option>
-      <option value="480">Pause 8 h</option>
-      <option value="1440">24 h</option>
-      <option value="0">Simple passage</option>
+    <select id="stay-${index}" aria-label="${escapeHtml(i18n.t("stay.label"))}">
+      <option value="nuit">${escapeHtml(i18n.t("stay.night"))}</option>
+      ${breaks}
+      <option value="1440">${escapeHtml(i18n.t("stay.fullDay"))}</option>
+      <option value="0">${escapeHtml(i18n.t("stay.passThrough"))}</option>
     </select>
-    <span ${stay.type === "nuit" ? "" : "hidden"}>départ le lendemain à <input type="time" id="stay-dep-${index}" value="${escapeHtml(stay.type === "nuit" ? stay.dep : DEFAULT_NIGHT_DEPARTURE)}"></span>`;
+    <span ${stay.type === "nuit" ? "" : "hidden"}>${escapeHtml(i18n.t("stay.nextMorning"))} <input type="time" id="stay-dep-${index}" value="${escapeHtml(stay.type === "nuit" ? stay.dep : DEFAULT_NIGHT_DEPARTURE)}"></span>`;
   const select = /** @type {HTMLSelectElement} */ (box.querySelector("select"));
   const nextMorning = /** @type {HTMLSpanElement} */ (
     box.querySelector("span")
@@ -258,8 +280,8 @@ function renderRoute() {
       const remove = document.createElement("button");
       remove.className = "icon-btn";
       remove.type = "button";
-      remove.title = "Retirer cette étape";
-      remove.setAttribute("aria-label", "Retirer cette étape");
+      remove.title = i18n.t("route.remove");
+      remove.setAttribute("aria-label", i18n.t("route.remove"));
       remove.textContent = "✕";
       remove.addEventListener("click", () => {
         places.splice(index, 1);
@@ -328,28 +350,29 @@ function invalidateFrom(index) {
   }
 }
 
-/** @param {unknown} error */
-function errorMessage(error) {
+/**
+ * @param {unknown} error
+ * @returns {{ key: string, params?: Params }}
+ */
+function describeError(error) {
   if (error instanceof ApiError) {
-    return error.operation === "geocode"
-      ? `Recherche de gare indisponible (${error.status})`
-      : `Le calcul d'itinéraire a échoué (${error.status})`;
+    return {
+      key: error.operation === "geocode" ? "errors.geocode" : "errors.plan",
+      params: { status: error.status },
+    };
   }
-  return error instanceof Error ? error.message : "Erreur réseau";
+  return { key: "errors.network" };
 }
 
 /** @param {number} start Index of the first segment to (re)compute. */
 async function searchFrom(start) {
   if (places.some((place) => !place)) {
-    setStatus(
-      "Choisissez une gare dans la liste pour chaque point du voyage.",
-      true,
-    );
+    setStatus("status.chooseStations", {}, true);
     return;
   }
   const chosenPlaces = /** @type {Place[]} */ (places);
   if (!inputById("date").value) {
-    setStatus("Indiquez une date de départ.", true);
+    setStatus("status.chooseDate", {}, true);
     return;
   }
   const run = ++searchRun;
@@ -370,7 +393,10 @@ async function searchFrom(start) {
     };
     renderResults();
     setStatus(
-      `<span class="spinner"></span>Recherche ${escapeHtml(from.name)} → ${escapeHtml(to.name)}…`,
+      "status.searching",
+      { from: from.name, to: to.name },
+      false,
+      true,
     );
     try {
       const itineraries = await searchItineraries({
@@ -378,7 +404,7 @@ async function searchFrom(start) {
         toId: to.id,
         departureMs,
         options,
-        language: LANGUAGE,
+        language: i18n.language,
       });
       if (run !== searchRun) return;
       segments[index] = {
@@ -388,11 +414,10 @@ async function searchFrom(start) {
         loading: false,
       };
       if (itineraries.length === 0) {
-        segments[index].error =
-          "Aucun trajet trouvé sur ce tronçon. Essayez une autre heure, une étape intermédiaire ou d'autoriser les cars.";
+        segments[index].error = { key: "status.noItinerary" };
         renderResults();
         renderMap();
-        setStatus("");
+        setStatus(null);
         return;
       }
     } catch (error) {
@@ -400,32 +425,46 @@ async function searchFrom(start) {
       segments[index] = {
         ...segments[index],
         loading: false,
-        error: errorMessage(error),
+        error: describeError(error),
       };
       renderResults();
-      setStatus(
-        "Le service d'horaires ne répond pas. Vérifiez la connexion et relancez.",
-        true,
-      );
+      setStatus("status.serviceDown", {}, true);
       return;
     }
     renderResults();
     renderMap();
   }
-  if (run === searchRun) setStatus("");
+  if (run === searchRun) setStatus(null);
 }
 
 /* ---------- Results ---------- */
 
 /**
- * @param {string} html Trusted HTML (dynamic parts already escaped).
+ * @param {string | null} key Translation key, or null to clear the status.
+ * @param {Params} [params]
  * @param {boolean} [isError]
+ * @param {boolean} [busy] Shows a spinner.
  */
-function setStatus(html, isError) {
-  const status = byId("status");
-  status.className = "status" + (isError ? " err" : "");
-  status.innerHTML = html || "";
+function setStatus(key, params, isError, busy) {
+  status = key ? { key, params, isError, busy } : null;
+  renderStatus();
 }
+
+function renderStatus() {
+  const element = byId("status");
+  element.className = "status" + (status?.isError ? " err" : "");
+  element.innerHTML = status
+    ? (status.busy ? '<span class="spinner"></span>' : "") +
+      i18n.html(status.key, status.params)
+    : "";
+}
+
+/**
+ * @param {string} isoDateTime
+ * @param {string} timeZone
+ */
+const timeHtml = (isoDateTime, timeZone) =>
+  `<bdi>${localTime(isoDateTime, timeZone)}</bdi>`;
 
 /**
  * @param {Segment} segment
@@ -451,16 +490,17 @@ function itineraryCard(segment, segmentIndex, itineraryIndex) {
   const chips = transitLegs(itinerary)
     .map(
       (leg) =>
-        `<span class="chip ${modeFamily(leg.mode)}">${escapeHtml(shortTrainName(legLabel(leg)))}</span>`,
+        `<span class="chip ${modeFamily(leg.mode)}"><bdi>${escapeHtml(shortTrainName(legLabel(leg, i18n)))}</bdi></span>`,
     )
     .join("");
   const duration = formatDuration(
     Date.parse(itinerary.endTime) - Date.parse(itinerary.startTime),
+    i18n,
   );
   card.innerHTML = `
     <div class="it-top">
-      <span class="times">${localTime(itinerary.startTime, departureZone)} → ${localTime(itinerary.endTime, arrivalZone)}${extraDays > 0 ? `<sup>+${extraDays}</sup>` : ""}</span>
-      <span class="meta">${duration} · ${itinerary.transfers} corresp.</span>
+      <span class="times">${timeHtml(itinerary.startTime, departureZone)} ${arrow()} ${timeHtml(itinerary.endTime, arrivalZone)}${extraDays > 0 ? `<sup>+${extraDays}</sup>` : ""}</span>
+      <span class="meta">${escapeHtml(duration)} · ${i18n.html("results.transfers", { count: itinerary.transfers })}</span>
     </div>
     <div class="chips">${chips}</div>
     ${longWaitWarning(itinerary)}`;
@@ -489,7 +529,11 @@ function itineraryCard(segment, segmentIndex, itineraryIndex) {
 function longWaitWarning(itinerary) {
   const wait = longestWait(itinerary);
   if (!wait) return "";
-  return `<div class="wait">Attente de ${formatDuration(wait.durationMs)} à ${escapeHtml(wait.station)} : une étape y serait peut-être plus confortable.</div>`;
+  const text = i18n.html("results.longWait", {
+    duration: formatDuration(wait.durationMs, i18n),
+    station: wait.station,
+  });
+  return `<div class="wait">${text}</div>`;
 }
 
 /**
@@ -502,8 +546,8 @@ function stopoverButton(stop, segmentIndex, text) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "btn small night";
-  button.textContent = text || "Étape ici";
-  button.title = "Ajouter " + stop.name + " comme étape";
+  button.textContent = text || i18n.t("results.stopoverHere");
+  button.title = i18n.t("results.addStopoverTitle", { name: stop.name });
   button.addEventListener("click", (event) => {
     event.stopPropagation();
     addStopoverFromResult(stop, segmentIndex);
@@ -525,7 +569,7 @@ function addStopoverFromResult(stop, segmentIndex) {
     tz: stop.tz,
   };
   insertStopover(segmentIndex + 1, place, nightStay());
-  toast(`Nuit à ${stop.name} ajoutée`);
+  toast(i18n.t("results.nightAdded", { name: stop.name }));
   searchFrom(segmentIndex);
 }
 
@@ -544,7 +588,10 @@ function legList(itinerary, segmentIndex) {
       if (minutes >= MIN_LISTED_WALK_MINUTES) {
         const walk = document.createElement("li");
         walk.className = "walk";
-        walk.textContent = `À pied ${minutes} min jusqu'à ${leg.to.name}`;
+        walk.textContent = i18n.t("results.walk", {
+          minutes,
+          station: leg.to.name,
+        });
         list.appendChild(walk);
       }
       return;
@@ -552,36 +599,40 @@ function legList(itinerary, segmentIndex) {
     const item = document.createElement("li");
     item.className = "leg";
     const details = [
-      escapeHtml(legLabel(leg)),
-      leg.agencyName ? escapeHtml(leg.agencyName) : "",
-      leg.reservation === "COMPULSORY" ? "réservation obligatoire" : "",
-      leg.realTime ? "temps réel" : "",
+      `<bdi>${escapeHtml(legLabel(leg, i18n))}</bdi>`,
+      leg.agencyName ? `<bdi>${escapeHtml(leg.agencyName)}</bdi>` : "",
+      leg.reservation === "COMPULSORY"
+        ? escapeHtml(i18n.t("results.reservationRequired"))
+        : "",
+      leg.realTime ? escapeHtml(i18n.t("results.realTime")) : "",
     ]
       .filter(Boolean)
       .join(" · ");
     item.innerHTML = `
-      <div class="t">${localTime(leg.startTime, timeZoneOf(leg.from))}</div>
-      <div class="s"><b>${escapeHtml(leg.from.name)}</b></div>
+      <div class="t">${timeHtml(leg.startTime, timeZoneOf(leg.from))}</div>
+      <div class="s"><b><bdi>${escapeHtml(leg.from.name)}</bdi></b></div>
       <div></div>
       <div class="train"><i style="background:var(--m-${modeFamily(leg.mode)})"></i>${details}</div>
       <div></div><div class="inter"></div>
-      <div class="t">${localTime(leg.endTime, timeZoneOf(leg.to))}</div>
-      <div class="s stopline"><b>${escapeHtml(leg.to.name)}</b></div>`;
+      <div class="t">${timeHtml(leg.endTime, timeZoneOf(leg.to))}</div>
+      <div class="s stopline"><b><bdi>${escapeHtml(leg.to.name)}</bdi></b></div>`;
     const intermediate = /** @type {HTMLElement} */ (
       item.querySelector(".inter")
     );
     const stops = leg.intermediateStops ?? [];
     if (stops.length) {
       const disclosure = document.createElement("details");
-      disclosure.innerHTML = `<summary>${stops.length} arrêt${stops.length > 1 ? "s" : ""}</summary><ul></ul>`;
+      disclosure.innerHTML = `<summary>${i18n.html("results.stops", { count: stops.length })}</summary><ul></ul>`;
       const stopList = /** @type {HTMLUListElement} */ (
         disclosure.querySelector("ul")
       );
       stops.forEach((stop) => {
         const row = document.createElement("li");
         const time = stop.arrival || stop.departure;
-        row.innerHTML = `<span>${time ? localTime(time, timeZoneOf(stop)) + " " : ""}${escapeHtml(stop.name)}</span>`;
-        row.appendChild(stopoverButton(stop, segmentIndex, "Étape"));
+        row.innerHTML = `<span>${time ? timeHtml(time, timeZoneOf(stop)) + " " : ""}<bdi>${escapeHtml(stop.name)}</bdi></span>`;
+        row.appendChild(
+          stopoverButton(stop, segmentIndex, i18n.t("results.stopover")),
+        );
         stopList.appendChild(row);
       });
       intermediate.appendChild(disclosure);
@@ -606,18 +657,25 @@ function renderResults() {
     box.className = "seg";
     const departure = localParts(segment.departureMs, timeZoneOf(segment.from));
     const segmentNumber =
-      segments.length > 1 || places.length > 2 ? `Tronçon ${index + 1} · ` : "";
-    box.innerHTML = `<div class="seg-h"><h2>${escapeHtml(segment.from.name)} → ${escapeHtml(segment.to.name)}</h2>
-      <span class="label">${segmentNumber}${escapeHtml(formatDayWithoutWeekday(departure.date))} dès ${departure.time}</span></div>`;
+      segments.length > 1 || places.length > 2
+        ? i18n.html("results.segment", { number: index + 1 }) + " · "
+        : "";
+    const when = i18n.html("results.from", {
+      day: formatDayWithoutWeekday(departure.date, i18n.language),
+      time: departure.time,
+    });
+    box.innerHTML = `<div class="seg-h"><h2><bdi>${escapeHtml(segment.from.name)}</bdi> ${arrow()} <bdi>${escapeHtml(segment.to.name)}</bdi></h2>
+      <span class="label">${segmentNumber}${when}</span></div>`;
     if (segment.loading) {
       const loading = document.createElement("div");
       loading.className = "empty";
-      loading.innerHTML = '<span class="spinner"></span>Recherche des trains…';
+      loading.innerHTML =
+        '<span class="spinner"></span>' + i18n.html("results.loading");
       box.appendChild(loading);
     } else if (segment.error) {
       const error = document.createElement("div");
       error.className = "status err";
-      error.textContent = segment.error;
+      error.textContent = i18n.t(segment.error.key, segment.error.params);
       box.appendChild(error);
     } else {
       const list = document.createElement("div");
@@ -675,8 +733,8 @@ function renderTimeline() {
       const nextDay =
         calendarDaysBetween(leg.startTime, leg.endTime, arrivalZone) > 0;
       addRow(departure.date, {
-        time: `${departure.time} → ${localTime(leg.endTime, arrivalZone)}${nextDay ? "⁺¹" : ""}`,
-        html: `${escapeHtml(leg.from.name)} → <b>${escapeHtml(leg.to.name)}</b> <span style="color:var(--muted)">${escapeHtml(legLabel(leg))}</span>`,
+        time: `<bdi>${departure.time}</bdi> ${arrow()} ${timeHtml(leg.endTime, arrivalZone)}${nextDay ? "⁺¹" : ""}`,
+        html: `<bdi>${escapeHtml(leg.from.name)}</bdi> ${arrow()} <b><bdi>${escapeHtml(leg.to.name)}</bdi></b> <span style="color:var(--muted)"><bdi>${escapeHtml(legLabel(leg, i18n))}</bdi></span>`,
       });
     });
     if (index < chosen.length - 1) {
@@ -685,27 +743,30 @@ function renderTimeline() {
       const arrival = Date.parse(itinerary.endTime);
       const nextDeparture = Date.parse(chosen[index + 1].startTime);
       const date = localParts(arrival, timeZoneOf(place)).date;
-      const onSite = formatDuration(nextDeparture - arrival);
+      const params = {
+        place: place.name,
+        duration: formatDuration(nextDeparture - arrival, i18n),
+      };
       if (stay.type === "nuit") {
         addRow(date, {
           sleep: true,
-          time: "Nuit",
-          html: `à <b>${escapeHtml(place.name)}</b> · ${onSite} sur place`,
+          time: i18n.html("timeline.night"),
+          html: i18n.html("timeline.nightAt", params),
         });
       } else if (stay.min > 0) {
         addRow(date, {
           sleep: true,
-          time: "Pause",
-          html: `à <b>${escapeHtml(place.name)}</b> · ${onSite}`,
+          time: i18n.html("timeline.break"),
+          html: i18n.html("timeline.breakAt", params),
         });
       }
     }
   });
   const nights = nightCount
-    ? `<span><b>${nightCount}</b> nuit${nightCount > 1 ? "s" : ""} en étape</span>`
+    ? `<span>${i18n.html("timeline.nights", { count: nightCount })}</span>`
     : "";
-  let html = `<div class="label">Votre voyage</div>
-    <div class="summary"><span><b>${formatDuration(end - start)}</b> porte à porte</span><span><b>${trainCount}</b> trains</span>${nights}</div>`;
+  let html = `<div class="label">${i18n.html("timeline.title")}</div>
+    <div class="summary"><span>${i18n.html("timeline.doorToDoor", { duration: formatDuration(end - start, i18n) })}</span><span>${i18n.html("timeline.trains", { count: trainCount })}</span>${nights}</div>`;
   for (const [date, rows] of days) {
     const items = rows
       .map(
@@ -713,9 +774,9 @@ function renderTimeline() {
           `<li class="${row.sleep ? "sleep" : ""}"><span class="t">${row.time}</span><span>${row.html}</span></li>`,
       )
       .join("");
-    html += `<div class="day"><h3>${escapeHtml(formatDay(date))}</h3><ol>${items}</ol></div>`;
+    html += `<div class="day"><h3>${escapeHtml(formatDay(date, i18n.language))}</h3><ol>${items}</ol></div>`;
   }
-  html += `<div class="actions"><button class="btn small" type="button" id="save">Enregistrer ce voyage</button><button class="btn small" type="button" id="share">Copier le lien</button></div>`;
+  html += `<div class="actions"><button class="btn small" type="button" id="save">${i18n.html("timeline.save")}</button><button class="btn small" type="button" id="share">${i18n.html("timeline.share")}</button></div>`;
   box.innerHTML = html;
   box.hidden = false;
   byId("save").addEventListener("click", saveJourney);
@@ -778,11 +839,7 @@ function saveJourney() {
     (saved) => saved.name !== journey.name || saved.date !== journey.date,
   );
   const stored = writeSavedJourneys([journey, ...others]);
-  toast(
-    stored
-      ? "Voyage enregistré sur cet appareil"
-      : "Impossible d'enregistrer : stockage du navigateur indisponible",
-  );
+  toast(i18n.t(stored ? "saved.stored" : "saved.failed"));
   renderSavedJourneys();
 }
 
@@ -791,17 +848,20 @@ function renderSavedJourneys() {
   const journeys = readSavedJourneys();
   root.innerHTML = journeys.length
     ? ""
-    : '<div class="empty">Aucun voyage enregistré. Après une recherche, « Enregistrer ce voyage » le garde sur ce téléphone.</div>';
+    : `<div class="empty">${i18n.html("saved.empty")}</div>`;
   journeys.forEach((journey, index) => {
     const row = document.createElement("div");
     row.className = "saved-item";
-    row.innerHTML = `<button class="link" type="button">${escapeHtml(journey.name)}</button><span class="meta">${escapeHtml(journey.date)}</span>`;
+    row.innerHTML = `<button class="link" type="button" dir="auto">${escapeHtml(journey.name)}</button><span class="meta"><bdi>${escapeHtml(journey.date)}</bdi></span>`;
     const remove = document.createElement("button");
     remove.className = "icon-btn";
     remove.type = "button";
     remove.textContent = "✕";
-    remove.title = "Supprimer";
-    remove.setAttribute("aria-label", "Supprimer " + journey.name);
+    remove.title = i18n.t("saved.delete");
+    remove.setAttribute(
+      "aria-label",
+      i18n.t("saved.deleteNamed", { name: journey.name ?? "" }),
+    );
     remove.addEventListener("click", () => {
       const remaining = readSavedJourneys();
       remaining.splice(index, 1);
@@ -826,11 +886,30 @@ async function shareJourney() {
     location.origin + location.pathname + "?v=" + encodeJourney(journey);
   try {
     await navigator.clipboard.writeText(url);
-    toast("Lien copié");
+    toast(i18n.t("share.copied"));
   } catch {
     // Clipboard refused (permissions, old browser): let the user copy by hand.
-    prompt("Copiez ce lien :", url);
+    prompt(i18n.t("share.prompt"), url);
   }
+}
+
+/* ---------- Language ---------- */
+
+function setUpLanguagePicker() {
+  const picker = /** @type {HTMLSelectElement} */ (byId("language"));
+  picker.innerHTML = LANGUAGES.map(
+    (language) =>
+      `<option value="${language.code}" lang="${language.code}">${escapeHtml(language.name)}</option>`,
+  ).join("");
+  picker.value = i18n.language;
+  picker.addEventListener("change", async () => {
+    saveLanguage(picker.value);
+    i18n = await loadTranslator(picker.value);
+    translatePage(i18n);
+    renderAll();
+    renderSavedJourneys();
+    renderStatus();
+  });
 }
 
 /* ---------- Start ---------- */
@@ -855,6 +934,8 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
 });
 
 function start() {
+  translatePage(i18n);
+  setUpLanguagePicker();
   inputById("date").value = addDays(
     localParts(Date.now(), HOME_TIME_ZONE).date,
     1,
@@ -869,14 +950,12 @@ function start() {
     } catch {
       // Unreadable or tampered link: show the example journey, but keep the error visible.
       showExample();
-      setStatus("Le lien de voyage est illisible.", true);
+      setStatus("status.badLink", {}, true);
       return;
     }
   }
   showExample();
-  setStatus(
-    "Exemple prêt : Montpellier → Varsovie. Lancez la recherche, puis touchez « Étape ici » sur une gare de correspondance pour y dormir.",
-  );
+  setStatus("status.example");
 }
 
 /** Example on first launch: Montpellier → Warsaw, the test case of the prototype. */

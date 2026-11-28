@@ -30,8 +30,19 @@ tests). Tooling choices: [ADR 0001](docs/adr/0001-javascript-tooling.md).
 
 ## Rules
 
-- Code, comments, commits and PRs in English; user-facing texts in French for now
-  (moving to translation resources is planned).
+- Code, comments, commits and PRs in English. User-facing texts are never hard-coded:
+  they live in `locales/` (see Translations below).
 - Use the glossary in [AGENTS.md](AGENTS.md) (journey, stopover, stay, segment…).
 - Keep requests to the Transitous API user-triggered; no scraping.
 - Never commit secrets or personal data; tests and examples use fictitious data.
+
+## Translations
+
+Escale is available in 15 languages. Each one is a file in `locales/` (i18next JSON v4;
+English, `en.json`, is the source). To fix a translation, edit the file and open a pull
+request; `npm test` checks that every key, plural form, `{{placeholder}}` and HTML tag of
+the English source is present. Native speakers' reviews are very welcome: apart from
+French, translations were written with an AI assistant.
+
+To add a language: copy `en.json`, translate it, add the language to `LANGUAGES` in
+`src/i18n.js` and to `SHELL` in `sw.js`.

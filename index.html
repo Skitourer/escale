@@ -10,6 +10,7 @@
     <meta
       name="description"
       content="Voyages en train à travers l'Europe, avec des étapes choisies."
+      data-i18n-content="app.description"
     />
     <meta name="theme-color" content="#0b4f78" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -27,42 +28,73 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div id="map" role="region" aria-label="Carte du voyage"></div>
+    <div
+      id="map"
+      role="region"
+      aria-label="Carte du voyage"
+      data-i18n-aria-label="map.label"
+    ></div>
 
     <main id="panel">
       <header class="brand">
         <h1>Esc<span>a</span>le</h1>
-        <small>Trains en Europe<br />avec étapes choisies</small>
+        <small data-i18n-html="app.tagline"
+          >Trains en Europe<br />avec étapes choisies</small
+        >
+        <select
+          id="language"
+          class="language"
+          aria-label="Langue"
+          data-i18n-aria-label="language.label"
+        ></select>
       </header>
 
-      <section class="card" aria-label="Voyage">
+      <section
+        class="card"
+        aria-label="Voyage"
+        data-i18n-aria-label="route.label"
+      >
         <div class="route" id="route"></div>
-        <button class="btn small add-stop" id="addStop" type="button">
+        <button
+          class="btn small add-stop"
+          id="addStop"
+          type="button"
+          data-i18n="route.add"
+        >
           ＋ Ajouter une étape
         </button>
       </section>
 
-      <section class="card" aria-label="Départ et options">
+      <section
+        class="card"
+        aria-label="Départ et options"
+        data-i18n-aria-label="departure.label"
+      >
         <div class="row">
           <div class="grow field">
-            <span class="label">Départ le</span><input type="date" id="date" />
+            <span class="label" data-i18n="departure.date">Départ le</span
+            ><input type="date" id="date" />
           </div>
           <div class="field" style="flex: 0 0 110px">
-            <span class="label">à partir de</span
+            <span class="label" data-i18n="departure.time">à partir de</span
             ><input type="time" id="time" />
           </div>
         </div>
         <details class="opts">
-          <summary>Options de recherche</summary>
+          <summary data-i18n="options.title">Options de recherche</summary>
           <div class="row">
             <label
-              ><input type="checkbox" id="trainOnly" checked /> Train uniquement
-              (pas de car)</label
+              ><input type="checkbox" id="trainOnly" checked />
+              <span data-i18n="options.trainOnly"
+                >Train uniquement (pas de car)</span
+              ></label
             >
           </div>
           <div class="row">
             <label
-              >Correspondance minimale
+              ><span data-i18n="options.minTransfer"
+                >Correspondance minimale</span
+              >
               <input
                 type="number"
                 id="minTransfer"
@@ -71,12 +103,14 @@
                 step="5"
                 value="15"
               />
-              min</label
+              <span data-i18n="options.minutes">min</span></label
             >
           </div>
           <div class="row">
             <label
-              >Correspondances max par tronçon
+              ><span data-i18n="options.maxTransfers"
+                >Correspondances max par tronçon</span
+              >
               <input type="number" id="maxTransfers" min="0" max="10" value="6"
             /></label>
           </div>
@@ -84,10 +118,22 @@
       </section>
 
       <div class="row">
-        <button class="btn primary grow" id="search" type="button">
+        <button
+          class="btn primary grow"
+          id="search"
+          type="button"
+          data-i18n="actions.search"
+        >
           Chercher les trains
         </button>
-        <button class="btn" id="swap" type="button" title="Inverser le voyage">
+        <button
+          class="btn"
+          id="swap"
+          type="button"
+          title="Inverser le voyage"
+          data-i18n="actions.swap"
+          data-i18n-title="actions.swapTitle"
+        >
           ⇅ Inverser
         </button>
       </div>
@@ -104,14 +150,19 @@
         class="card frise"
         hidden
         aria-label="Frise du voyage"
+        data-i18n-aria-label="timeline.label"
       ></section>
 
-      <section class="card" aria-label="Voyages enregistrés">
-        <div class="label">Voyages enregistrés</div>
+      <section
+        class="card"
+        aria-label="Voyages enregistrés"
+        data-i18n-aria-label="saved.title"
+      >
+        <div class="label" data-i18n="saved.title">Voyages enregistrés</div>
         <div class="saved" id="saved"></div>
       </section>
 
-      <footer>
+      <footer data-i18n-html="footer">
         Horaires :
         <a href="https://transitous.org" target="_blank" rel="noopener"
           >Transitous</a

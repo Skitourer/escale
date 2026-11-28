@@ -26,8 +26,9 @@ test("search, add a night stopover at a transfer station, see the timeline", asy
 test("station suggestions list rail stations only", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel("Gare de départ").fill("Alpha");
-  await expect(page.getByRole("option")).toHaveCount(1);
-  await page.getByRole("option", { name: /Alpha Central/ }).click();
+  const suggestions = page.getByRole("listbox");
+  await expect(suggestions.getByRole("option")).toHaveCount(1);
+  await suggestions.getByRole("option", { name: /Alpha Central/ }).click();
   await expect(page.getByLabel("Gare de départ")).toHaveValue("Alpha Central");
 });
 

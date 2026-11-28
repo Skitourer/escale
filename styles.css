@@ -87,8 +87,8 @@ body {
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   padding-block: 14px calc(28px + env(safe-area-inset-bottom, 0px));
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-inline-start: max(16px, env(safe-area-inset-left, 0px));
+  padding-inline-end: max(16px, env(safe-area-inset-right, 0px));
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -102,7 +102,7 @@ body {
   #panel {
     order: -1;
     border-top: 0;
-    border-right: 1px solid var(--line);
+    border-inline-end: 1px solid var(--line);
   }
 }
 header.brand {
@@ -120,10 +120,22 @@ header.brand {
 .brand h1 span {
   color: var(--accent);
 }
+.language {
+  flex: none;
+  align-self: center;
+  width: auto;
+  padding: 3px 6px;
+  font-size: 12px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
 .brand small {
+  flex: 1;
   color: var(--muted);
   font-size: 12px;
-  text-align: right;
+  text-align: end;
 }
 
 .card {
@@ -156,7 +168,7 @@ header.brand {
 .pt::before {
   content: "";
   position: absolute;
-  left: 10px;
+  inset-inline-start: 10px;
   top: 0;
   bottom: 0;
   width: 2px;
@@ -328,7 +340,7 @@ button:focus-visible {
 }
 .add-stop {
   align-self: flex-start;
-  margin-left: 30px;
+  margin-inline-start: 30px;
 }
 details.opts summary {
   cursor: pointer;
@@ -388,7 +400,7 @@ details.opts summary {
   border-radius: var(--r);
   background: var(--surface);
   cursor: pointer;
-  text-align: left;
+  text-align: start;
   width: 100%;
   padding: 10px 12px;
   display: flex;
@@ -412,7 +424,7 @@ details.opts summary {
 .times sup {
   font-size: 11px;
   color: var(--night);
-  margin-left: 2px;
+  margin-inline-start: 2px;
 }
 .meta {
   font-size: 13px;
@@ -495,7 +507,7 @@ details.opts summary {
   height: 10px;
   border-radius: 2px;
   display: inline-block;
-  margin-right: 6px;
+  margin-inline-end: 6px;
   vertical-align: -1px;
 }
 .stopline {
@@ -514,8 +526,9 @@ details.opts summary {
 .leg details ul {
   list-style: none;
   margin: 4px 0;
-  padding: 0 0 0 6px;
-  border-left: 2px solid var(--line);
+  padding-block: 0;
+  padding-inline: 6px 0;
+  border-inline-start: 2px solid var(--line);
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -525,12 +538,13 @@ details.opts summary {
   justify-content: space-between;
   align-items: center;
   gap: 6px;
-  padding-left: 6px;
+  padding-inline-start: 6px;
 }
 .walk {
   font-size: 12px;
   color: var(--muted);
-  padding: 4px 0 4px 62px;
+  padding-block: 4px;
+  padding-inline: 62px 0;
   border-top: 1px dashed var(--line);
 }
 
@@ -608,7 +622,7 @@ details.opts summary {
   color: var(--accent);
   cursor: pointer;
   padding: 4px 0;
-  text-align: left;
+  text-align: start;
   font-weight: 500;
 }
 footer {
@@ -631,7 +645,7 @@ footer a {
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
   vertical-align: -2px;
-  margin-right: 6px;
+  margin-inline-end: 6px;
 }
 @keyframes spin {
   to {
@@ -694,4 +708,9 @@ footer a {
   padding: 8px 14px;
   border-radius: 8px;
   font-size: 14px;
+}
+
+/* Right-to-left languages: physical shadows do not follow the writing direction. */
+[dir="rtl"] .it.sel {
+  box-shadow: inset -3px 0 0 var(--accent);
 }

@@ -1,0 +1,132 @@
+{
+  "app": {
+    "tagline": "Cu trenul prin Europa<br />cu opriri alese de tine",
+    "description": "Călătorii cu trenul prin Europa, cu opririle pe care le alegi."
+  },
+  "language": {
+    "label": "Limbă"
+  },
+  "common": {
+    "arrow": "→"
+  },
+  "map": {
+    "label": "Harta călătoriei",
+    "transfer": "Schimbare de tren",
+    "nightHere": "Înnoptează aici"
+  },
+  "route": {
+    "label": "Călătorie",
+    "origin": "Gara de plecare",
+    "destination": "Gara de sosire",
+    "stopover": "Oraș de oprire",
+    "remove": "Elimină această oprire",
+    "add": "＋ Adaugă o oprire"
+  },
+  "stay": {
+    "label": "Tip de oprire",
+    "night": "Noapte pe loc",
+    "break": "Pauză de {{hours}} h",
+    "fullDay": "24 h",
+    "passThrough": "Doar trecere",
+    "nextMorning": "plecare a doua zi la"
+  },
+  "departure": {
+    "label": "Plecare și opțiuni",
+    "date": "Data plecării",
+    "time": "începând de la"
+  },
+  "options": {
+    "title": "Opțiuni de căutare",
+    "trainOnly": "Doar trenuri (fără autocare)",
+    "minTransfer": "Timp minim de schimbare",
+    "minutes": "min",
+    "maxTransfers": "Număr maxim de schimbări pe tronson"
+  },
+  "actions": {
+    "search": "Caută trenuri",
+    "swap": "⇅ Inversează",
+    "swapTitle": "Inversează călătoria"
+  },
+  "status": {
+    "searching": "Se caută {{from}} → {{to}}…",
+    "chooseStations": "Alege o gară din listă pentru fiecare punct al călătoriei.",
+    "chooseDate": "Indică o dată de plecare.",
+    "noItinerary": "Nu s-a găsit nicio legătură pe acest tronson. Încearcă altă oră, o oprire intermediară sau permite autocarele.",
+    "serviceDown": "Serviciul de mersul trenurilor nu răspunde. Verifică conexiunea și încearcă din nou.",
+    "badLink": "Linkul călătoriei nu poate fi citit.",
+    "example": "Exemplu pregătit: Montpellier → Varșovia. Pornește căutarea, apoi atinge „Oprire aici” la o gară de schimbare ca să înnoptezi acolo."
+  },
+  "errors": {
+    "geocode": "Căutarea gărilor nu este disponibilă ({{status}})",
+    "plan": "Calculul traseului a eșuat ({{status}})",
+    "network": "Eroare de rețea"
+  },
+  "results": {
+    "segment": "Tronsonul {{number}}",
+    "from": "{{day}} de la {{time}}",
+    "loading": "Se caută trenuri…",
+    "longWait": "Așteptare de {{duration}} în {{station}}: o oprire acolo ar fi poate mai confortabilă.",
+    "stopoverHere": "Oprire aici",
+    "stopover": "Oprire",
+    "addStopoverTitle": "Adaugă {{name}} ca oprire",
+    "nightAdded": "Noapte în {{name}} adăugată",
+    "walk": "Pe jos {{minutes}} min până la {{station}}",
+    "reservationRequired": "rezervare obligatorie",
+    "realTime": "timp real",
+    "transfers_one": "{{count}} schimbare",
+    "transfers_few": "{{count}} schimbări",
+    "transfers_other": "{{count}} de schimbări",
+    "stops_one": "{{count}} oprire",
+    "stops_few": "{{count}} opriri",
+    "stops_other": "{{count}} de opriri"
+  },
+  "timeline": {
+    "label": "Desfășurarea călătoriei",
+    "title": "Călătoria ta",
+    "doorToDoor": "<b>{{duration}}</b> de la ușă la ușă",
+    "night": "Noapte",
+    "break": "Pauză",
+    "nightAt": "în <b>{{place}}</b> · {{duration}} pe loc",
+    "breakAt": "în <b>{{place}}</b> · {{duration}}",
+    "save": "Salvează această călătorie",
+    "share": "Copiază linkul",
+    "trains_one": "<b>{{count}}</b> tren",
+    "trains_few": "<b>{{count}}</b> trenuri",
+    "trains_other": "<b>{{count}}</b> de trenuri",
+    "nights_one": "<b>{{count}}</b> noapte pe drum",
+    "nights_few": "<b>{{count}}</b> nopți pe drum",
+    "nights_other": "<b>{{count}}</b> de nopți pe drum"
+  },
+  "share": {
+    "copied": "Link copiat",
+    "prompt": "Copiază acest link:"
+  },
+  "saved": {
+    "title": "Călătorii salvate",
+    "empty": "Nicio călătorie salvată. După o căutare, „Salvează această călătorie” o păstrează pe acest dispozitiv.",
+    "stored": "Călătorie salvată pe acest dispozitiv",
+    "failed": "Nu se poate salva: stocarea browserului nu este disponibilă",
+    "delete": "Șterge",
+    "deleteNamed": "Șterge {{name}}"
+  },
+  "duration": {
+    "hoursMinutes": "{{hours}} h {{minutes}}",
+    "minutes": "{{minutes}} min"
+  },
+  "mode": {
+    "HIGHSPEED_RAIL": "Mare viteză",
+    "LONG_DISTANCE": "Lung parcurs",
+    "NIGHT_RAIL": "Tren de noapte",
+    "REGIONAL_RAIL": "Regional",
+    "REGIONAL_FAST_RAIL": "Regional",
+    "SUBURBAN": "Suburban",
+    "SUBWAY": "Metrou",
+    "METRO": "Metrou",
+    "TRAM": "Tramvai",
+    "BUS": "Autobuz",
+    "COACH": "Autocar",
+    "FERRY": "Feribot",
+    "WALK": "Pe jos"
+  },
+  "footer": "Mersul trenurilor: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (date deschise, fără prețuri sau rezervări). Hartă © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Verifică întotdeauna o legătură la operatori înainte de a rezerva."
+}

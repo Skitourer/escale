@@ -1,0 +1,124 @@
+{
+  "app": {
+    "tagline": "欧洲铁路之旅<br />自选中途停留",
+    "description": "乘火车穿越欧洲，在你选择的地方中途停留。"
+  },
+  "language": {
+    "label": "语言"
+  },
+  "common": {
+    "arrow": "→"
+  },
+  "map": {
+    "label": "行程地图",
+    "transfer": "换乘",
+    "nightHere": "在此过夜"
+  },
+  "route": {
+    "label": "行程",
+    "origin": "出发车站",
+    "destination": "到达车站",
+    "stopover": "中途停留城市",
+    "remove": "移除此中途停留",
+    "add": "＋ 添加中途停留"
+  },
+  "stay": {
+    "label": "停留方式",
+    "night": "在此过夜",
+    "break": "停留 {{hours}} 小时",
+    "fullDay": "24 小时",
+    "passThrough": "仅途经",
+    "nextMorning": "次日出发时间"
+  },
+  "departure": {
+    "label": "出发与选项",
+    "date": "出发日期",
+    "time": "最早出发时间"
+  },
+  "options": {
+    "title": "搜索选项",
+    "trainOnly": "仅限火车（不含长途汽车）",
+    "minTransfer": "最短换乘时间",
+    "minutes": "分钟",
+    "maxTransfers": "每段最多换乘次数"
+  },
+  "actions": {
+    "search": "搜索火车",
+    "swap": "⇅ 反向",
+    "swapTitle": "反转行程"
+  },
+  "status": {
+    "searching": "正在搜索 {{from}} → {{to}}…",
+    "chooseStations": "请为行程中的每个地点从列表中选择车站。",
+    "chooseDate": "请输入出发日期。",
+    "noItinerary": "此路段未找到车次。请尝试其他时间、增加中途停留，或允许乘坐长途汽车。",
+    "serviceDown": "时刻表服务无响应。请检查网络连接后重试。",
+    "badLink": "无法读取此行程链接。",
+    "example": "示例已准备好：蒙彼利埃 → 华沙。开始搜索，然后在换乘站点击“在此停留”即可在那里过夜。"
+  },
+  "errors": {
+    "geocode": "车站搜索不可用（{{status}}）",
+    "plan": "路线规划失败（{{status}}）",
+    "network": "网络错误"
+  },
+  "results": {
+    "segment": "第 {{number}} 段",
+    "from": "{{day}} {{time}} 起",
+    "loading": "正在搜索火车…",
+    "longWait": "在 {{station}} 需等待 {{duration}}：在那里中途停留可能更舒适。",
+    "stopoverHere": "在此停留",
+    "stopover": "停留",
+    "addStopoverTitle": "将 {{name}} 添加为中途停留",
+    "nightAdded": "已添加在 {{name}} 过夜",
+    "walk": "步行 {{minutes}} 分钟到 {{station}}",
+    "reservationRequired": "须预订座位",
+    "realTime": "实时",
+    "transfers_other": "换乘 {{count}} 次",
+    "stops_other": "{{count}} 个停靠站"
+  },
+  "timeline": {
+    "label": "行程时间线",
+    "title": "你的行程",
+    "doorToDoor": "全程 <b>{{duration}}</b>",
+    "night": "过夜",
+    "break": "休息",
+    "nightAt": "在 <b>{{place}}</b> · 停留 {{duration}}",
+    "breakAt": "在 <b>{{place}}</b> · {{duration}}",
+    "save": "保存此行程",
+    "share": "复制链接",
+    "trains_other": "<b>{{count}}</b> 趟火车",
+    "nights_other": "中途过夜 <b>{{count}}</b> 晚"
+  },
+  "share": {
+    "copied": "链接已复制",
+    "prompt": "复制此链接："
+  },
+  "saved": {
+    "title": "已保存的行程",
+    "empty": "暂无已保存的行程。搜索后，点击“保存此行程”即可保存在此设备上。",
+    "stored": "行程已保存在此设备上",
+    "failed": "无法保存：浏览器存储不可用",
+    "delete": "删除",
+    "deleteNamed": "删除 {{name}}"
+  },
+  "duration": {
+    "hoursMinutes": "{{hours}} 小时 {{minutes}} 分",
+    "minutes": "{{minutes}} 分钟"
+  },
+  "mode": {
+    "HIGHSPEED_RAIL": "高速列车",
+    "LONG_DISTANCE": "长途列车",
+    "NIGHT_RAIL": "夜行列车",
+    "REGIONAL_RAIL": "区域列车",
+    "REGIONAL_FAST_RAIL": "区域列车",
+    "SUBURBAN": "市郊列车",
+    "SUBWAY": "地铁",
+    "METRO": "地铁",
+    "TRAM": "有轨电车",
+    "BUS": "公交车",
+    "COACH": "长途汽车",
+    "FERRY": "渡轮",
+    "WALK": "步行"
+  },
+  "footer": "时刻表：<a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a>（开放数据，不含票价和预订）。地图 © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>。预订前请务必向运营商核实车次。"
+}

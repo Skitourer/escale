@@ -1,0 +1,136 @@
+{
+  "app": {
+    "tagline": "Pociągami po Europie<br />z wybranymi przystankami",
+    "description": "Podróże pociągiem po Europie z wybranymi przez Ciebie postojami."
+  },
+  "language": {
+    "label": "Język"
+  },
+  "common": {
+    "arrow": "→"
+  },
+  "map": {
+    "label": "Mapa podróży",
+    "transfer": "Przesiadka",
+    "nightHere": "Zanocuj tutaj"
+  },
+  "route": {
+    "label": "Podróż",
+    "origin": "Stacja początkowa",
+    "destination": "Stacja docelowa",
+    "stopover": "Miasto postoju",
+    "remove": "Usuń ten postój",
+    "add": "＋ Dodaj postój"
+  },
+  "stay": {
+    "label": "Rodzaj postoju",
+    "night": "Nocleg",
+    "break": "Przerwa {{hours}} godz.",
+    "fullDay": "24 godz.",
+    "passThrough": "Tylko przejazd",
+    "nextMorning": "odjazd następnego dnia o"
+  },
+  "departure": {
+    "label": "Odjazd i opcje",
+    "date": "Data odjazdu",
+    "time": "od godziny"
+  },
+  "options": {
+    "title": "Opcje wyszukiwania",
+    "trainOnly": "Tylko pociągi (bez autokarów)",
+    "minTransfer": "Minimalny czas przesiadki",
+    "minutes": "min",
+    "maxTransfers": "Maks. liczba przesiadek na odcinku"
+  },
+  "actions": {
+    "search": "Szukaj pociągów",
+    "swap": "⇅ Odwróć",
+    "swapTitle": "Odwróć podróż"
+  },
+  "status": {
+    "searching": "Wyszukiwanie {{from}} → {{to}}…",
+    "chooseStations": "Wybierz stację z listy dla każdego punktu podróży.",
+    "chooseDate": "Podaj datę odjazdu.",
+    "noItinerary": "Nie znaleziono połączenia na tym odcinku. Spróbuj innej godziny, dodatkowego postoju albo zezwól na autokary.",
+    "serviceDown": "Serwis rozkładów jazdy nie odpowiada. Sprawdź połączenie i spróbuj ponownie.",
+    "badLink": "Nie można odczytać linku do podróży.",
+    "example": "Przykład gotowy: Montpellier → Warszawa. Uruchom wyszukiwanie, a potem dotknij „Postój tutaj” przy stacji przesiadkowej, aby tam przenocować."
+  },
+  "errors": {
+    "geocode": "Wyszukiwanie stacji niedostępne ({{status}})",
+    "plan": "Wyznaczanie trasy nie powiodło się ({{status}})",
+    "network": "Błąd sieci"
+  },
+  "results": {
+    "segment": "Odcinek {{number}}",
+    "from": "{{day}} od {{time}}",
+    "loading": "Wyszukiwanie pociągów…",
+    "longWait": "{{duration}} oczekiwania w {{station}}: postój w tym miejscu mógłby być wygodniejszy.",
+    "stopoverHere": "Postój tutaj",
+    "stopover": "Postój",
+    "addStopoverTitle": "Dodaj {{name}} jako postój",
+    "nightAdded": "Dodano nocleg w {{name}}",
+    "walk": "Pieszo {{minutes}} min do {{station}}",
+    "reservationRequired": "rezerwacja obowiązkowa",
+    "realTime": "czas rzeczywisty",
+    "transfers_one": "{{count}} przesiadka",
+    "transfers_few": "{{count}} przesiadki",
+    "transfers_many": "{{count}} przesiadek",
+    "transfers_other": "{{count}} przesiadki",
+    "stops_one": "{{count}} przystanek",
+    "stops_few": "{{count}} przystanki",
+    "stops_many": "{{count}} przystanków",
+    "stops_other": "{{count}} przystanku"
+  },
+  "timeline": {
+    "label": "Przebieg podróży",
+    "title": "Twoja podróż",
+    "doorToDoor": "<b>{{duration}}</b> od drzwi do drzwi",
+    "night": "Noc",
+    "break": "Przerwa",
+    "nightAt": "w <b>{{place}}</b> · {{duration}} na miejscu",
+    "breakAt": "w <b>{{place}}</b> · {{duration}}",
+    "save": "Zapisz tę podróż",
+    "share": "Kopiuj link",
+    "trains_one": "<b>{{count}}</b> pociąg",
+    "trains_few": "<b>{{count}}</b> pociągi",
+    "trains_many": "<b>{{count}}</b> pociągów",
+    "trains_other": "<b>{{count}}</b> pociągu",
+    "nights_one": "<b>{{count}}</b> nocleg po drodze",
+    "nights_few": "<b>{{count}}</b> noclegi po drodze",
+    "nights_many": "<b>{{count}}</b> noclegów po drodze",
+    "nights_other": "<b>{{count}}</b> noclegu po drodze"
+  },
+  "share": {
+    "copied": "Link skopiowany",
+    "prompt": "Skopiuj ten link:"
+  },
+  "saved": {
+    "title": "Zapisane podróże",
+    "empty": "Brak zapisanych podróży. Po wyszukaniu przycisk „Zapisz tę podróż” zachowa ją na tym urządzeniu.",
+    "stored": "Podróż zapisana na tym urządzeniu",
+    "failed": "Nie można zapisać: pamięć przeglądarki niedostępna",
+    "delete": "Usuń",
+    "deleteNamed": "Usuń {{name}}"
+  },
+  "duration": {
+    "hoursMinutes": "{{hours}} godz. {{minutes}} min",
+    "minutes": "{{minutes}} min"
+  },
+  "mode": {
+    "HIGHSPEED_RAIL": "Szybka kolej",
+    "LONG_DISTANCE": "Dalekobieżny",
+    "NIGHT_RAIL": "Pociąg nocny",
+    "REGIONAL_RAIL": "Regionalny",
+    "REGIONAL_FAST_RAIL": "Regionalny",
+    "SUBURBAN": "Kolej podmiejska",
+    "SUBWAY": "Metro",
+    "METRO": "Metro",
+    "TRAM": "Tramwaj",
+    "BUS": "Autobus",
+    "COACH": "Autokar",
+    "FERRY": "Prom",
+    "WALK": "Pieszo"
+  },
+  "footer": "Rozkłady jazdy: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (otwarte dane, bez cen i rezerwacji). Mapa © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Zanim zarezerwujesz, zawsze sprawdź połączenie u przewoźników."
+}

@@ -1,0 +1,144 @@
+{
+  "app": {
+    "tagline": "قطارات عبر أوروبا<br />مع محطات توقف تختارها",
+    "description": "رحلات بالقطار عبر أوروبا، مع محطات التوقف التي تختارها."
+  },
+  "language": {
+    "label": "اللغة"
+  },
+  "common": {
+    "arrow": "←"
+  },
+  "map": {
+    "label": "خريطة الرحلة",
+    "transfer": "تبديل القطار",
+    "nightHere": "المبيت هنا"
+  },
+  "route": {
+    "label": "الرحلة",
+    "origin": "محطة المغادرة",
+    "destination": "محطة الوصول",
+    "stopover": "مدينة التوقف",
+    "remove": "إزالة محطة التوقف هذه",
+    "add": "＋ إضافة محطة توقف"
+  },
+  "stay": {
+    "label": "نوع التوقف",
+    "night": "مبيت ليلة",
+    "break": "استراحة {{hours}} س",
+    "fullDay": "24 س",
+    "passThrough": "مرور فقط",
+    "nextMorning": "المغادرة في اليوم التالي الساعة"
+  },
+  "departure": {
+    "label": "المغادرة والخيارات",
+    "date": "تاريخ المغادرة",
+    "time": "ابتداءً من"
+  },
+  "options": {
+    "title": "خيارات البحث",
+    "trainOnly": "القطارات فقط (بدون حافلات)",
+    "minTransfer": "أدنى مدة للتبديل",
+    "minutes": "دقيقة",
+    "maxTransfers": "أقصى عدد للتبديلات في كل مقطع"
+  },
+  "actions": {
+    "search": "البحث عن القطارات",
+    "swap": "⇅ عكس",
+    "swapTitle": "عكس اتجاه الرحلة"
+  },
+  "status": {
+    "searching": "جارٍ البحث {{from}} ← {{to}}…",
+    "chooseStations": "اختر محطة من القائمة لكل نقطة في الرحلة.",
+    "chooseDate": "أدخل تاريخ المغادرة.",
+    "noItinerary": "لم يُعثر على أي رحلة في هذا المقطع. جرّب وقتًا آخر أو محطة توقف وسيطة أو اسمح بالحافلات.",
+    "serviceDown": "خدمة المواعيد لا تستجيب. تحقق من الاتصال وحاول مجددًا.",
+    "badLink": "تعذّرت قراءة رابط الرحلة.",
+    "example": "المثال جاهز: مونبلييه ← وارسو. ابدأ البحث، ثم المس «توقف هنا» عند محطة تبديل لتبيت فيها."
+  },
+  "errors": {
+    "geocode": "البحث عن المحطات غير متاح ({{status}})",
+    "plan": "تعذّر حساب المسار ({{status}})",
+    "network": "خطأ في الشبكة"
+  },
+  "results": {
+    "segment": "المقطع {{number}}",
+    "from": "{{day}} ابتداءً من {{time}}",
+    "loading": "جارٍ البحث عن القطارات…",
+    "longWait": "انتظار {{duration}} في {{station}}: ربما يكون التوقف هناك أكثر راحة.",
+    "stopoverHere": "توقف هنا",
+    "stopover": "توقف",
+    "addStopoverTitle": "إضافة {{name}} كمحطة توقف",
+    "nightAdded": "أُضيفت ليلة في {{name}}",
+    "walk": "سيرًا على الأقدام {{minutes}} دقيقة حتى {{station}}",
+    "reservationRequired": "الحجز إلزامي",
+    "realTime": "في الوقت الفعلي",
+    "transfers_zero": "بدون تبديل",
+    "transfers_one": "تبديل واحد",
+    "transfers_two": "تبديلان",
+    "transfers_few": "{{count}} تبديلات",
+    "transfers_many": "{{count}} تبديلًا",
+    "transfers_other": "{{count}} تبديل",
+    "stops_zero": "بدون محطات",
+    "stops_one": "محطة واحدة",
+    "stops_two": "محطتان",
+    "stops_few": "{{count}} محطات",
+    "stops_many": "{{count}} محطة",
+    "stops_other": "{{count}} محطة"
+  },
+  "timeline": {
+    "label": "التسلسل الزمني للرحلة",
+    "title": "رحلتك",
+    "doorToDoor": "<b>{{duration}}</b> من الباب إلى الباب",
+    "night": "ليلة",
+    "break": "استراحة",
+    "nightAt": "في <b>{{place}}</b> · {{duration}} في المكان",
+    "breakAt": "في <b>{{place}}</b> · {{duration}}",
+    "save": "حفظ هذه الرحلة",
+    "share": "نسخ الرابط",
+    "trains_zero": "<b>{{count}}</b> قطار",
+    "trains_one": "<b>قطار</b> واحد",
+    "trains_two": "<b>قطاران</b>",
+    "trains_few": "<b>{{count}}</b> قطارات",
+    "trains_many": "<b>{{count}}</b> قطارًا",
+    "trains_other": "<b>{{count}}</b> قطار",
+    "nights_zero": "<b>{{count}}</b> ليلة",
+    "nights_one": "<b>ليلة</b> واحدة في محطة توقف",
+    "nights_two": "<b>ليلتان</b> في محطات التوقف",
+    "nights_few": "<b>{{count}}</b> ليالٍ في محطات التوقف",
+    "nights_many": "<b>{{count}}</b> ليلة في محطات التوقف",
+    "nights_other": "<b>{{count}}</b> ليلة في محطات التوقف"
+  },
+  "share": {
+    "copied": "تم نسخ الرابط",
+    "prompt": "انسخ هذا الرابط:"
+  },
+  "saved": {
+    "title": "الرحلات المحفوظة",
+    "empty": "لا توجد رحلات محفوظة. بعد البحث، يحتفظ زر «حفظ هذه الرحلة» بها على هذا الجهاز.",
+    "stored": "حُفظت الرحلة على هذا الجهاز",
+    "failed": "تعذّر الحفظ: تخزين المتصفح غير متاح",
+    "delete": "حذف",
+    "deleteNamed": "حذف {{name}}"
+  },
+  "duration": {
+    "hoursMinutes": "{{hours}} س {{minutes}} د",
+    "minutes": "{{minutes}} د"
+  },
+  "mode": {
+    "HIGHSPEED_RAIL": "فائق السرعة",
+    "LONG_DISTANCE": "مسافات طويلة",
+    "NIGHT_RAIL": "قطار ليلي",
+    "REGIONAL_RAIL": "إقليمي",
+    "REGIONAL_FAST_RAIL": "إقليمي",
+    "SUBURBAN": "ضواحي",
+    "SUBWAY": "مترو",
+    "METRO": "مترو",
+    "TRAM": "ترام",
+    "BUS": "حافلة",
+    "COACH": "حافلة سفر",
+    "FERRY": "عبّارة",
+    "WALK": "سيرًا على الأقدام"
+  },
+  "footer": "المواعيد: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (بيانات مفتوحة، بدون أسعار أو حجز). الخريطة © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. تحقق دائمًا من الرحلة لدى المشغّلين قبل الحجز."
+}
