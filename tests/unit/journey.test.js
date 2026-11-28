@@ -1,0 +1,89 @@
+import { describe, expect, it } from "vitest";
+import { InvalidJourneyError, parseJourney } from "../../src/journey.js";
+
+const valid = {
+  v: 1,
+  points: [
+    { id: "alpha", name: "Alpha", lat: 45, lon: 5, tz: "Europe/Paris" },
+    { id: "beta", name: "Beta", lat: 46, lon: 6 },
+    null,
+  ],
+  stays: [{ type: "nuit", dep: "08:30" }],
+  date: "2026-12-08",
+  time: "07:00",
+  opts: { trainOnly: true, minTransfer: 15, maxTransfers: 6 },
+  name: "Alpha → Beta",
+  saved: 1_790_000_000_000,
+};
+
+/**
+ * @param {(journey: any) => void} change
+ */
+function variant(change) {
+  const copy = structuredClone(valid);
+  change(copy);
+  return copy;
+}
+
+describe("parseJourney", () => {
+  it("accepts a valid journey and returns a clean copy", () => {
+    const withExtra = variant((journey) => {
+      journey.points[0].onerror = "alert(1)";
+      journey.unexpected = true;
+    });
+    expect(parseJourney(withExtra)).toEqual(valid);
+  });
+
+  it("accepts breaks and an empty departure time", () => {
+    const journey = variant((copy) => {
+      copy.stays = [{ type: "pause", min: 240 }];
+      copy.time = "";
+      delete copy.opts;
+    });
+    expect(parseJourney(journey).stays).toEqual([{ type: "pause", min: 240 }]);
+  });
+
+  it.each([
+    [
+      "markup in a night departure time",
+      (/** @type {any} */ j) =>
+        (j.stays[0].dep = '"><img src=x onerror=alert(1)>'),
+    ],
+    [
+      "an unknown time zone",
+      (/** @type {any} */ j) => (j.points[0].tz = "Mars/Olympus"),
+    ],
+    [
+      "a missing station name",
+      (/** @type {any} */ j) => delete j.points[1].name,
+    ],
+    [
+      "coordinates out of range",
+      (/** @type {any} */ j) => (j.points[0].lat = 123),
+    ],
+    [
+      "a stay count that does not match",
+      (/** @type {any} */ j) => j.stays.push({ type: "pause", min: 0 }),
+    ],
+    [
+      "an unknown stay type",
+      (/** @type {any} */ j) => (j.stays[0] = { type: "camping" }),
+    ],
+    ["a malformed date", (/** @type {any} */ j) => (j.date = "8/12/2026")],
+    ["an impossible time", (/** @type {any} */ j) => (j.time = "25:00")],
+    ["an unknown version", (/** @type {any} */ j) => (j.v = 2)],
+    ["invalid options", (/** @type {any} */ j) => (j.opts.maxTransfers = 99)],
+    ["a too long name", (/** @type {any} */ j) => (j.name = "x".repeat(301))],
+    [
+      "too many places",
+      (/** @type {any} */ j) => (j.points = Array(13).fill(null)),
+    ],
+  ])("rejects %s", (_, change) => {
+    expect(() => parseJourney(variant(change))).toThrow(InvalidJourneyError);
+  });
+
+  it("rejects values that are not journeys", () => {
+    expect(() => parseJourney(null)).toThrow(InvalidJourneyError);
+    expect(() => parseJourney([valid])).toThrow(InvalidJourneyError);
+  });
+});

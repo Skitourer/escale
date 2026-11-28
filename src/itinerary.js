@@ -47,10 +47,18 @@ export function trainName(leg) {
 
 /**
  * Short name for chips: drops a trailing train number ("TGV INOUI 12188" -> "TGV INOUI").
+ * Written without a backtracking regular expression: names come from the API.
  * @param {string} name
  */
 export function shortTrainName(name) {
-  return name.replace(/\s+\d{3,}$/, "") || name;
+  const words = name.trim().split(" ");
+  const last = words[words.length - 1];
+  const isTrainNumber =
+    last.length >= 3 &&
+    [...last].every((character) => character >= "0" && character <= "9");
+  return words.length > 1 && isTrainNumber
+    ? words.slice(0, -1).join(" ").trimEnd()
+    : name;
 }
 
 /**

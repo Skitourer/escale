@@ -46,3 +46,30 @@ test("a shared link restores the journey", async ({ page }) => {
   );
   await expect(page.locator(".seg .it")).toHaveCount(2);
 });
+
+test("a tampered share link is rejected without running its content", async ({
+  page,
+}) => {
+  /** @type {string[]} */
+  const dialogs = [];
+  page.on("dialog", async (dialog) => {
+    dialogs.push(dialog.message());
+    await dialog.dismiss();
+  });
+  const journey = {
+    v: 1,
+    points: [
+      { id: "a", name: "Alpha", lat: 45, lon: 5 },
+      { id: "s", name: "Stop", lat: 46, lon: 6 },
+      { id: "b", name: "Beta", lat: 47, lon: 7 },
+    ],
+    stays: [{ type: "nuit", dep: '"><img src=x onerror=alert(1)>' }],
+    date: "2026-12-08",
+    time: "07:00",
+  };
+  const encoded = Buffer.from(JSON.stringify(journey)).toString("base64url");
+  await page.goto("/?v=" + encoded);
+  await expect(page.locator("#status")).toContainText("illisible");
+  await expect(page.locator("img[src=x]")).toHaveCount(0);
+  expect(dialogs).toEqual([]);
+});

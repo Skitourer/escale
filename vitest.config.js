@@ -9,6 +9,7 @@ export default defineConfig({
       include: [
         "src/api.js",
         "src/itinerary.js",
+        "src/journey.js",
         "src/share.js",
         "src/time.js",
       ],

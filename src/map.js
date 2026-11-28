@@ -81,7 +81,8 @@ export function createJourneyMap(elementId, createStopoverButton) {
           ...(walking ? { dashArray: "4 6" } : {}),
         };
         L.polyline(path, style)
-          .bindTooltip(legLabel(leg), { sticky: true })
+          // Leaflet renders tooltip strings as HTML.
+          .bindTooltip(escapeHtml(legLabel(leg)), { sticky: true })
           .addTo(layer);
         bounds.push(...path);
       });
@@ -119,7 +120,7 @@ export function createJourneyMap(elementId, createStopoverButton) {
         }),
         zIndexOffset: 1000,
       })
-        .bindTooltip(place.name)
+        .bindTooltip(escapeHtml(place.name))
         .addTo(layer);
       bounds.push([place.lat, place.lon]);
     });

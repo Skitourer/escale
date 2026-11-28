@@ -17,6 +17,7 @@ import {
   transitLegs,
 } from "./itinerary.js";
 import { createJourneyMap } from "./map.js";
+import { parseJourney } from "./journey.js";
 import { decodeJourney, encodeJourney } from "./share.js";
 import { readSavedJourneys, writeSavedJourneys } from "./storage.js";
 import {
@@ -34,7 +35,7 @@ import {
 /** @typedef {import("./types.js").Itinerary} Itinerary */
 /** @typedef {import("./types.js").Leg} Leg */
 /** @typedef {import("./types.js").SearchOptions} SearchOptions */
-/** @typedef {import("./storage.js").SavedJourney} SavedJourney */
+/** @typedef {import("./journey.js").SavedJourney} SavedJourney */
 
 /**
  * @typedef {object} Segment
@@ -211,7 +212,7 @@ function stayControl(index) {
       <option value="1440">24 h</option>
       <option value="0">Simple passage</option>
     </select>
-    <span ${stay.type === "nuit" ? "" : "hidden"}>départ le lendemain à <input type="time" id="stay-dep-${index}" value="${stay.type === "nuit" ? stay.dep : DEFAULT_NIGHT_DEPARTURE}"></span>`;
+    <span ${stay.type === "nuit" ? "" : "hidden"}>départ le lendemain à <input type="time" id="stay-dep-${index}" value="${escapeHtml(stay.type === "nuit" ? stay.dep : DEFAULT_NIGHT_DEPARTURE)}"></span>`;
   const select = /** @type {HTMLSelectElement} */ (box.querySelector("select"));
   const nextMorning = /** @type {HTMLSpanElement} */ (
     box.querySelector("span")
@@ -862,14 +863,24 @@ function start() {
   const shared = new URLSearchParams(location.search).get("v");
   if (shared) {
     try {
-      restore(/** @type {SavedJourney} */ (decodeJourney(shared)), true);
+      restore(parseJourney(decodeJourney(shared)), true);
       renderSavedJourneys();
       return;
     } catch {
+      // Unreadable or tampered link: show the example journey, but keep the error visible.
+      showExample();
       setStatus("Le lien de voyage est illisible.", true);
+      return;
     }
   }
-  // Example on first launch: Montpellier → Warsaw, the test case of the prototype.
+  showExample();
+  setStatus(
+    "Exemple prêt : Montpellier → Varsovie. Lancez la recherche, puis touchez « Étape ici » sur une gare de correspondance pour y dormir.",
+  );
+}
+
+/** Example on first launch: Montpellier → Warsaw, the test case of the prototype. */
+function showExample() {
   places = [
     {
       id: "es-RENFE-Larga-Distancia-y-AVE_87173",
@@ -889,9 +900,6 @@ function start() {
   stays = [];
   renderAll();
   renderSavedJourneys();
-  setStatus(
-    "Exemple prêt : Montpellier → Varsovie. Lancez la recherche, puis touchez « Étape ici » sur une gare de correspondance pour y dormir.",
-  );
 }
 
 start();

@@ -72,6 +72,15 @@ describe("train names", () => {
   it("drops trailing train numbers in chips", () => {
     expect(shortTrainName("Express 12188")).toBe("Express");
     expect(shortTrainName("RE 5")).toBe("RE 5");
+    expect(shortTrainName("12188")).toBe("12188");
+    expect(shortTrainName("TGV  12188")).toBe("TGV");
+  });
+
+  it("handles hostile names in linear time", () => {
+    const name = "A" + " ".repeat(100_000) + "x";
+    const start = performance.now();
+    expect(shortTrainName(name)).toBe(name);
+    expect(performance.now() - start).toBeLessThan(200);
   });
 });
 

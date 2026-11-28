@@ -1,29 +1,33 @@
 /** Journeys saved on the device (localStorage). */
 
+import { parseJourney } from "./journey.js";
+
+/** @typedef {import("./journey.js").SavedJourney} SavedJourney */
+
 const STORAGE_ITEM = "escale.trips.v1"; // gitleaks:allow (localStorage item name, not a secret)
 const MAX_SAVED_JOURNEYS = 20;
 
 /**
- * @typedef {object} SavedJourney
- * @property {number} v Format version.
- * @property {(import("./types.js").Place | null)[]} points
- * @property {import("./types.js").Stay[]} stays
- * @property {string} date
- * @property {string} time
- * @property {import("./types.js").SearchOptions} [opts]
- * @property {(string | null)[]} [sel]
- * @property {string} [name]
- * @property {number} [saved]
+ * Saved journeys; entries that do not have the expected shape are skipped.
+ * @returns {SavedJourney[]}
  */
-
-/** @returns {SavedJourney[]} */
 export function readSavedJourneys() {
+  /** @type {unknown} */
+  let stored;
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_ITEM) ?? "[]") || [];
+    stored = JSON.parse(localStorage.getItem(STORAGE_ITEM) ?? "[]");
   } catch {
     // Private browsing or corrupted data: behave as if nothing was saved.
     return [];
   }
+  if (!Array.isArray(stored)) return [];
+  return stored.flatMap((entry) => {
+    try {
+      return [parseJourney(entry)];
+    } catch {
+      return [];
+    }
+  });
 }
 
 /**
