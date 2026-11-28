@@ -242,9 +242,10 @@ approved. An approval covers the proposed action only.
 
 ## Project exceptions
 
-- No build step, no package manager yet: the app is static files served as is
-  (`index.html`, `sw.js`). Tooling (prettier, `tsc --checkJs`, vitest, Playwright) is to be
-  added in the "Conventions" milestone, with its ADR.
+- No build step: the app is static files served as is (`index.html`, `sw.js`); npm only
+  manages development tools ([ADR 0001](docs/adr/0001-javascript-tooling.md)). Add
+  dependencies with `npx npm@11 install` (npm 10 fails on vitest's peers).
+- `AGENTS.md` is not formatted by prettier, to stay identical to the shared template.
 - Docs are a single README for now; MkDocs comes when there is more than one page of docs.
 
 ## Project specifics
@@ -258,13 +259,19 @@ trains…).
 **Commands.**
 
 ```bash
-python -m http.server 8000   # then open http://localhost:8000
+npm ci && npx playwright install chromium   # once
+npm start                                   # http://localhost:8000
+npm run check                               # format, types, unit and e2e tests
+uvx pre-commit install                      # once: gitleaks, prettier, types
 ```
+
+Playwright can use an existing Chromium through `CHROMIUM_EXECUTABLE_PATH` (`.env.example`).
 
 Published with GitHub Pages from `main` at https://skitourer.github.io/escale/.
 
 **Layout.** `index.html` (UI, styles and logic, to be split into ES modules) · `sw.js`
-(offline shell) · `manifest.webmanifest` · `icon.svg`.
+(offline shell) · `manifest.webmanifest` · `icon.svg` · `scripts/serve.js` (local static
+server) · `tests/unit` (vitest) · `tests/e2e` (Playwright, offline) · `docs/adr`.
 
 **External services.** Transitous API: free for open-source, non-commercial use, best
 effort; keep requests user-triggered, no scraping (full dataset is downloadable).

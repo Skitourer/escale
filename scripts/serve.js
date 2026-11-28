@@ -34,8 +34,10 @@ function resolveFile(urlPath) {
 
 const server = createServer(async (request, response) => {
   const url = new URL(request.url ?? "/", "http://localhost");
-  let filePath = resolveFile(url.pathname);
+  /** @type {string | null} */
+  let filePath = null;
   try {
+    filePath = resolveFile(url.pathname);
     if (filePath && (await stat(filePath)).isDirectory())
       filePath = join(filePath, "index.html");
     if (!filePath || !(await stat(filePath)).isFile())
