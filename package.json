@@ -15,7 +15,8 @@
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.sw.json",
     "test": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "check": "npm run format:check && npm run typecheck && npm test && npm run test:e2e"
+    "check": "npm run format:check && npm run typecheck && npm test && npm run test:e2e",
+    "screenshot": "node scripts/screenshot.js"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",

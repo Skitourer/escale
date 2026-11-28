@@ -1,66 +1,80 @@
 # Escale
 
-**Planifier un voyage en train à travers l'Europe, simplement, et s'arrêter où l'on veut.**
+[Français](README.fr.md)
 
-Escale cherche les trains entre deux villes européennes et laisse ajouter des étapes : une nuit à Francfort, une pause de 4 h à Munich. Simple par défaut, avec des options à activer selon le voyage (étapes, et bientôt vélo, train de nuit, accessibilité).
+**Plan a train journey across Europe, simply, and stop wherever you like.**
 
-👉 **[Ouvrir l'appli](https://skitourer.github.io/escale/)**
+Escale finds trains between two European cities and lets you add stopovers: a night in
+Frankfurt, a 4-hour break in Munich. For travellers who prefer the train to the plane and
+find multi-country trips hard to plan. Simple by default, with options to turn on when a
+journey needs them.
 
-Application web installable sur téléphone (PWA), sans serveur : elle interroge directement l'API ouverte [Transitous](https://transitous.org) (moteur MOTIS, données GTFS/NeTEx des opérateurs européens).
+👉 **[Open the app](https://skitourer.github.io/escale/)**
 
-## Fonctions
+<p>
+  <img src="docs/screenshot-en-results.png" alt="Itineraries for each segment, with a 'Stop here' button on transfer stations" width="45%">
+  <img src="docs/screenshot-en-timeline.png" alt="Day-by-day timeline of a journey with a night in Munich" width="45%">
+</p>
 
-- Recherche de gares avec suggestions.
-- Étapes ajoutées **avant** la recherche (bouton « Ajouter une étape ») ou **après** (bouton « Étape ici » sur une gare de correspondance, un arrêt intermédiaire ou un point de la carte).
-- Pour chaque étape : nuit sur place (départ le lendemain à l'heure choisie), pause de 2 à 24 h, ou simple passage.
-- Recherche enchaînée tronçon par tronçon : changer de train sur un tronçon recalcule automatiquement la suite.
-- Alerte sur les longues attentes en gare (plus de 90 min).
-- Carte du parcours réel des trains, couleur par type de train.
-- Frise du voyage jour par jour.
-- Voyages enregistrés sur l'appareil et partage par lien.
-- Options : train uniquement, correspondance minimale, nombre maximal de correspondances.
+An installable web app (PWA) with no server: it calls the open
+[Transitous](https://transitous.org) API directly (MOTIS routing over the GTFS/NeTEx data
+of European operators). Available in 15 languages: English, French, German, Spanish,
+Italian, Polish, Dutch, Portuguese, Romanian, Czech, Swedish, Greek, Ukrainian, Arabic and
+Chinese.
 
-## Lancer en local
+## Features
 
-Sans rien installer :
+- Station search with suggestions.
+- Stopovers added **before** searching ("Add a stopover") or **after** ("Stop here" on a
+  transfer station, an intermediate stop or a point on the map).
+- For each stopover: a night there (leave the next day at a chosen time), a 2 to 24-hour
+  break, or just passing through.
+- Search chained segment by segment: choosing another train re-plans the rest.
+- Warning on long waits at a station (over 90 minutes).
+- Map of the actual train routes, coloured by train type.
+- Day-by-day journey timeline.
+- Journeys saved on the device and shared by link.
+- Options: trains only, minimum transfer time, maximum number of transfers.
+
+## Quick start
 
 ```bash
-python3 -m http.server 8000
-# puis http://localhost:8000
+npm ci                            # development tools (Node 22)
+npx playwright install chromium   # browser for end-to-end tests
+npm start                         # http://localhost:8000
+npm run check                     # format, types, unit and end-to-end tests
 ```
 
-Pour développer (Node 22) :
+Without installing anything: `python3 -m http.server 8000`.
 
-```bash
-npm ci                                # outils de développement
-npx playwright install chromium       # navigateur des tests de bout en bout
-npm start                             # http://localhost:8000
-npm run check                         # formatage, types, tests
-uvx pre-commit install                # hooks : gitleaks, prettier, types
-```
+## Documentation
 
-Choix de l'outillage : [ADR 0001](docs/adr/0001-javascript-tooling.fr.md).
+- [Contributing](CONTRIBUTING.md), including translations.
+- [Security policy](SECURITY.md).
+- Decisions: [tooling](docs/adr/0001-javascript-tooling.md),
+  [continuous integration](docs/adr/0002-continuous-integration.md),
+  [ES modules](docs/adr/0003-es-modules.md),
+  [internationalisation](docs/adr/0004-internationalisation.md).
+- Publishing: GitHub Pages from `main` (Settings → Pages → Deploy from branch → `main` /
+  root). The app can then be installed from the phone's browser ("Add to Home Screen").
+- `npm run screenshot -- <language>` regenerates the screenshots with fictitious
+  timetables.
 
-## Publier sur GitHub Pages
+## Limits
 
-Settings → Pages → Deploy from branch → `main` / racine. L'appli est alors installable depuis le navigateur du téléphone (« Ajouter à l'écran d'accueil »).
+- No prices or booking: no open source provides them.
+- Rail coverage depends on the data each country publishes; some cross-border trains may
+  be missing.
+- The Transitous API is free for open-source, non-commercial projects, on a best-effort
+  basis ([terms](https://transitous.org/api/)).
 
-## Limites
+## Ideas
 
-- Pas de prix ni de réservation : aucune source ouverte ne les fournit.
-- La couverture ferroviaire dépend des données publiées par chaque pays ; certains trains transfrontaliers peuvent manquer.
-- L'API Transitous est gratuite pour les projets open source non commerciaux, sur la base du meilleur effort ([conditions](https://transitous.org/api/)).
-
-## Pistes
-
-- Plusieurs options par étape (ex. « nuit à Munich ou à Berlin, la plus rapide »).
-- Liens directs vers la billetterie de chaque opérateur.
-- Gares favorites et préférences (trains de nuit, couchettes).
-
-## Contribuer
-
-Voir [CONTRIBUTING.fr.md](CONTRIBUTING.fr.md) ; signaler une faille de sécurité : [SECURITY.fr.md](SECURITY.fr.md).
+- Several options per stopover (e.g. "night in Munich or Berlin, whichever is faster").
+- Direct links to each operator's ticket office.
+- Favourite stations and preferences (night trains, couchettes).
 
 ## Licence
 
-MIT. Développé avec l'aide de Claude (Anthropic). Horaires © contributeurs Transitous et opérateurs ; carte © contributeurs OpenStreetMap.
+MIT. Developed with the help of Claude (Anthropic). Timetables © Transitous contributors
+and operators; map © OpenStreetMap contributors.

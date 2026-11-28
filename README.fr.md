@@ -1,0 +1,80 @@
+# Escale
+
+[English](README.md)
+
+**Planifier un voyage en train à travers l'Europe, simplement, et s'arrêter où l'on veut.**
+
+Escale cherche les trains entre deux villes européennes et laisse ajouter des étapes : une
+nuit à Francfort, une pause de 4 h à Munich. Pour les voyageurs qui préfèrent le train à
+l'avion et trouvent difficile d'organiser un trajet à travers plusieurs pays. Simple par
+défaut, avec des options à activer quand le voyage le demande.
+
+👉 **[Ouvrir l'appli](https://skitourer.github.io/escale/)**
+
+<p>
+  <img src="docs/screenshot-fr-results.png" alt="Trajets de chaque tronçon, avec un bouton « Étape ici » sur les gares de correspondance" width="45%">
+  <img src="docs/screenshot-fr-timeline.png" alt="Frise jour par jour d'un voyage avec une nuit à Munich" width="45%">
+</p>
+
+Application web installable (PWA), sans serveur : elle interroge directement l'API ouverte
+[Transitous](https://transitous.org) (moteur MOTIS, données GTFS/NeTEx des opérateurs
+européens). Disponible en 15 langues : anglais, français, allemand, espagnol, italien,
+polonais, néerlandais, portugais, roumain, tchèque, suédois, grec, ukrainien, arabe et
+chinois.
+
+## Fonctions
+
+- Recherche de gares avec suggestions.
+- Étapes ajoutées **avant** la recherche (« Ajouter une étape ») ou **après** (« Étape
+  ici » sur une gare de correspondance, un arrêt intermédiaire ou un point de la carte).
+- Pour chaque étape : nuit sur place (départ le lendemain à l'heure choisie), pause de 2 à
+  24 h, ou simple passage.
+- Recherche enchaînée tronçon par tronçon : choisir un autre train recalcule la suite.
+- Alerte sur les longues attentes en gare (plus de 90 min).
+- Carte du parcours réel des trains, couleur par type de train.
+- Frise du voyage jour par jour.
+- Voyages enregistrés sur l'appareil et partage par lien.
+- Options : train uniquement, correspondance minimale, nombre maximal de correspondances.
+
+## Démarrage rapide
+
+```bash
+npm ci                            # outils de développement (Node 22)
+npx playwright install chromium   # navigateur des tests de bout en bout
+npm start                         # http://localhost:8000
+npm run check                     # formatage, types, tests unitaires et de bout en bout
+```
+
+Sans rien installer : `python3 -m http.server 8000`.
+
+## Documentation
+
+- [Contribuer](CONTRIBUTING.fr.md), y compris les traductions.
+- [Politique de sécurité](SECURITY.fr.md).
+- Décisions : [outillage](docs/adr/0001-javascript-tooling.fr.md),
+  [intégration continue](docs/adr/0002-continuous-integration.fr.md),
+  [modules ES](docs/adr/0003-es-modules.fr.md),
+  [internationalisation](docs/adr/0004-internationalisation.fr.md).
+- Publication : GitHub Pages depuis `main` (Settings → Pages → Deploy from branch →
+  `main` / racine). L'appli s'installe ensuite depuis le navigateur du téléphone
+  (« Ajouter à l'écran d'accueil »).
+- `npm run screenshot -- <langue>` régénère les captures avec des horaires fictifs.
+
+## Limites
+
+- Pas de prix ni de réservation : aucune source ouverte ne les fournit.
+- La couverture ferroviaire dépend des données publiées par chaque pays ; certains trains
+  transfrontaliers peuvent manquer.
+- L'API Transitous est gratuite pour les projets open source non commerciaux, sur la base
+  du meilleur effort ([conditions](https://transitous.org/api/)).
+
+## Pistes
+
+- Plusieurs options par étape (ex. « nuit à Munich ou à Berlin, la plus rapide »).
+- Liens directs vers la billetterie de chaque opérateur.
+- Gares favorites et préférences (trains de nuit, couchettes).
+
+## Licence
+
+MIT. Développé avec l'aide de Claude (Anthropic). Horaires © contributeurs Transitous et
+opérateurs ; carte © contributeurs OpenStreetMap.
