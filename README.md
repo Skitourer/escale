@@ -43,6 +43,10 @@ Settings → Pages → Deploy from branch → `main` / racine. L'appli est alors
 - Liens directs vers la billetterie de chaque opérateur.
 - Gares favorites et préférences (trains de nuit, couchettes).
 
+## Contribuer
+
+Voir [CONTRIBUTING.fr.md](CONTRIBUTING.fr.md) ; signaler une faille de sécurité : [SECURITY.fr.md](SECURITY.fr.md).
+
 ## Licence
 
 MIT. Développé avec l'aide de Claude (Anthropic). Horaires © contributeurs Transitous et opérateurs ; carte © contributeurs OpenStreetMap.
