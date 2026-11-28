@@ -7,9 +7,18 @@ Merci de votre intérêt pour Escale. Les conventions des agents et contributeur
 
 ## Lancer en local
 
+Nécessite Node 22 et [uv](https://docs.astral.sh/uv/) (pour pre-commit).
+
 ```bash
-python -m http.server 8000   # puis ouvrir http://localhost:8000
+npm ci                            # outils de développement
+npx playwright install chromium   # navigateur des tests de bout en bout
+npm start                         # puis ouvrir http://localhost:8000
+uvx pre-commit install            # hooks : gitleaks, prettier, types
 ```
+
+Avant d'ouvrir une pull request, lancer `npm run check` (formatage, types, tests
+unitaires et de bout en bout). Choix de l'outillage :
+[ADR 0001](docs/adr/0001-javascript-tooling.fr.md).
 
 ## Méthode de travail
 

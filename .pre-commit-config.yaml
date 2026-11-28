@@ -1,0 +1,19 @@
+# Install once with: uvx pre-commit install
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: prettier
+        name: prettier
+        entry: npx prettier --check --ignore-unknown
+        language: system
+        types: [text]
+      - id: typecheck
+        name: tsc (checkJs)
+        entry: npm run typecheck
+        language: system
+        files: \.js$
+        pass_filenames: false

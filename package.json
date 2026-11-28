@@ -1,0 +1,29 @@
+{
+  "name": "escale",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Train journeys across Europe with user-chosen stopovers.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node tests/serve.js",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.sw.json",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check": "npm run format:check && npm run typecheck && npm test && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/leaflet": "1.9.22",
+    "@types/node": "22.20.7",
+    "leaflet": "1.9.4",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "vitest": "5.0.5"
+  }
+}

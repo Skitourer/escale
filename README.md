@@ -22,10 +22,24 @@ Application web installable sur téléphone (PWA), sans serveur : elle interroge
 
 ## Lancer en local
 
+Sans rien installer :
+
 ```bash
 python3 -m http.server 8000
 # puis http://localhost:8000
 ```
+
+Pour développer (Node 22) :
+
+```bash
+npm ci                                # outils de développement
+npx playwright install chromium       # navigateur des tests de bout en bout
+npm start                             # http://localhost:8000
+npm run check                         # formatage, types, tests
+uvx pre-commit install                # hooks : gitleaks, prettier, types
+```
+
+Choix de l'outillage : [ADR 0001](docs/adr/0001-javascript-tooling.fr.md).
 
 ## Publier sur GitHub Pages
 
