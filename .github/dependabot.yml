@@ -5,8 +5,17 @@ updates:
     schedule:
       interval: weekly
     groups:
+      # Minor and patch updates in one PR; major updates come one by one (they need approval).
       dev-tools:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      # Types must match the Node version in .node-version (22).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # TypeScript 7 (native port) is to be evaluated first (ADR 0001).
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: build
   - package-ecosystem: github-actions
