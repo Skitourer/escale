@@ -1,0 +1,128 @@
+{
+  "app": {
+    "tagline": "Tåg genom Europa<br />med egna uppehåll",
+    "description": "Tågresor genom Europa, med de uppehåll du själv väljer."
+  },
+  "language": {
+    "label": "Språk"
+  },
+  "common": {
+    "arrow": "→"
+  },
+  "map": {
+    "label": "Resekarta",
+    "transfer": "Byte",
+    "nightHere": "Övernatta här"
+  },
+  "route": {
+    "label": "Resa",
+    "origin": "Avgångsstation",
+    "destination": "Ankomststation",
+    "stopover": "Uppehållsort",
+    "remove": "Ta bort det här uppehållet",
+    "add": "＋ Lägg till ett uppehåll"
+  },
+  "stay": {
+    "label": "Typ av uppehåll",
+    "night": "Övernattning",
+    "break": "Paus {{hours}} tim",
+    "fullDay": "24 tim",
+    "passThrough": "Bara genomresa",
+    "nextMorning": "avgång nästa dag kl."
+  },
+  "departure": {
+    "label": "Avgång och alternativ",
+    "date": "Avgång den",
+    "time": "från"
+  },
+  "options": {
+    "title": "Sökalternativ",
+    "trainOnly": "Endast tåg (inga bussar)",
+    "minTransfer": "Minsta bytestid",
+    "minutes": "min",
+    "maxTransfers": "Max antal byten per delsträcka"
+  },
+  "actions": {
+    "search": "Sök tåg",
+    "swap": "⇅ Vänd",
+    "swapTitle": "Vänd resan"
+  },
+  "status": {
+    "searching": "Söker {{from}} → {{to}}…",
+    "chooseStations": "Välj en station i listan för varje punkt på resan.",
+    "chooseDate": "Ange ett avresedatum.",
+    "noItinerary": "Ingen förbindelse hittades på den här delsträckan. Prova en annan tid, ett extra uppehåll eller tillåt bussar.",
+    "serviceDown": "Tidtabellstjänsten svarar inte. Kontrollera anslutningen och försök igen.",
+    "badLink": "Reselänken går inte att läsa.",
+    "example": "Exempel klart: Montpellier → Warszawa. Starta sökningen och tryck sedan på ”Stanna här” vid en bytesstation för att övernatta där."
+  },
+  "errors": {
+    "geocode": "Stationssökning är inte tillgänglig ({{status}})",
+    "plan": "Ruttberäkningen misslyckades ({{status}})",
+    "network": "Nätverksfel"
+  },
+  "results": {
+    "segment": "Delsträcka {{number}}",
+    "from": "{{day}} från {{time}}",
+    "loading": "Söker tåg…",
+    "longWait": "{{duration}} väntan i {{station}}: ett uppehåll där kanske vore bekvämare.",
+    "stopoverHere": "Stanna här",
+    "stopover": "Uppehåll",
+    "addStopoverTitle": "Lägg till {{name}} som uppehåll",
+    "nightAdded": "Övernattning i {{name}} tillagd",
+    "walk": "Gå {{minutes}} min till {{station}}",
+    "reservationRequired": "platsbokning krävs",
+    "realTime": "realtid",
+    "transfers_one": "{{count}} byte",
+    "transfers_other": "{{count}} byten",
+    "stops_one": "{{count}} hållplats",
+    "stops_other": "{{count}} hållplatser"
+  },
+  "timeline": {
+    "label": "Resans förlopp",
+    "title": "Din resa",
+    "doorToDoor": "<b>{{duration}}</b> från dörr till dörr",
+    "night": "Natt",
+    "break": "Paus",
+    "nightAt": "i <b>{{place}}</b> · {{duration}} på plats",
+    "breakAt": "i <b>{{place}}</b> · {{duration}}",
+    "save": "Spara den här resan",
+    "share": "Kopiera länken",
+    "trains_one": "<b>{{count}}</b> tåg",
+    "trains_other": "<b>{{count}}</b> tåg",
+    "nights_one": "<b>{{count}}</b> övernattning längs vägen",
+    "nights_other": "<b>{{count}}</b> övernattningar längs vägen"
+  },
+  "share": {
+    "copied": "Länken har kopierats",
+    "prompt": "Kopiera den här länken:"
+  },
+  "saved": {
+    "title": "Sparade resor",
+    "empty": "Inga sparade resor. Efter en sökning behåller ”Spara den här resan” den på den här enheten.",
+    "stored": "Resan har sparats på den här enheten",
+    "failed": "Kan inte spara: webbläsarens lagring är inte tillgänglig",
+    "delete": "Ta bort",
+    "deleteNamed": "Ta bort {{name}}"
+  },
+  "duration": {
+    "hoursMinutes": "{{hours}} tim {{minutes}} min",
+    "minutes": "{{minutes}} min"
+  },
+  "mode": {
+    "HIGHSPEED_RAIL": "Höghastighetståg",
+    "LONG_DISTANCE": "Fjärrtåg",
+    "NIGHT_RAIL": "Nattåg",
+    "REGIONAL_RAIL": "Regionaltåg",
+    "REGIONAL_FAST_RAIL": "Regionaltåg",
+    "SUBURBAN": "Pendeltåg",
+    "SUBWAY": "Tunnelbana",
+    "METRO": "Tunnelbana",
+    "TRAM": "Spårvagn",
+    "BUS": "Buss",
+    "COACH": "Långfärdsbuss",
+    "FERRY": "Färja",
+    "WALK": "Gång"
+  },
+  "footer": "Tidtabeller: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (öppna data, utan priser eller bokning). Karta © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Kontrollera alltid en förbindelse hos trafikföretagen innan du bokar."
+}

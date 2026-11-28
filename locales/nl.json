@@ -1,0 +1,128 @@
+{
+  "app": {
+    "tagline": "Met de trein door Europa<br />met zelfgekozen tussenstops",
+    "description": "Treinreizen door Europa, met tussenstops naar keuze."
+  },
+  "language": {
+    "label": "Taal"
+  },
+  "common": {
+    "arrow": "→"
+  },
+  "map": {
+    "label": "Reiskaart",
+    "transfer": "Overstap",
+    "nightHere": "Hier overnachten"
+  },
+  "route": {
+    "label": "Reis",
+    "origin": "Vertrekstation",
+    "destination": "Aankomststation",
+    "stopover": "Tussenstop",
+    "remove": "Deze tussenstop verwijderen",
+    "add": "＋ Tussenstop toevoegen"
+  },
+  "stay": {
+    "label": "Soort stop",
+    "night": "Overnachting",
+    "break": "Pauze {{hours}} u",
+    "fullDay": "24 u",
+    "passThrough": "Alleen doorreis",
+    "nextMorning": "vertrek de volgende dag om"
+  },
+  "departure": {
+    "label": "Vertrek en opties",
+    "date": "Vertrek op",
+    "time": "vanaf"
+  },
+  "options": {
+    "title": "Zoekopties",
+    "trainOnly": "Alleen treinen (geen bussen)",
+    "minTransfer": "Minimale overstaptijd",
+    "minutes": "min",
+    "maxTransfers": "Max. overstappen per deeltraject"
+  },
+  "actions": {
+    "search": "Treinen zoeken",
+    "swap": "⇅ Omdraaien",
+    "swapTitle": "Reis omdraaien"
+  },
+  "status": {
+    "searching": "Zoeken {{from}} → {{to}}…",
+    "chooseStations": "Kies voor elk punt van de reis een station uit de lijst.",
+    "chooseDate": "Vul een vertrekdatum in.",
+    "noItinerary": "Geen verbinding gevonden op dit deeltraject. Probeer een ander tijdstip, een extra tussenstop of sta bussen toe.",
+    "serviceDown": "De dienstregelingsservice reageert niet. Controleer de verbinding en probeer het opnieuw.",
+    "badLink": "Deze reislink is onleesbaar.",
+    "example": "Voorbeeld klaar: Montpellier → Warschau. Start de zoekopdracht en tik dan op ‘Hier stoppen’ bij een overstapstation om daar te overnachten."
+  },
+  "errors": {
+    "geocode": "Stations zoeken niet beschikbaar ({{status}})",
+    "plan": "Routeplanning mislukt ({{status}})",
+    "network": "Netwerkfout"
+  },
+  "results": {
+    "segment": "Deeltraject {{number}}",
+    "from": "{{day}} vanaf {{time}}",
+    "loading": "Treinen zoeken…",
+    "longWait": "{{duration}} wachten in {{station}}: een tussenstop daar is misschien prettiger.",
+    "stopoverHere": "Hier stoppen",
+    "stopover": "Stop",
+    "addStopoverTitle": "{{name}} als tussenstop toevoegen",
+    "nightAdded": "Overnachting in {{name}} toegevoegd",
+    "walk": "{{minutes}} min lopen naar {{station}}",
+    "reservationRequired": "reservering verplicht",
+    "realTime": "realtime",
+    "transfers_one": "{{count}} overstap",
+    "transfers_other": "{{count}} overstappen",
+    "stops_one": "{{count}} halte",
+    "stops_other": "{{count}} haltes"
+  },
+  "timeline": {
+    "label": "Reisverloop",
+    "title": "Je reis",
+    "doorToDoor": "<b>{{duration}}</b> van deur tot deur",
+    "night": "Nacht",
+    "break": "Pauze",
+    "nightAt": "in <b>{{place}}</b> · {{duration}} ter plaatse",
+    "breakAt": "in <b>{{place}}</b> · {{duration}}",
+    "save": "Deze reis opslaan",
+    "share": "Link kopiëren",
+    "trains_one": "<b>{{count}}</b> trein",
+    "trains_other": "<b>{{count}}</b> treinen",
+    "nights_one": "<b>{{count}}</b> overnachting onderweg",
+    "nights_other": "<b>{{count}}</b> overnachtingen onderweg"
+  },
+  "share": {
+    "copied": "Link gekopieerd",
+    "prompt": "Kopieer deze link:"
+  },
+  "saved": {
+    "title": "Opgeslagen reizen",
+    "empty": "Geen opgeslagen reizen. Na een zoekopdracht bewaart ‘Deze reis opslaan’ hem op dit apparaat.",
+    "stored": "Reis opgeslagen op dit apparaat",
+    "failed": "Opslaan niet mogelijk: browseropslag niet beschikbaar",
+    "delete": "Verwijderen",
+    "deleteNamed": "{{name}} verwijderen"
+  },
+  "duration": {
+    "hoursMinutes": "{{hours}} u {{minutes}}",
+    "minutes": "{{minutes}} min"
+  },
+  "mode": {
+    "HIGHSPEED_RAIL": "Hogesnelheid",
+    "LONG_DISTANCE": "Langeafstand",
+    "NIGHT_RAIL": "Nachttrein",
+    "REGIONAL_RAIL": "Regionaal",
+    "REGIONAL_FAST_RAIL": "Regionaal",
+    "SUBURBAN": "Voorstadstrein",
+    "SUBWAY": "Metro",
+    "METRO": "Metro",
+    "TRAM": "Tram",
+    "BUS": "Bus",
+    "COACH": "Touringcar",
+    "FERRY": "Veerboot",
+    "WALK": "Lopen"
+  },
+  "footer": "Dienstregelingen: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (open data, zonder prijzen of boekingen). Kaart © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Controleer een verbinding altijd bij de vervoerders voordat je boekt."
+}

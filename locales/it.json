@@ -1,0 +1,132 @@
+{
+  "app": {
+    "tagline": "Treni in Europa<br />con tappe a scelta",
+    "description": "Viaggi in treno attraverso l'Europa, con le tappe che scegli."
+  },
+  "language": {
+    "label": "Lingua"
+  },
+  "common": {
+    "arrow": "→"
+  },
+  "map": {
+    "label": "Mappa del viaggio",
+    "transfer": "Cambio",
+    "nightHere": "Passa la notte qui"
+  },
+  "route": {
+    "label": "Viaggio",
+    "origin": "Stazione di partenza",
+    "destination": "Stazione di arrivo",
+    "stopover": "Città di tappa",
+    "remove": "Rimuovi questa tappa",
+    "add": "＋ Aggiungi una tappa"
+  },
+  "stay": {
+    "label": "Tipo di sosta",
+    "night": "Notte sul posto",
+    "break": "Pausa di {{hours}} h",
+    "fullDay": "24 h",
+    "passThrough": "Solo passaggio",
+    "nextMorning": "partenza il giorno dopo alle"
+  },
+  "departure": {
+    "label": "Partenza e opzioni",
+    "date": "Partenza il",
+    "time": "a partire dalle"
+  },
+  "options": {
+    "title": "Opzioni di ricerca",
+    "trainOnly": "Solo treni (niente autobus)",
+    "minTransfer": "Tempo minimo di cambio",
+    "minutes": "min",
+    "maxTransfers": "Cambi massimi per tratta"
+  },
+  "actions": {
+    "search": "Cerca treni",
+    "swap": "⇅ Inverti",
+    "swapTitle": "Inverti il viaggio"
+  },
+  "status": {
+    "searching": "Ricerca {{from}} → {{to}}…",
+    "chooseStations": "Scegli una stazione dall'elenco per ogni punto del viaggio.",
+    "chooseDate": "Indica una data di partenza.",
+    "noItinerary": "Nessun collegamento trovato su questa tratta. Prova un altro orario, una tappa intermedia o consenti gli autobus.",
+    "serviceDown": "Il servizio orari non risponde. Controlla la connessione e riprova.",
+    "badLink": "Il link del viaggio non è leggibile.",
+    "example": "Esempio pronto: Montpellier → Varsavia. Avvia la ricerca, poi tocca «Tappa qui» su una stazione di cambio per dormirci."
+  },
+  "errors": {
+    "geocode": "Ricerca stazioni non disponibile ({{status}})",
+    "plan": "Il calcolo del percorso non è riuscito ({{status}})",
+    "network": "Errore di rete"
+  },
+  "results": {
+    "segment": "Tratta {{number}}",
+    "from": "{{day}} dalle {{time}}",
+    "loading": "Ricerca dei treni…",
+    "longWait": "Attesa di {{duration}} a {{station}}: una tappa lì sarebbe forse più comoda.",
+    "stopoverHere": "Tappa qui",
+    "stopover": "Tappa",
+    "addStopoverTitle": "Aggiungi {{name}} come tappa",
+    "nightAdded": "Notte a {{name}} aggiunta",
+    "walk": "A piedi {{minutes}} min fino a {{station}}",
+    "reservationRequired": "prenotazione obbligatoria",
+    "realTime": "tempo reale",
+    "transfers_one": "{{count}} cambio",
+    "transfers_many": "{{count}} cambi",
+    "transfers_other": "{{count}} cambi",
+    "stops_one": "{{count}} fermata",
+    "stops_many": "{{count}} fermate",
+    "stops_other": "{{count}} fermate"
+  },
+  "timeline": {
+    "label": "Cronologia del viaggio",
+    "title": "Il tuo viaggio",
+    "doorToDoor": "<b>{{duration}}</b> porta a porta",
+    "night": "Notte",
+    "break": "Pausa",
+    "nightAt": "a <b>{{place}}</b> · {{duration}} sul posto",
+    "breakAt": "a <b>{{place}}</b> · {{duration}}",
+    "save": "Salva questo viaggio",
+    "share": "Copia il link",
+    "trains_one": "<b>{{count}}</b> treno",
+    "trains_many": "<b>{{count}}</b> treni",
+    "trains_other": "<b>{{count}}</b> treni",
+    "nights_one": "<b>{{count}}</b> notte in tappa",
+    "nights_many": "<b>{{count}}</b> notti in tappa",
+    "nights_other": "<b>{{count}}</b> notti in tappa"
+  },
+  "share": {
+    "copied": "Link copiato",
+    "prompt": "Copia questo link:"
+  },
+  "saved": {
+    "title": "Viaggi salvati",
+    "empty": "Nessun viaggio salvato. Dopo una ricerca, «Salva questo viaggio» lo conserva su questo dispositivo.",
+    "stored": "Viaggio salvato su questo dispositivo",
+    "failed": "Impossibile salvare: memoria del browser non disponibile",
+    "delete": "Elimina",
+    "deleteNamed": "Elimina {{name}}"
+  },
+  "duration": {
+    "hoursMinutes": "{{hours}} h {{minutes}}",
+    "minutes": "{{minutes}} min"
+  },
+  "mode": {
+    "HIGHSPEED_RAIL": "Alta velocità",
+    "LONG_DISTANCE": "Lunga percorrenza",
+    "NIGHT_RAIL": "Treno notturno",
+    "REGIONAL_RAIL": "Regionale",
+    "REGIONAL_FAST_RAIL": "Regionale",
+    "SUBURBAN": "Suburbano",
+    "SUBWAY": "Metropolitana",
+    "METRO": "Metropolitana",
+    "TRAM": "Tram",
+    "BUS": "Autobus",
+    "COACH": "Pullman",
+    "FERRY": "Traghetto",
+    "WALK": "A piedi"
+  },
+  "footer": "Orari: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (dati aperti, senza prezzi né prenotazioni). Mappa © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Verifica sempre un collegamento con gli operatori prima di prenotare."
+}

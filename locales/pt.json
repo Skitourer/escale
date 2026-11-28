@@ -1,0 +1,132 @@
+{
+  "app": {
+    "tagline": "Comboios pela Europa<br />com paragens à escolha",
+    "description": "Viagens de comboio pela Europa, com as paragens que escolher."
+  },
+  "language": {
+    "label": "Idioma"
+  },
+  "common": {
+    "arrow": "→"
+  },
+  "map": {
+    "label": "Mapa da viagem",
+    "transfer": "Transbordo",
+    "nightHere": "Passar a noite aqui"
+  },
+  "route": {
+    "label": "Viagem",
+    "origin": "Estação de partida",
+    "destination": "Estação de chegada",
+    "stopover": "Cidade de paragem",
+    "remove": "Remover esta paragem",
+    "add": "＋ Adicionar uma paragem"
+  },
+  "stay": {
+    "label": "Tipo de paragem",
+    "night": "Noite no local",
+    "break": "Pausa de {{hours}} h",
+    "fullDay": "24 h",
+    "passThrough": "Só de passagem",
+    "nextMorning": "partida no dia seguinte às"
+  },
+  "departure": {
+    "label": "Partida e opções",
+    "date": "Partida a",
+    "time": "a partir das"
+  },
+  "options": {
+    "title": "Opções de pesquisa",
+    "trainOnly": "Só comboio (sem autocarros)",
+    "minTransfer": "Tempo mínimo de transbordo",
+    "minutes": "min",
+    "maxTransfers": "Máx. de transbordos por troço"
+  },
+  "actions": {
+    "search": "Procurar comboios",
+    "swap": "⇅ Inverter",
+    "swapTitle": "Inverter a viagem"
+  },
+  "status": {
+    "searching": "A procurar {{from}} → {{to}}…",
+    "chooseStations": "Escolha uma estação da lista para cada ponto da viagem.",
+    "chooseDate": "Indique uma data de partida.",
+    "noItinerary": "Não foi encontrada nenhuma ligação neste troço. Experimente outra hora, uma paragem intermédia ou permita autocarros.",
+    "serviceDown": "O serviço de horários não responde. Verifique a ligação à internet e tente novamente.",
+    "badLink": "O link da viagem não pode ser lido.",
+    "example": "Exemplo pronto: Montpellier → Varsóvia. Inicie a pesquisa e depois toque em «Parar aqui» numa estação de transbordo para lá dormir."
+  },
+  "errors": {
+    "geocode": "Pesquisa de estações indisponível ({{status}})",
+    "plan": "O cálculo do percurso falhou ({{status}})",
+    "network": "Erro de rede"
+  },
+  "results": {
+    "segment": "Troço {{number}}",
+    "from": "{{day}} a partir das {{time}}",
+    "loading": "A procurar comboios…",
+    "longWait": "Espera de {{duration}} em {{station}}: talvez fosse mais confortável fazer aí uma paragem.",
+    "stopoverHere": "Parar aqui",
+    "stopover": "Paragem",
+    "addStopoverTitle": "Adicionar {{name}} como paragem",
+    "nightAdded": "Noite em {{name}} adicionada",
+    "walk": "A pé {{minutes}} min até {{station}}",
+    "reservationRequired": "reserva obrigatória",
+    "realTime": "tempo real",
+    "transfers_one": "{{count}} transbordo",
+    "transfers_many": "{{count}} transbordos",
+    "transfers_other": "{{count}} transbordos",
+    "stops_one": "{{count}} paragem",
+    "stops_many": "{{count}} paragens",
+    "stops_other": "{{count}} paragens"
+  },
+  "timeline": {
+    "label": "Cronologia da viagem",
+    "title": "A sua viagem",
+    "doorToDoor": "<b>{{duration}}</b> porta a porta",
+    "night": "Noite",
+    "break": "Pausa",
+    "nightAt": "em <b>{{place}}</b> · {{duration}} no local",
+    "breakAt": "em <b>{{place}}</b> · {{duration}}",
+    "save": "Guardar esta viagem",
+    "share": "Copiar o link",
+    "trains_one": "<b>{{count}}</b> comboio",
+    "trains_many": "<b>{{count}}</b> comboios",
+    "trains_other": "<b>{{count}}</b> comboios",
+    "nights_one": "<b>{{count}}</b> noite em paragem",
+    "nights_many": "<b>{{count}}</b> noites em paragens",
+    "nights_other": "<b>{{count}}</b> noites em paragens"
+  },
+  "share": {
+    "copied": "Link copiado",
+    "prompt": "Copie este link:"
+  },
+  "saved": {
+    "title": "Viagens guardadas",
+    "empty": "Nenhuma viagem guardada. Depois de uma pesquisa, «Guardar esta viagem» guarda-a neste dispositivo.",
+    "stored": "Viagem guardada neste dispositivo",
+    "failed": "Não é possível guardar: armazenamento do navegador indisponível",
+    "delete": "Eliminar",
+    "deleteNamed": "Eliminar {{name}}"
+  },
+  "duration": {
+    "hoursMinutes": "{{hours}} h {{minutes}}",
+    "minutes": "{{minutes}} min"
+  },
+  "mode": {
+    "HIGHSPEED_RAIL": "Alta velocidade",
+    "LONG_DISTANCE": "Longo curso",
+    "NIGHT_RAIL": "Comboio noturno",
+    "REGIONAL_RAIL": "Regional",
+    "REGIONAL_FAST_RAIL": "Regional",
+    "SUBURBAN": "Suburbano",
+    "SUBWAY": "Metro",
+    "METRO": "Metro",
+    "TRAM": "Elétrico",
+    "BUS": "Autocarro",
+    "COACH": "Autocarro expresso",
+    "FERRY": "Ferry",
+    "WALK": "A pé"
+  },
+  "footer": "Horários: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (dados abertos, sem preços nem reservas). Mapa © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Confirme sempre uma ligação junto dos operadores antes de reservar."
+}

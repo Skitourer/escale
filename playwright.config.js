@@ -10,6 +10,8 @@ export default defineConfig({
   reporter: process.env.CI ? "github" : "list",
   use: {
     baseURL: `http://localhost:${port}`,
+    // Tests read French labels; other languages have their own tests.
+    locale: "fr-FR",
     trace: "on-first-retry",
     launchOptions: { executablePath },
   },

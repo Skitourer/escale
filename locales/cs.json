@@ -1,0 +1,136 @@
+{
+  "app": {
+    "tagline": "Vlakem po Evropě<br />se zastávkami podle vás",
+    "description": "Cesty vlakem po Evropě se zastávkami, které si vyberete."
+  },
+  "language": {
+    "label": "Jazyk"
+  },
+  "common": {
+    "arrow": "→"
+  },
+  "map": {
+    "label": "Mapa cesty",
+    "transfer": "Přestup",
+    "nightHere": "Přespat zde"
+  },
+  "route": {
+    "label": "Cesta",
+    "origin": "Výchozí stanice",
+    "destination": "Cílová stanice",
+    "stopover": "Město zastávky",
+    "remove": "Odebrat tuto zastávku",
+    "add": "＋ Přidat zastávku"
+  },
+  "stay": {
+    "label": "Druh zastávky",
+    "night": "Přespání",
+    "break": "Přestávka {{hours}} h",
+    "fullDay": "24 h",
+    "passThrough": "Jen průjezd",
+    "nextMorning": "odjezd následující den v"
+  },
+  "departure": {
+    "label": "Odjezd a možnosti",
+    "date": "Datum odjezdu",
+    "time": "od"
+  },
+  "options": {
+    "title": "Možnosti hledání",
+    "trainOnly": "Jen vlaky (bez autobusů)",
+    "minTransfer": "Minimální doba přestupu",
+    "minutes": "min",
+    "maxTransfers": "Max. počet přestupů na úsek"
+  },
+  "actions": {
+    "search": "Hledat vlaky",
+    "swap": "⇅ Obrátit",
+    "swapTitle": "Obrátit cestu"
+  },
+  "status": {
+    "searching": "Hledám {{from}} → {{to}}…",
+    "chooseStations": "Pro každý bod cesty vyberte stanici ze seznamu.",
+    "chooseDate": "Zadejte datum odjezdu.",
+    "noItinerary": "Na tomto úseku nebylo nalezeno žádné spojení. Zkuste jiný čas, zastávku po cestě nebo povolte autobusy.",
+    "serviceDown": "Služba jízdních řádů neodpovídá. Zkontrolujte připojení a zkuste to znovu.",
+    "badLink": "Odkaz na cestu nelze přečíst.",
+    "example": "Příklad připraven: Montpellier → Varšava. Spusťte hledání a pak na přestupní stanici klepněte na „Zastavit zde“, abyste tam přespali."
+  },
+  "errors": {
+    "geocode": "Hledání stanic není k dispozici ({{status}})",
+    "plan": "Výpočet trasy selhal ({{status}})",
+    "network": "Chyba sítě"
+  },
+  "results": {
+    "segment": "Úsek {{number}}",
+    "from": "{{day}} od {{time}}",
+    "loading": "Hledám vlaky…",
+    "longWait": "Čekání {{duration}} v {{station}}: zastávka tam by možná byla pohodlnější.",
+    "stopoverHere": "Zastavit zde",
+    "stopover": "Zastávka",
+    "addStopoverTitle": "Přidat {{name}} jako zastávku",
+    "nightAdded": "Přespání v {{name}} přidáno",
+    "walk": "Pěšky {{minutes}} min do {{station}}",
+    "reservationRequired": "povinná rezervace",
+    "realTime": "v reálném čase",
+    "transfers_one": "{{count}} přestup",
+    "transfers_few": "{{count}} přestupy",
+    "transfers_many": "{{count}} přestupu",
+    "transfers_other": "{{count}} přestupů",
+    "stops_one": "{{count}} zastávka",
+    "stops_few": "{{count}} zastávky",
+    "stops_many": "{{count}} zastávky",
+    "stops_other": "{{count}} zastávek"
+  },
+  "timeline": {
+    "label": "Průběh cesty",
+    "title": "Vaše cesta",
+    "doorToDoor": "<b>{{duration}}</b> ode dveří ke dveřím",
+    "night": "Noc",
+    "break": "Přestávka",
+    "nightAt": "v <b>{{place}}</b> · {{duration}} na místě",
+    "breakAt": "v <b>{{place}}</b> · {{duration}}",
+    "save": "Uložit tuto cestu",
+    "share": "Kopírovat odkaz",
+    "trains_one": "<b>{{count}}</b> vlak",
+    "trains_few": "<b>{{count}}</b> vlaky",
+    "trains_many": "<b>{{count}}</b> vlaku",
+    "trains_other": "<b>{{count}}</b> vlaků",
+    "nights_one": "<b>{{count}}</b> noc na zastávce",
+    "nights_few": "<b>{{count}}</b> noci na zastávkách",
+    "nights_many": "<b>{{count}}</b> noci na zastávkách",
+    "nights_other": "<b>{{count}}</b> nocí na zastávkách"
+  },
+  "share": {
+    "copied": "Odkaz zkopírován",
+    "prompt": "Zkopírujte tento odkaz:"
+  },
+  "saved": {
+    "title": "Uložené cesty",
+    "empty": "Žádná uložená cesta. Po hledání ji tlačítko „Uložit tuto cestu“ uchová v tomto zařízení.",
+    "stored": "Cesta uložena v tomto zařízení",
+    "failed": "Nelze uložit: úložiště prohlížeče není k dispozici",
+    "delete": "Smazat",
+    "deleteNamed": "Smazat {{name}}"
+  },
+  "duration": {
+    "hoursMinutes": "{{hours}} h {{minutes}} min",
+    "minutes": "{{minutes}} min"
+  },
+  "mode": {
+    "HIGHSPEED_RAIL": "Vysokorychlostní",
+    "LONG_DISTANCE": "Dálkový",
+    "NIGHT_RAIL": "Noční vlak",
+    "REGIONAL_RAIL": "Regionální",
+    "REGIONAL_FAST_RAIL": "Regionální",
+    "SUBURBAN": "Příměstský",
+    "SUBWAY": "Metro",
+    "METRO": "Metro",
+    "TRAM": "Tramvaj",
+    "BUS": "Autobus",
+    "COACH": "Dálkový autobus",
+    "FERRY": "Trajekt",
+    "WALK": "Pěšky"
+  },
+  "footer": "Jízdní řády: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (otevřená data, bez cen a rezervací). Mapa © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Před rezervací si spojení vždy ověřte u dopravců."
+}

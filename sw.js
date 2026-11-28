@@ -4,7 +4,7 @@
 const worker = /** @type {ServiceWorkerGlobalScope} */ (
   /** @type {unknown} */ (self)
 );
-const CACHE = "escale-v2";
+const CACHE = "escale-v3";
 const SHELL = [
   "./",
   "./index.html",
@@ -15,13 +15,30 @@ const SHELL = [
   "./src/app.js",
   "./src/dom.js",
   "./src/format.js",
+  "./src/i18n.js",
   "./src/itinerary.js",
   "./src/journey.js",
+  "./src/locale.js",
   "./src/map.js",
   "./src/share.js",
   "./src/storage.js",
   "./src/time.js",
   "./src/types.js",
+  "./locales/en.json",
+  "./locales/fr.json",
+  "./locales/de.json",
+  "./locales/es.json",
+  "./locales/it.json",
+  "./locales/pl.json",
+  "./locales/nl.json",
+  "./locales/pt.json",
+  "./locales/ro.json",
+  "./locales/cs.json",
+  "./locales/sv.json",
+  "./locales/el.json",
+  "./locales/uk.json",
+  "./locales/ar.json",
+  "./locales/zh.json",
 ];
 
 worker.addEventListener("install", (e) => {

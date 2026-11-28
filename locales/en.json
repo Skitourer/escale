@@ -1,0 +1,124 @@
+{
+  "app": {
+    "tagline": "Trains across Europe<br />with chosen stopovers",
+    "description": "Train journeys across Europe, with the stopovers you choose."
+  },
+  "language": { "label": "Language" },
+  "common": { "arrow": "→" },
+  "map": {
+    "label": "Journey map",
+    "transfer": "Transfer",
+    "nightHere": "Spend the night here"
+  },
+  "route": {
+    "label": "Journey",
+    "origin": "Departure station",
+    "destination": "Arrival station",
+    "stopover": "Stopover city",
+    "remove": "Remove this stopover",
+    "add": "＋ Add a stopover"
+  },
+  "stay": {
+    "label": "Kind of stop",
+    "night": "Night here",
+    "break": "Break {{hours}} h",
+    "fullDay": "24 h",
+    "passThrough": "Pass through",
+    "nextMorning": "leave the next day at"
+  },
+  "departure": {
+    "label": "Departure and options",
+    "date": "Leaving on",
+    "time": "from"
+  },
+  "options": {
+    "title": "Search options",
+    "trainOnly": "Trains only (no coaches)",
+    "minTransfer": "Minimum transfer time",
+    "minutes": "min",
+    "maxTransfers": "Maximum transfers per segment"
+  },
+  "actions": {
+    "search": "Find trains",
+    "swap": "⇅ Reverse",
+    "swapTitle": "Reverse the journey"
+  },
+  "status": {
+    "searching": "Searching {{from}} → {{to}}…",
+    "chooseStations": "Pick a station from the list for every point of the journey.",
+    "chooseDate": "Enter a departure date.",
+    "noItinerary": "No connection found on this segment. Try another time, an intermediate stopover or allow coaches.",
+    "serviceDown": "The timetable service is not responding. Check your connection and try again.",
+    "badLink": "This journey link cannot be read.",
+    "example": "Example ready: Montpellier → Warsaw. Start the search, then tap “Stop here” on a transfer station to spend the night there."
+  },
+  "errors": {
+    "geocode": "Station search unavailable ({{status}})",
+    "plan": "Route planning failed ({{status}})",
+    "network": "Network error"
+  },
+  "results": {
+    "segment": "Segment {{number}}",
+    "from": "{{day}} from {{time}}",
+    "loading": "Searching for trains…",
+    "transfers_one": "{{count}} transfer",
+    "transfers_other": "{{count}} transfers",
+    "longWait": "{{duration}} wait at {{station}}: a stopover there might be more comfortable.",
+    "stopoverHere": "Stop here",
+    "stopover": "Stop",
+    "addStopoverTitle": "Add {{name}} as a stopover",
+    "nightAdded": "Night in {{name}} added",
+    "walk": "Walk {{minutes}} min to {{station}}",
+    "reservationRequired": "reservation required",
+    "realTime": "real time",
+    "stops_one": "{{count}} stop",
+    "stops_other": "{{count}} stops"
+  },
+  "timeline": {
+    "label": "Journey timeline",
+    "title": "Your journey",
+    "doorToDoor": "<b>{{duration}}</b> door to door",
+    "trains_one": "<b>{{count}}</b> train",
+    "trains_other": "<b>{{count}}</b> trains",
+    "nights_one": "<b>{{count}}</b> night at a stopover",
+    "nights_other": "<b>{{count}}</b> nights at stopovers",
+    "night": "Night",
+    "break": "Break",
+    "nightAt": "in <b>{{place}}</b> · {{duration}} there",
+    "breakAt": "in <b>{{place}}</b> · {{duration}}",
+    "save": "Save this journey",
+    "share": "Copy the link"
+  },
+  "share": {
+    "copied": "Link copied",
+    "prompt": "Copy this link:"
+  },
+  "saved": {
+    "title": "Saved journeys",
+    "empty": "No saved journey. After a search, “Save this journey” keeps it on this device.",
+    "stored": "Journey saved on this device",
+    "failed": "Cannot save: browser storage unavailable",
+    "delete": "Delete",
+    "deleteNamed": "Delete {{name}}"
+  },
+  "duration": {
+    "hoursMinutes": "{{hours}} h {{minutes}}",
+    "minutes": "{{minutes}} min"
+  },
+  "mode": {
+    "HIGHSPEED_RAIL": "High speed",
+    "LONG_DISTANCE": "Intercity",
+    "NIGHT_RAIL": "Night train",
+    "REGIONAL_RAIL": "Regional",
+    "REGIONAL_FAST_RAIL": "Regional",
+    "SUBURBAN": "Suburban",
+    "SUBWAY": "Metro",
+    "METRO": "Metro",
+    "TRAM": "Tram",
+    "BUS": "Bus",
+    "COACH": "Coach",
+    "FERRY": "Ferry",
+    "WALK": "Walk"
+  },
+  "footer": "Timetables: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (open data, no prices or booking). Map © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Always check a connection with the operators before booking."
+}

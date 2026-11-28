@@ -3,42 +3,30 @@
 import { trainName } from "./itinerary.js";
 import { splitDuration } from "./time.js";
 
-const LOCALE = "fr-FR";
-
-/** @type {Record<string, string>} */
-const MODE_LABELS = {
-  HIGHSPEED_RAIL: "Grande vitesse",
-  LONG_DISTANCE: "Grandes lignes",
-  NIGHT_RAIL: "Train de nuit",
-  REGIONAL_RAIL: "Régional",
-  REGIONAL_FAST_RAIL: "Régional",
-  SUBURBAN: "Banlieue",
-  SUBWAY: "Métro",
-  METRO: "Métro",
-  TRAM: "Tram",
-  BUS: "Bus",
-  COACH: "Car",
-  FERRY: "Ferry",
-  WALK: "À pied",
-};
+/** @typedef {import("./i18n.js").Translator} Translator */
 
 /**
- * "1 h 05" or "45 min".
+ * "1 h 05" or "45 min" (pattern from the translations).
  * @param {number} ms
+ * @param {Translator} i18n
  */
-export function formatDuration(ms) {
+export function formatDuration(ms, i18n) {
   const { hours, minutes } = splitDuration(ms);
   return hours
-    ? `${hours} h ${String(minutes).padStart(2, "0")}`
-    : `${minutes} min`;
+    ? i18n.t("duration.hoursMinutes", {
+        hours,
+        minutes: String(minutes).padStart(2, "0"),
+      })
+    : i18n.t("duration.minutes", { minutes });
 }
 
 /**
- * "mardi 8 décembre".
+ * Weekday, day and month, e.g. "Tuesday 8 December".
  * @param {string} date "YYYY-MM-DD"
+ * @param {string} language
  */
-export function formatDay(date) {
-  return new Date(date + "T12:00:00Z").toLocaleDateString(LOCALE, {
+export function formatDay(date, language) {
+  return new Date(date + "T12:00:00Z").toLocaleDateString(language, {
     weekday: "long",
     day: "numeric",
     month: "long",
@@ -47,11 +35,12 @@ export function formatDay(date) {
 }
 
 /**
- * "8 décembre".
+ * Day and month, e.g. "8 December".
  * @param {string} date "YYYY-MM-DD"
+ * @param {string} language
  */
-export function formatDayWithoutWeekday(date) {
-  return new Date(date + "T12:00:00Z").toLocaleDateString(LOCALE, {
+export function formatDayWithoutWeekday(date, language) {
+  return new Date(date + "T12:00:00Z").toLocaleDateString(language, {
     day: "numeric",
     month: "long",
     timeZone: "UTC",
@@ -61,9 +50,9 @@ export function formatDayWithoutWeekday(date) {
 /**
  * Train name, or the mode label when the API gives no name.
  * @param {import("./types.js").Leg} leg
+ * @param {Translator} i18n
  */
-export function legLabel(leg) {
-  return trainName(leg) || MODE_LABELS[leg.mode] || leg.mode;
+export function legLabel(leg, i18n) {
+  const label = i18n.t(`mode.${leg.mode}`);
+  return trainName(leg) || (label === `mode.${leg.mode}` ? leg.mode : label);
 }
-
-export const LANGUAGE = "fr";

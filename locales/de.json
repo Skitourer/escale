@@ -1,0 +1,128 @@
+{
+  "app": {
+    "tagline": "Mit dem Zug durch Europa<br />mit selbst gewählten Zwischenstopps",
+    "description": "Zugreisen durch Europa mit selbst gewählten Zwischenstopps."
+  },
+  "language": {
+    "label": "Sprache"
+  },
+  "common": {
+    "arrow": "→"
+  },
+  "map": {
+    "label": "Reisekarte",
+    "transfer": "Umstieg",
+    "nightHere": "Hier übernachten"
+  },
+  "route": {
+    "label": "Reise",
+    "origin": "Abfahrtsbahnhof",
+    "destination": "Zielbahnhof",
+    "stopover": "Zwischenstopp",
+    "remove": "Diesen Zwischenstopp entfernen",
+    "add": "＋ Zwischenstopp hinzufügen"
+  },
+  "stay": {
+    "label": "Art des Halts",
+    "night": "Übernachtung",
+    "break": "Pause {{hours}} Std.",
+    "fullDay": "24 Std.",
+    "passThrough": "Nur Durchreise",
+    "nextMorning": "Weiterfahrt am nächsten Tag um"
+  },
+  "departure": {
+    "label": "Abfahrt und Optionen",
+    "date": "Abfahrt am",
+    "time": "ab"
+  },
+  "options": {
+    "title": "Suchoptionen",
+    "trainOnly": "Nur Züge (keine Fernbusse)",
+    "minTransfer": "Mindestumsteigezeit",
+    "minutes": "Min.",
+    "maxTransfers": "Max. Umstiege pro Teilstrecke"
+  },
+  "actions": {
+    "search": "Züge suchen",
+    "swap": "⇅ Umkehren",
+    "swapTitle": "Reise umkehren"
+  },
+  "status": {
+    "searching": "Suche {{from}} → {{to}}…",
+    "chooseStations": "Wählen Sie für jeden Punkt der Reise einen Bahnhof aus der Liste.",
+    "chooseDate": "Geben Sie ein Abfahrtsdatum an.",
+    "noItinerary": "Keine Verbindung auf dieser Teilstrecke gefunden. Versuchen Sie eine andere Uhrzeit, einen Zwischenstopp oder lassen Sie Fernbusse zu.",
+    "serviceDown": "Der Fahrplandienst antwortet nicht. Prüfen Sie die Verbindung und versuchen Sie es erneut.",
+    "badLink": "Dieser Reiselink ist nicht lesbar.",
+    "example": "Beispiel bereit: Montpellier → Warschau. Starten Sie die Suche und tippen Sie dann bei einem Umsteigebahnhof auf „Hier halten“, um dort zu übernachten."
+  },
+  "errors": {
+    "geocode": "Bahnhofssuche nicht verfügbar ({{status}})",
+    "plan": "Routenberechnung fehlgeschlagen ({{status}})",
+    "network": "Netzwerkfehler"
+  },
+  "results": {
+    "segment": "Teilstrecke {{number}}",
+    "from": "{{day}} ab {{time}}",
+    "loading": "Züge werden gesucht…",
+    "longWait": "{{duration}} Wartezeit in {{station}}: Ein Zwischenstopp dort wäre vielleicht angenehmer.",
+    "stopoverHere": "Hier halten",
+    "stopover": "Halt",
+    "addStopoverTitle": "{{name}} als Zwischenstopp hinzufügen",
+    "nightAdded": "Übernachtung in {{name}} hinzugefügt",
+    "walk": "{{minutes}} Min. zu Fuß bis {{station}}",
+    "reservationRequired": "Reservierung erforderlich",
+    "realTime": "Echtzeit",
+    "transfers_one": "{{count}} Umstieg",
+    "transfers_other": "{{count}} Umstiege",
+    "stops_one": "{{count}} Halt",
+    "stops_other": "{{count}} Halte"
+  },
+  "timeline": {
+    "label": "Reiseverlauf",
+    "title": "Ihre Reise",
+    "doorToDoor": "<b>{{duration}}</b> von Tür zu Tür",
+    "night": "Nacht",
+    "break": "Pause",
+    "nightAt": "in <b>{{place}}</b> · {{duration}} vor Ort",
+    "breakAt": "in <b>{{place}}</b> · {{duration}}",
+    "save": "Reise speichern",
+    "share": "Link kopieren",
+    "trains_one": "<b>{{count}}</b> Zug",
+    "trains_other": "<b>{{count}}</b> Züge",
+    "nights_one": "<b>{{count}}</b> Übernachtung unterwegs",
+    "nights_other": "<b>{{count}}</b> Übernachtungen unterwegs"
+  },
+  "share": {
+    "copied": "Link kopiert",
+    "prompt": "Diesen Link kopieren:"
+  },
+  "saved": {
+    "title": "Gespeicherte Reisen",
+    "empty": "Keine gespeicherte Reise. Nach einer Suche behält „Reise speichern“ sie auf diesem Gerät.",
+    "stored": "Reise auf diesem Gerät gespeichert",
+    "failed": "Speichern nicht möglich: Browserspeicher nicht verfügbar",
+    "delete": "Löschen",
+    "deleteNamed": "{{name}} löschen"
+  },
+  "duration": {
+    "hoursMinutes": "{{hours}} Std. {{minutes}}",
+    "minutes": "{{minutes}} Min."
+  },
+  "mode": {
+    "HIGHSPEED_RAIL": "Hochgeschwindigkeit",
+    "LONG_DISTANCE": "Fernverkehr",
+    "NIGHT_RAIL": "Nachtzug",
+    "REGIONAL_RAIL": "Regionalverkehr",
+    "REGIONAL_FAST_RAIL": "Regionalverkehr",
+    "SUBURBAN": "S-Bahn",
+    "SUBWAY": "U-Bahn",
+    "METRO": "U-Bahn",
+    "TRAM": "Straßenbahn",
+    "BUS": "Bus",
+    "COACH": "Fernbus",
+    "FERRY": "Fähre",
+    "WALK": "Zu Fuß"
+  },
+  "footer": "Fahrpläne: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (offene Daten, ohne Preise und Buchung). Karte © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Prüfen Sie eine Verbindung immer bei den Verkehrsunternehmen, bevor Sie buchen."
+}

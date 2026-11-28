@@ -31,9 +31,21 @@ unitaires et de bout en bout). Choix de l'outillage :
 
 ## Règles
 
-- Code, commentaires, commits et PR en anglais ; textes de l'interface en français pour
-  l'instant (passage à des ressources de traduction prévu).
+- Code, commentaires, commits et PR en anglais. Les textes de l'interface ne sont jamais
+  écrits en dur : ils sont dans `locales/` (voir Traductions ci-dessous).
 - Utiliser le glossaire d'[AGENTS.md](AGENTS.md) (voyage, étape, séjour, tronçon…).
 - Les requêtes à l'API Transitous restent déclenchées par l'utilisateur ; pas d'aspiration.
 - Ne jamais committer de secrets ni de données personnelles ; tests et exemples utilisent
   des données fictives.
+
+## Traductions
+
+Escale est disponible en 15 langues. Chacune est un fichier de `locales/` (i18next JSON
+v4 ; l'anglais, `en.json`, est la source). Pour corriger une traduction, modifiez le
+fichier et ouvrez une pull request ; `npm test` vérifie que chaque clé, forme de pluriel,
+`{{variable}}` et balise HTML de la source anglaise est présente. Les relectures par des
+locuteurs natifs sont les bienvenues : en dehors du français, les traductions ont été
+rédigées avec un assistant IA.
+
+Pour ajouter une langue : copier `en.json`, le traduire, ajouter la langue à `LANGUAGES`
+dans `src/i18n.js` et à `SHELL` dans `sw.js`.

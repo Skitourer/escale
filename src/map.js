@@ -28,8 +28,9 @@ function prefersDark() {
 /**
  * @param {string} elementId
  * @param {(stop: StopPoint, segmentIndex: number) => HTMLButtonElement} createStopoverButton
+ * @param {() => import("./i18n.js").Translator} translator Current translator.
  */
-export function createJourneyMap(elementId, createStopoverButton) {
+export function createJourneyMap(elementId, createStopoverButton, translator) {
   const element = /** @type {HTMLElement} */ (
     document.getElementById(elementId)
   );
@@ -82,7 +83,9 @@ export function createJourneyMap(elementId, createStopoverButton) {
         };
         L.polyline(path, style)
           // Leaflet renders tooltip strings as HTML.
-          .bindTooltip(escapeHtml(legLabel(leg)), { sticky: true })
+          .bindTooltip(escapeHtml(legLabel(leg, translator())), {
+            sticky: true,
+          })
           .addTo(layer);
         bounds.push(...path);
       });
@@ -99,9 +102,9 @@ export function createJourneyMap(elementId, createStopoverButton) {
             }),
           }).addTo(layer);
           const popup = document.createElement("div");
-          popup.innerHTML = `<b>${escapeHtml(leg.to.name)}</b><br><span style="color:var(--muted)">Correspondance</span><br>`;
+          popup.innerHTML = `<b>${escapeHtml(leg.to.name)}</b><br><span style="color:var(--muted)">${escapeHtml(translator().t("map.transfer"))}</span><br>`;
           const button = createStopoverButton(leg.to, segmentIndex);
-          button.textContent = "Passer la nuit ici";
+          button.textContent = translator().t("map.nightHere");
           button.addEventListener("click", () => map.closePopup());
           popup.appendChild(button);
           marker.bindPopup(popup);
