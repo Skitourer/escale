@@ -1,6 +1,10 @@
 # Escale
 
-Planificateur de voyages en train à travers l'Europe, avec des étapes choisies : une nuit à Francfort, une pause de 4 h à Munich, etc.
+**Planifier un voyage en train à travers l'Europe, simplement, et s'arrêter où l'on veut.**
+
+Escale cherche les trains entre deux villes européennes et laisse ajouter des étapes : une nuit à Francfort, une pause de 4 h à Munich. Simple par défaut, avec des options à activer selon le voyage (étapes, et bientôt vélo, train de nuit, accessibilité).
+
+👉 **[Ouvrir l'appli](https://skitourer.github.io/escale/)**
 
 Application web installable sur téléphone (PWA), sans serveur : elle interroge directement l'API ouverte [Transitous](https://transitous.org) (moteur MOTIS, données GTFS/NeTEx des opérateurs européens).
 
