@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Escale</title>
+  <!-- Maskable: full-bleed background, mark scaled into the 80 % safe zone. -->
+  <defs>
+    <mask id="line-gaps" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#fff"/>
+      <circle cx="256" cy="340" r="56" fill="#000"/>
+    </mask>
+    <mask id="crescent" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#fff"/>
+      <circle cx="292" cy="170" r="66" fill="#000"/>
+    </mask>
+  </defs>
+  <rect width="512" height="512" fill="#0b4f78"/>
+  <g transform="translate(256 256) scale(0.76) translate(-256 -256)">
+    <path d="M118 340 H 394" stroke="#eef1ef" stroke-width="28" stroke-linecap="round" mask="url(#line-gaps)"/>
+    <circle cx="118" cy="340" r="30" fill="#eef1ef"/>
+    <circle cx="394" cy="340" r="30" fill="#eef1ef"/>
+    <circle cx="256" cy="340" r="40" fill="#f0c04a"/>
+    <circle cx="256" cy="196" r="84" fill="#f0c04a" mask="url(#crescent)"/>
+  </g>
+</svg>

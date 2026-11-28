@@ -20,6 +20,7 @@ it("caches every module, translation and asset of the app", () => {
     "styles.css",
     "manifest.webmanifest",
     "icon.svg",
+    "icons/apple-touch-icon.png",
     ...filesIn("src"),
     ...filesIn("locales"),
   ];

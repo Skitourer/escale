@@ -4,13 +4,14 @@
 const worker = /** @type {ServiceWorkerGlobalScope} */ (
   /** @type {unknown} */ (self)
 );
-const CACHE = "escale-v3";
+const CACHE = "escale-v4";
 const SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./manifest.webmanifest",
   "./icon.svg",
+  "./icons/apple-touch-icon.png",
   "./src/api.js",
   "./src/app.js",
   "./src/dom.js",
