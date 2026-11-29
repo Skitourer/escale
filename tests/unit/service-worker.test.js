@@ -21,6 +21,11 @@ it("caches every module, translation and asset of the app", () => {
     "",
     "index.html",
     "styles.css",
+    // Fonts of the first screen; other scripts' files are cached when first used.
+    "fonts/fonts.css",
+    "fonts/inter-latin.woff2",
+    "fonts/barlow-condensed-latin-700.woff2",
+    "fonts/jetbrains-mono-latin.woff2",
     "manifest.webmanifest",
     "icon.svg",
     "icons/apple-touch-icon.png",

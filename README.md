@@ -107,8 +107,8 @@ Without installing anything: `python3 -m http.server 8000`.
 
 - No account, no tracking, no analytics; saved journeys stay on the device.
 - Searches go straight from the browser to the Transitous API; the page also loads map
-  tiles from OpenStreetMap, Leaflet from cdnjs and fonts from Google Fonts, and, when
-  the "Railways" layer is on, railway tiles from OpenRailwayMap.
+  tiles from OpenStreetMap, Leaflet from cdnjs and, when the "Railways" layer is on,
+  railway tiles from OpenRailwayMap. Fonts are served by the app itself.
 - Your location is read only when you tap the crosshair, sent once to Transitous as a
   box of about 10 km to find the nearest station, and never stored.
 

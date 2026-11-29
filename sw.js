@@ -5,11 +5,15 @@
 const worker = /** @type {ServiceWorkerGlobalScope} */ (
   /** @type {unknown} */ (self)
 );
-const CACHE = "escale-v17";
+const CACHE = "escale-v18";
 const SHELL = [
   "./",
   "./index.html",
   "./styles.css",
+  "./fonts/fonts.css",
+  "./fonts/inter-latin.woff2",
+  "./fonts/barlow-condensed-latin-700.woff2",
+  "./fonts/jetbrains-mono-latin.woff2",
   "./manifest.webmanifest",
   "./icon.svg",
   "./icons/apple-touch-icon.png",
