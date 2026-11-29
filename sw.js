@@ -4,7 +4,7 @@
 const worker = /** @type {ServiceWorkerGlobalScope} */ (
   /** @type {unknown} */ (self)
 );
-const CACHE = "escale-v7";
+const CACHE = "escale-v8";
 const SHELL = [
   "./",
   "./index.html",
