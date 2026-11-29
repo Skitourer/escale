@@ -23,9 +23,17 @@ test("search, add a night stopover at a transfer station, see the timeline", asy
   await expect(page.locator("#frise")).toContainText("Gamma Junction");
 });
 
-test("station suggestions list rail stations only", async ({ page }) => {
+test("station suggestions ask Transitous for rail stops only", async ({
+  page,
+}) => {
   await page.goto("/");
+  const geocodeRequest = page.waitForRequest((request) =>
+    request.url().includes("/geocode"),
+  );
   await page.getByLabel("Gare de départ").fill("Alpha");
+  const geocodeUrl = new URL((await geocodeRequest).url());
+  expect(geocodeUrl.searchParams.get("type")).toBe("STOP");
+  expect(geocodeUrl.searchParams.get("mode")).toBe("RAIL");
   const suggestions = page.getByRole("listbox");
   await expect(suggestions.getByRole("option")).toHaveCount(1);
   await suggestions.getByRole("option", { name: /Alpha Central/ }).click();

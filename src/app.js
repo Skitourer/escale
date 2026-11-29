@@ -197,11 +197,12 @@ function stationField(index) {
       pendingRequest?.abort();
       pendingRequest = new AbortController();
       try {
-        suggestions = await searchStations(
-          query,
-          i18n.language,
-          pendingRequest.signal,
-        );
+        suggestions = await searchStations({
+          text: query,
+          language: i18n.language,
+          railOnly: inputById("trainOnly").checked,
+          signal: pendingRequest.signal,
+        });
         active = -1;
         show();
       } catch (error) {

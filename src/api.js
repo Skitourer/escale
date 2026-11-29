@@ -25,14 +25,22 @@ export class ApiError extends Error {
   }
 }
 
+/** Rough centre of Europe: ranks European stations above namesakes elsewhere (Paris, Brazil). */
+const EUROPE_BIAS = "50.1,9.7";
+
 /**
- * @param {string} text
- * @param {string} language
+ * Station search request. Asks for stops only: with all types, the 10 results were mostly
+ * streets and towns worldwide, and the few stops left were often unrelated bus stops.
+ * @param {{ text: string, language: string, railOnly: boolean }} request
  */
-export function geocodeUrl(text, language) {
+export function geocodeUrl({ text, language, railOnly }) {
   const url = new URL(API_BASE + GEOCODE_PATH);
   url.searchParams.set("text", text);
   url.searchParams.set("language", language);
+  url.searchParams.set("type", "STOP");
+  // RAIL covers high speed, long distance, night, regional, suburban trains and metro.
+  if (railOnly) url.searchParams.set("mode", "RAIL");
+  url.searchParams.set("place", EUROPE_BIAS);
   return url;
 }
 
@@ -75,12 +83,10 @@ export function rankStations(matches) {
 }
 
 /**
- * @param {string} text
- * @param {string} language
- * @param {AbortSignal} [signal]
+ * @param {Parameters<typeof geocodeUrl>[0] & { signal?: AbortSignal }} request
  */
-export async function searchStations(text, language, signal) {
-  const response = await fetch(geocodeUrl(text, language), { signal });
+export async function searchStations({ signal, ...request }) {
+  const response = await fetch(geocodeUrl(request), { signal });
   if (!response.ok) throw new ApiError("geocode", response.status);
   return rankStations(await response.json());
 }
