@@ -94,6 +94,8 @@ Sans rien installer : `python3 -m http.server 8000`.
 - `npm run screenshot -- <langue>` régénère les captures avec des horaires fictifs.
 - `npm run station-names -- <jp|cn|kr|tw>` met à jour les noms de gares d'un pays depuis
   Wikidata.
+- Le workflow `Refresh data` lance ces deux commandes chaque mois et ouvre une pull
+  request si les données ont changé.
 - `npm run coverage` met à jour les pays couverts à partir des définitions de sources de
   Transitous.
 

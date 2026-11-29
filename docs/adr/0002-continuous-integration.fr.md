@@ -24,6 +24,9 @@ dédiée.
 - `release-please.yml` utilise un jeton d'une GitHub App dédiée : les PR de release
   déclenchent la CI et le jeton par défaut n'a jamais besoin d'écrire. Le job est ignoré
   tant que l'app n'existe pas.
+- `refresh-data.yml` (ajouté le 2026-11-29) réutilise cette app une fois par mois pour
+  régénérer `data/` (`npm run coverage`, `npm run station-names`) et ouvrir une pull
+  request s'il y a des changements ; un pays en échec n'arrête pas les autres.
 
 ## Conséquences
 
