@@ -90,6 +90,7 @@
     "from": "{{day}} από τις {{time}}",
     "loading": "Αναζήτηση τρένων…",
     "longWait": "Αναμονή {{duration}} στο {{station}}",
+    "nightWait": "Νύχτα στην αποβάθρα στο {{station}} ({{duration}} αναμονή)",
     "stopoverHere": "Στάση εδώ",
     "stopover": "Στάση",
     "addStopoverTitle": "Προσθήκη του {{name}} ως στάσης",

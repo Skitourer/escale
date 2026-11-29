@@ -91,6 +91,7 @@
     "from": "{{day}} desde las {{time}}",
     "loading": "Buscando trenes…",
     "longWait": "Espera de {{duration}} en {{station}}",
+    "nightWait": "Noche en el andén en {{station}} ({{duration}} de espera)",
     "stopoverHere": "Parar aquí",
     "stopover": "Parada",
     "addStopoverTitle": "Añadir {{name}} como parada",

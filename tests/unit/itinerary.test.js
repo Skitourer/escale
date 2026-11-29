@@ -4,6 +4,7 @@ import {
   cleanItineraries,
   decodePolyline,
   longestWait,
+  nightWithin,
   mergeItineraries,
   modeFamily,
   shortTrainName,
@@ -120,6 +121,27 @@ describe("bestItineraryIndex", () => {
   });
 });
 
+describe("nightWithin", () => {
+  it("counts the hours between midnight and 5 a.m., local time", () => {
+    const hour = 3_600_000;
+    expect(
+      nightWithin(
+        Date.parse("2026-12-08T22:00:00Z"),
+        Date.parse("2026-12-09T06:00:00Z"),
+        "UTC",
+      ),
+    ).toBe(5 * hour);
+    // Same instants in Tokyo (UTC+9): 07:00 → 15:00, no night.
+    expect(
+      nightWithin(
+        Date.parse("2026-12-08T22:00:00Z"),
+        Date.parse("2026-12-09T06:00:00Z"),
+        "Asia/Tokyo",
+      ),
+    ).toBe(0);
+  });
+});
+
 describe("longestWait", () => {
   const first = leg({
     endTime: "2026-12-08T20:00:00Z",
@@ -138,7 +160,29 @@ describe("longestWait", () => {
         second,
       ]),
     );
-    expect(result).toEqual({ durationMs: 9 * 3_600_000, station: "Gamma" });
+    expect(result).toMatchObject({
+      durationMs: 9 * 3_600_000,
+      station: "Gamma",
+      stop: { name: "Gamma" },
+    });
+  });
+
+  it("tells a night at the station, in the station's time zone", () => {
+    const night = longestWait(
+      itinerary(first.startTime, second.endTime, 1, [
+        first,
+        { ...second, startTime: "2026-12-09T03:00:00Z" },
+      ]),
+    );
+    // 20:00 → 03:00 UTC: the whole night, wherever Gamma is (UTC here).
+    expect(night?.overnight).toBe(true);
+    const afternoon = longestWait(
+      itinerary(first.startTime, second.endTime, 1, [
+        { ...first, endTime: "2026-12-08T12:00:00Z" },
+        { ...second, startTime: "2026-12-08T15:00:00Z" },
+      ]),
+    );
+    expect(afternoon?.overnight).toBe(false);
   });
 
   it("ignores short connections", () => {

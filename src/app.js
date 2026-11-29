@@ -1005,6 +1005,13 @@ function itineraryCard(segment, segmentIndex, itineraryIndex) {
       choose();
     }
   });
+  const wait = longestWait(itinerary);
+  if (wait?.overnight)
+    card
+      .querySelector(".wait")
+      ?.appendChild(
+        stopoverButton(wait.stop, segmentIndex, i18n.t("map.nightHere")),
+      );
   if (isSelected) card.appendChild(legList(itinerary, segmentIndex));
   return card;
 }
@@ -1059,11 +1066,15 @@ function stationsLine(segment, itinerary) {
 function longWaitWarning(itinerary) {
   const wait = longestWait(itinerary);
   if (!wait) return "";
-  const text = i18n.html("results.longWait", {
-    duration: formatDuration(wait.durationMs, i18n),
-    station: wait.station,
-  });
-  return `<div class="wait">${text}</div>`;
+  // A night on a platform: say so, a button next to it offers a night in town.
+  const text = i18n.html(
+    wait.overnight ? "results.nightWait" : "results.longWait",
+    {
+      duration: formatDuration(wait.durationMs, i18n),
+      station: wait.station,
+    },
+  );
+  return `<div class="wait"><span>${text}</span></div>`;
 }
 
 /**

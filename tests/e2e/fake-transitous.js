@@ -78,6 +78,8 @@ export function planResponse(url) {
   const toId = url.searchParams.get("toPlace") ?? "to";
   if (fromId === "oji")
     return { itineraries: [japaneseItinerary(departureMs)] };
+  if (fromId === "nightville")
+    return { itineraries: [platformNightItinerary(departureMs)] };
   if (fromId === "seoul")
     return { itineraries: [koreanItinerary(departureMs)] };
   return {
@@ -148,6 +150,20 @@ export function geocodeResponse(url) {
         lon: 30.4888,
         tz: "Europe/Kyiv",
         country: "UA",
+        modes: ["LONG_DISTANCE"],
+      },
+    ];
+  }
+  if (url.searchParams.get("text")?.startsWith("Nightville")) {
+    return [
+      {
+        type: "STOP",
+        id: "nightville",
+        name: "Nightville",
+        lat: 47.5,
+        lon: 8,
+        tz: "Europe/Berlin",
+        country: "DE",
         modes: ["LONG_DISTANCE"],
       },
     ];
@@ -305,5 +321,44 @@ function koreanItinerary(departureMs) {
     endTime: leg.endTime,
     transfers: 0,
     legs: [leg],
+  };
+}
+
+/**
+ * A journey with a night on the platform at Gamma Junction: arrival 14 hours after the
+ * departure (late evening), next train 9 hours later (early morning).
+ * @param {number} departureMs
+ */
+function platformNightItinerary(departureMs) {
+  const junction = station("Gamma Junction", "gamma");
+  const arrival = departureMs + 14 * HOUR;
+  const nextDeparture = arrival + 9 * HOUR;
+  const legs = [
+    {
+      mode: "LONG_DISTANCE",
+      displayName: "Late 300",
+      tripId: `late-${departureMs}`,
+      startTime: new Date(departureMs).toISOString(),
+      endTime: new Date(arrival).toISOString(),
+      duration: 14 * 3600,
+      from: station("Nightville", "nightville"),
+      to: junction,
+    },
+    {
+      mode: "REGIONAL_RAIL",
+      displayName: "Early 400",
+      tripId: `early-${departureMs}`,
+      startTime: new Date(nextDeparture).toISOString(),
+      endTime: new Date(nextDeparture + HOUR).toISOString(),
+      duration: 3600,
+      from: junction,
+      to: station("Omega Terminus", "omega"),
+    },
+  ];
+  return {
+    startTime: legs[0].startTime,
+    endTime: legs[1].endTime,
+    transfers: 1,
+    legs,
   };
 }

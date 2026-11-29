@@ -90,6 +90,7 @@
     "from": "{{day}} ab {{time}}",
     "loading": "Züge werden gesucht…",
     "longWait": "{{duration}} Wartezeit in {{station}}",
+    "nightWait": "Nacht am Bahnsteig in {{station}} ({{duration}} Wartezeit)",
     "stopoverHere": "Hier halten",
     "stopover": "Halt",
     "addStopoverTitle": "{{name}} als Zwischenstopp hinzufügen",

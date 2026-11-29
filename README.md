@@ -37,7 +37,8 @@ Chinese.
 - For each stopover: a night there (leave the next day at a chosen time), a 2 to 24-hour
   break, or just passing through.
 - Search chained segment by segment: choosing another train re-plans the rest.
-- Warning on long waits at a station (over 90 minutes).
+- Warning on long waits at a station (over 90 minutes); a night on a platform comes
+  with a button to spend it in town instead.
 - Each operator's name links to where its tickets are sold.
 - Map of the actual train routes, coloured by train type, with an optional layer of
   railway lines (OpenRailwayMap).

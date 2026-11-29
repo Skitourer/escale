@@ -100,22 +100,68 @@ export function bestItineraryIndex(itineraries) {
   return best;
 }
 
+/** Local hours counted as night at a station: from midnight to 5 a.m. */
+const NIGHT_START_HOUR = 0;
+const NIGHT_END_HOUR = 5;
+/** A wait covering at least this much of the night is a night spent at the station. */
+const NIGHT_SPENT = 2 * 60 * MINUTE;
+
 /**
- * Longest wait between two vehicles, if it exceeds the threshold.
+ * Night time, in ms, within a wait at a station, measured in the station's own time zone.
+ * @param {number} startMs
+ * @param {number} endMs
+ * @param {string} timeZone
+ */
+export function nightWithin(startMs, endMs, timeZone) {
+  const hourOf = new Intl.DateTimeFormat("en-GB", {
+    timeZone,
+    hour: "numeric",
+    hourCycle: "h23",
+  });
+  let night = 0;
+  // Minute by minute would be exact; quarter hours are plenty for a suggestion.
+  const step = 15 * MINUTE;
+  for (let time = startMs; time < endMs; time += step) {
+    const hour = Number(hourOf.format(time));
+    if (hour >= NIGHT_START_HOUR && hour < NIGHT_END_HOUR)
+      night += Math.min(step, endMs - time);
+  }
+  return night;
+}
+
+/**
+ * Longest wait between two vehicles, if it exceeds the threshold, with whether it
+ * means spending the night at the station (then a night in town is worth suggesting).
  * @param {Itinerary} itinerary
- * @returns {{ durationMs: number, station: string } | null}
+ * @returns {{ durationMs: number, station: string, stop: import("./types.js").StopPoint, overnight: boolean } | null}
  */
 export function longestWait(itinerary) {
   const legs = transitLegs(itinerary);
-  /** @type {{ durationMs: number, station: string } | null} */
+  /** @type {{ durationMs: number, arrival: Leg, departure: Leg } | null} */
   let longest = null;
   for (let index = 1; index < legs.length; index++) {
     const durationMs =
       Date.parse(legs[index].startTime) - Date.parse(legs[index - 1].endTime);
     if (!longest || durationMs > longest.durationMs)
-      longest = { durationMs, station: legs[index - 1].to.name };
+      longest = {
+        durationMs,
+        arrival: legs[index - 1],
+        departure: legs[index],
+      };
   }
-  return longest && longest.durationMs >= LONG_WAIT_THRESHOLD ? longest : null;
+  if (!longest || longest.durationMs < LONG_WAIT_THRESHOLD) return null;
+  const stop = longest.arrival.to;
+  const night = nightWithin(
+    Date.parse(longest.arrival.endTime),
+    Date.parse(longest.departure.startTime),
+    stop.tz ?? "UTC",
+  );
+  return {
+    durationMs: longest.durationMs,
+    station: stop.name,
+    stop,
+    overnight: night >= NIGHT_SPENT,
+  };
 }
 
 /**

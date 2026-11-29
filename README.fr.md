@@ -38,7 +38,8 @@ chinois.
 - Pour chaque étape : nuit sur place (départ le lendemain à l'heure choisie), pause de 2 à
   24 h, ou simple passage.
 - Recherche enchaînée tronçon par tronçon : choisir un autre train recalcule la suite.
-- Alerte sur les longues attentes en gare (plus de 90 min).
+- Alerte sur les longues attentes en gare (plus de 90 min) ; une nuit sur le quai propose
+  un bouton pour la passer en ville.
 - Le nom de chaque opérateur mène à sa billetterie.
 - Carte du parcours réel des trains, couleur par type de train, avec une couche
   facultative des voies ferrées (OpenRailwayMap).

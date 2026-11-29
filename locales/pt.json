@@ -91,6 +91,7 @@
     "from": "{{day}} a partir das {{time}}",
     "loading": "A procurar comboios…",
     "longWait": "Espera de {{duration}} em {{station}}",
+    "nightWait": "Noite na plataforma em {{station}} ({{duration}} de espera)",
     "stopoverHere": "Parar aqui",
     "stopover": "Paragem",
     "addStopoverTitle": "Adicionar {{name}} como paragem",

@@ -92,6 +92,7 @@
     "transfers_one": "{{count}} transfer",
     "transfers_other": "{{count}} transfers",
     "longWait": "{{duration}} wait at {{station}}",
+    "nightWait": "Night on the platform at {{station}} ({{duration}} wait)",
     "stopoverHere": "Stop here",
     "stopover": "Stop",
     "addStopoverTitle": "Add {{name}} as a stopover",
