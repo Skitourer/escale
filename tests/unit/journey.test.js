@@ -54,6 +54,28 @@ describe("parseJourney", () => {
     expect(parseJourney(valid).opts?.modules).toBeUndefined();
   });
 
+  it("accepts a city with its stations", () => {
+    const withCity = variant((copy) => {
+      copy.points[1] = {
+        id: "city:FR:Testville",
+        name: "Testville",
+        lat: 48,
+        lon: 2,
+        stations: [
+          { id: "north", name: "Testville North", lat: 48.1, lon: 2 },
+          {
+            id: "south",
+            name: "Testville South",
+            lat: 47.9,
+            lon: 2,
+            tz: "Europe/Paris",
+          },
+        ],
+      };
+    });
+    expect(parseJourney(withCity).points[1]?.stations).toHaveLength(2);
+  });
+
   it.each([
     [
       "markup in a night departure time",

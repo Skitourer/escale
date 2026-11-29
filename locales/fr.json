@@ -20,7 +20,11 @@
     "destination": "Gare d'arrivée",
     "stopover": "Ville étape",
     "remove": "Retirer cette étape",
-    "add": "＋ Ajouter une étape"
+    "add": "＋ Ajouter une étape",
+    "allStations": "{{city}} (toutes gares)",
+    "stationCount_one": "{{count}} gare",
+    "stationCount_many": "{{count}} gares",
+    "stationCount_other": "{{count}} gares"
   },
   "stay": {
     "label": "Type d'arrêt",

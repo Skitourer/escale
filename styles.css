@@ -772,3 +772,14 @@ footer a {
 .module-status.ok {
   color: var(--m-reg);
 }
+.it .stations {
+  margin: 2px 0 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.city-stations {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}

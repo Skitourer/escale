@@ -26,7 +26,8 @@ chinois.
 
 ## Fonctions
 
-- Recherche de gares avec suggestions.
+- Recherche de gares avec suggestions, dont « Paris (toutes gares) » pour les villes à
+  plusieurs grandes gares.
 - Étapes ajoutées **avant** la recherche (« Ajouter une étape ») ou **après** (« Étape
   ici » sur une gare de correspondance, un arrêt intermédiaire ou un point de la carte).
 - Pour chaque étape : nuit sur place (départ le lendemain à l'heure choisie), pause de 2 à
@@ -61,7 +62,8 @@ Sans rien installer : `python3 -m http.server 8000`.
   [intégration continue](docs/adr/0002-continuous-integration.fr.md),
   [modules ES](docs/adr/0003-es-modules.fr.md),
   [internationalisation](docs/adr/0004-internationalisation.fr.md),
-  [options de voyage](docs/adr/0005-travel-modules.fr.md).
+  [options de voyage](docs/adr/0005-travel-modules.fr.md),
+  [toutes gares](docs/adr/0006-all-stations.fr.md).
 - Publication : GitHub Pages depuis `main` (Settings → Pages → Deploy from branch →
   `main` / racine). L'appli s'installe ensuite depuis le navigateur du téléphone
   (« Ajouter à l'écran d'accueil »).

@@ -1,11 +1,18 @@
 /** Transitous (MOTIS 2) API client: https://transitous.org/api/ */
 
+import { cityGroups } from "./cities.js";
 import { cleanItineraries } from "./itinerary.js";
 import { moduleParameters } from "./modules.js";
 
 const API_BASE = "https://api.transitous.org/api";
 const PLAN_PATH = "/v5/plan";
 const GEOCODE_PATH = "/v1/geocode";
+const MAP_STOPS_PATH = "/v1/map/stops";
+/**
+ * Half size of the box searched around a city, in degrees: about 10 km, enough for the
+ * stations of Paris or Berlin without reaching the next towns' main stations.
+ */
+const CITY_BOX = { lat: 0.09, lon: 0.13 };
 const MAX_SUGGESTIONS = 8;
 /** 36 hours: long enough for two night trains in one segment. */
 const MAX_TRAVEL_MINUTES = 2160;
@@ -25,6 +32,13 @@ export class ApiError extends Error {
   }
 }
 
+/**
+ * Trains only: "RAIL" also includes metro, which brought "Paraíso" (São Paulo metro) and
+ * "Parilly" (Lyon metro) for "Paris" and pushed main stations out of the 10 results.
+ */
+const TRAIN_STOP_MODES =
+  "HIGHSPEED_RAIL,LONG_DISTANCE,NIGHT_RAIL,REGIONAL_RAIL,SUBURBAN";
+
 /** Rough centre of Europe: ranks European stations above namesakes elsewhere (Paris, Brazil). */
 const EUROPE_BIAS = "50.1,9.7";
 
@@ -38,8 +52,7 @@ export function geocodeUrl({ text, language, railOnly }) {
   url.searchParams.set("text", text);
   url.searchParams.set("language", language);
   url.searchParams.set("type", "STOP");
-  // RAIL covers high speed, long distance, night, regional, suburban trains and metro.
-  if (railOnly) url.searchParams.set("mode", "RAIL");
+  if (railOnly) url.searchParams.set("mode", TRAIN_STOP_MODES);
   url.searchParams.set("place", EUROPE_BIAS);
   return url;
 }
@@ -67,7 +80,7 @@ export function planUrl({ fromId, toId, departureMs, options, language }) {
 }
 
 /**
- * Keeps stations only, rail stations first.
+ * Keeps stations only: rail stations first, then the most important ones.
  * @param {import("./types.js").GeocodeMatch[]} matches
  */
 export function rankStations(matches) {
@@ -76,9 +89,19 @@ export function rankStations(matches) {
     (match.modes || []).some((mode) =>
       /RAIL|LONG_DISTANCE|SUBURBAN/.test(mode),
     );
+  const seen = new Set();
   return matches
-    .filter((match) => match.type === "STOP")
-    .sort((a, b) => Number(servesRail(b)) - Number(servesRail(a)))
+    .filter((match) => {
+      // The geocoder can return the same stop several times (Paris Est three times).
+      if (match.type !== "STOP" || seen.has(match.id)) return false;
+      seen.add(match.id);
+      return true;
+    })
+    .sort(
+      (a, b) =>
+        Number(servesRail(b)) - Number(servesRail(a)) ||
+        (b.importance ?? 0) - (a.importance ?? 0),
+    )
     .slice(0, MAX_SUGGESTIONS);
 }
 
@@ -88,7 +111,12 @@ export function rankStations(matches) {
 export async function searchStations({ signal, ...request }) {
   const response = await fetch(geocodeUrl(request), { signal });
   if (!response.ok) throw new ApiError("geocode", response.status);
-  return rankStations(await response.json());
+  /** @type {import("./types.js").GeocodeMatch[]} */
+  const matches = await response.json();
+  return {
+    cities: cityGroups(matches, request.text),
+    stations: rankStations(matches),
+  };
 }
 
 /**
@@ -100,4 +128,34 @@ export async function searchItineraries(request) {
   if (!response.ok) throw new ApiError("plan", response.status);
   const body = await response.json();
   return cleanItineraries(body.itineraries || []);
+}
+
+/**
+ * Stations around a city centre. The name search does not list them all (for "Paris" it
+ * only returned Est and Nord, many times over), the map search does.
+ * @param {{ lat: number, lon: number, language: string }} request
+ */
+export function cityStationsUrl({ lat, lon, language }) {
+  const url = new URL(API_BASE + MAP_STOPS_PATH);
+  url.searchParams.set(
+    "min",
+    `${(lat - CITY_BOX.lat).toFixed(4)},${(lon - CITY_BOX.lon).toFixed(4)}`,
+  );
+  url.searchParams.set(
+    "max",
+    `${(lat + CITY_BOX.lat).toFixed(4)},${(lon + CITY_BOX.lon).toFixed(4)}`,
+  );
+  url.searchParams.set("modes", TRAIN_STOP_MODES);
+  url.searchParams.set("language", language);
+  return url;
+}
+
+/**
+ * @param {Parameters<typeof cityStationsUrl>[0] & { signal?: AbortSignal }} request
+ * @returns {Promise<import("./types.js").MapStop[]>}
+ */
+export async function searchCityStations({ signal, ...request }) {
+  const response = await fetch(cityStationsUrl(request), { signal });
+  if (!response.ok) throw new ApiError("geocode", response.status);
+  return response.json();
 }

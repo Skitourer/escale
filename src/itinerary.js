@@ -149,3 +149,20 @@ export function decodePolyline(encoded, precision = 7) {
   }
   return points;
 }
+
+/** Itineraries shown per segment when several station pairs were searched. */
+const MAX_MERGED_ITINERARIES = 8;
+
+/**
+ * Merges the answers for several station pairs: duplicates removed, the earliest
+ * arrivals kept, sorted by departure.
+ * @param {Itinerary[][]} lists
+ */
+export function mergeItineraries(lists) {
+  const earliestArrivals = cleanItineraries(lists.flat())
+    .sort((a, b) => Date.parse(a.endTime) - Date.parse(b.endTime))
+    .slice(0, MAX_MERGED_ITINERARIES);
+  return earliestArrivals.sort(
+    (a, b) => Date.parse(a.startTime) - Date.parse(b.startTime),
+  );
+}

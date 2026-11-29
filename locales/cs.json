@@ -20,7 +20,12 @@
     "destination": "Cílová stanice",
     "stopover": "Město zastávky",
     "remove": "Odebrat tuto zastávku",
-    "add": "＋ Přidat zastávku"
+    "add": "＋ Přidat zastávku",
+    "allStations": "{{city}} (všechna nádraží)",
+    "stationCount_one": "{{count}} nádraží",
+    "stationCount_few": "{{count}} nádraží",
+    "stationCount_many": "{{count}} nádraží",
+    "stationCount_other": "{{count}} nádraží"
   },
   "stay": {
     "label": "Druh zastávky",

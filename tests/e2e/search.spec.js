@@ -33,7 +33,9 @@ test("station suggestions ask Transitous for rail stops only", async ({
   await page.getByLabel("Gare de départ").fill("Alpha");
   const geocodeUrl = new URL((await geocodeRequest).url());
   expect(geocodeUrl.searchParams.get("type")).toBe("STOP");
-  expect(geocodeUrl.searchParams.get("mode")).toBe("RAIL");
+  expect(geocodeUrl.searchParams.get("mode")).toBe(
+    "HIGHSPEED_RAIL,LONG_DISTANCE,NIGHT_RAIL,REGIONAL_RAIL,SUBURBAN",
+  );
   const suggestions = page.getByRole("listbox");
   await expect(suggestions.getByRole("option")).toHaveCount(1);
   await suggestions.getByRole("option", { name: /Alpha Central/ }).click();
@@ -81,4 +83,43 @@ test("a tampered share link is rejected without running its content", async ({
   await expect(page.locator("#status")).toContainText("illisible");
   await expect(page.locator("img[src=x]")).toHaveCount(0);
   expect(dialogs).toEqual([]);
+});
+
+test("a city with several stations can be chosen as 'all stations'", async ({
+  page,
+}) => {
+  /** @type {string[]} */
+  const origins = [];
+  let mapSearches = 0;
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    if (url.pathname.endsWith("/plan"))
+      origins.push(url.searchParams.get("fromPlace") ?? "");
+    if (url.pathname.endsWith("/map/stops")) mapSearches++;
+  });
+  await page.goto("/");
+  await page.getByLabel("Gare de départ").fill("Testville");
+  const suggestions = page.getByRole("listbox");
+  await expect(suggestions.getByRole("option").first()).toContainText(
+    "Testville (toutes gares)",
+  );
+  await suggestions.getByRole("option").first().click();
+
+  // The full list comes from the map search: main-line stations only, platforms merged.
+  await expect(page.locator(".city-stations")).toContainText("4 gares");
+  await expect(page.locator(".city-stations")).toContainText("Testville West");
+  await expect(page.locator(".city-stations")).not.toContainText("Market");
+  expect(mapSearches).toBe(1);
+
+  await page.getByRole("button", { name: "Chercher les trains" }).click();
+  await expect(page.locator("#frise")).toBeVisible();
+  expect(origins.sort()).toEqual([
+    "testville-East",
+    "testville-North",
+    "testville-South",
+    "testville-West",
+  ]);
+  await expect(page.locator(".seg .it .stations").first()).toContainText(
+    "Station testville-",
+  );
 });

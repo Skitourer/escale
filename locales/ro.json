@@ -20,7 +20,11 @@
     "destination": "Gara de sosire",
     "stopover": "Oraș de oprire",
     "remove": "Elimină această oprire",
-    "add": "＋ Adaugă o oprire"
+    "add": "＋ Adaugă o oprire",
+    "allStations": "{{city}} (toate gările)",
+    "stationCount_one": "{{count}} gară",
+    "stationCount_few": "{{count}} gări",
+    "stationCount_other": "{{count}} de gări"
   },
   "stay": {
     "label": "Tip de oprire",

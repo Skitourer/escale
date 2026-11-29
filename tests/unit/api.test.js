@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   ApiError,
+  cityStationsUrl,
   geocodeUrl,
   planUrl,
   rankStations,
@@ -20,7 +21,7 @@ describe("request URLs", () => {
       text: "Alpha",
       language: "de",
       type: "STOP",
-      mode: "RAIL",
+      mode: "HIGHSPEED_RAIL,LONG_DISTANCE,NIGHT_RAIL,REGIONAL_RAIL,SUBURBAN",
       place: "50.1,9.7",
     });
   });
@@ -81,6 +82,73 @@ describe("travel modules in the plan request", () => {
   });
 });
 
+describe("cityStationsUrl", () => {
+  it("asks for train stations in a box of about 10 km around the city", () => {
+    const url = cityStationsUrl({ lat: 48.86, lon: 2.35, language: "fr" });
+    expect(url.pathname).toBe("/api/v1/map/stops");
+    expect(Object.fromEntries(url.searchParams)).toMatchObject({
+      min: "48.7700,2.2200",
+      max: "48.9500,2.4800",
+      modes: "HIGHSPEED_RAIL,LONG_DISTANCE,NIGHT_RAIL,REGIONAL_RAIL,SUBURBAN",
+    });
+  });
+});
+
+describe("rankStations duplicates", () => {
+  it("lists a stop returned several times once", () => {
+    /** @type {GeocodeMatch[]} */
+    const matches = [
+      {
+        type: "STOP",
+        id: "east",
+        name: "East",
+        lat: 0,
+        lon: 0,
+        modes: ["HIGHSPEED_RAIL"],
+      },
+      {
+        type: "STOP",
+        id: "east",
+        name: "East",
+        lat: 0,
+        lon: 0,
+        modes: ["HIGHSPEED_RAIL"],
+      },
+    ];
+    expect(rankStations(matches)).toHaveLength(1);
+  });
+});
+
+describe("rankStations by importance", () => {
+  it("puts the most important rail stations first", () => {
+    /** @type {GeocodeMatch[]} */
+    const matches = [
+      {
+        type: "STOP",
+        id: "small",
+        name: "Small",
+        lat: 0,
+        lon: 0,
+        modes: ["REGIONAL_RAIL"],
+        importance: 0.1,
+      },
+      {
+        type: "STOP",
+        id: "main",
+        name: "Main",
+        lat: 0,
+        lon: 0,
+        modes: ["LONG_DISTANCE"],
+        importance: 0.9,
+      },
+    ];
+    expect(rankStations(matches).map((match) => match.id)).toEqual([
+      "main",
+      "small",
+    ]);
+  });
+});
+
 describe("rankStations", () => {
   it("keeps stops only, rail first", () => {
     /** @type {GeocodeMatch[]} */
@@ -136,7 +204,7 @@ describe("successful requests", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(body)));
     await expect(
       searchStations({ text: "Alp", language: "fr", railOnly: true }),
-    ).resolves.toEqual(body);
+    ).resolves.toEqual({ cities: [], stations: body });
   });
 
   it("returns cleaned itineraries and tolerates a missing list", async () => {

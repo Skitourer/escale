@@ -1,7 +1,11 @@
 /** Playwright fixture that keeps tests offline: only the local server is reachable. */
 import { test as base } from "@playwright/test";
 import { readFile } from "node:fs/promises";
-import { geocodeResponse, planResponse } from "./fake-transitous.js";
+import {
+  geocodeResponse,
+  mapStopsResponse,
+  planResponse,
+} from "./fake-transitous.js";
 import { fileURLToPath } from "node:url";
 
 const leafletDist = fileURLToPath(
@@ -29,7 +33,9 @@ export const test = base.extend({
       const url = new URL(route.request().url());
       const body = url.pathname.endsWith("/plan")
         ? planResponse(url)
-        : geocodeResponse();
+        : url.pathname.endsWith("/map/stops")
+          ? mapStopsResponse()
+          : geocodeResponse(url);
       await route.fulfill({ json: body });
     });
     // Everything else outside the local server (tiles, fonts) is blocked.

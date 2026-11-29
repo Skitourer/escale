@@ -4,6 +4,7 @@ import {
   cleanItineraries,
   decodePolyline,
   longestWait,
+  mergeItineraries,
   modeFamily,
   shortTrainName,
   trainName,
@@ -174,5 +175,34 @@ describe("decodePolyline", () => {
 
   it("uses precision 7 by default", () => {
     expect(decodePolyline("_p~iF~ps|U")).toEqual([[0.385, -1.202]]);
+  });
+});
+
+describe("mergeItineraries", () => {
+  it("merges answers for several stations: no duplicates, earliest arrivals, by departure", () => {
+    const fromNorth = itinerary(
+      "2026-12-08T09:00:00Z",
+      "2026-12-08T13:00:00Z",
+      0,
+    );
+    const fromSouth = itinerary(
+      "2026-12-08T08:00:00Z",
+      "2026-12-08T12:00:00Z",
+      0,
+    );
+    expect(
+      mergeItineraries([[fromNorth], [fromSouth, { ...fromNorth }]]),
+    ).toEqual([fromSouth, fromNorth]);
+  });
+
+  it("keeps the eight earliest arrivals", () => {
+    const many = Array.from({ length: 10 }, (_, hour) =>
+      itinerary(
+        `2026-12-08T0${hour}:00:00Z`.replace("T010", "T10"),
+        `2026-12-08T${String(10 + hour).padStart(2, "0")}:00:00Z`,
+        0,
+      ),
+    );
+    expect(mergeItineraries([many])).toHaveLength(8);
   });
 });

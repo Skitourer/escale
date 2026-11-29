@@ -1,6 +1,11 @@
 /** Escale user interface: journey form, chained search segment by segment, results. */
 
-import { ApiError, searchItineraries, searchStations } from "./api.js";
+import {
+  ApiError,
+  searchCityStations,
+  searchItineraries,
+  searchStations,
+} from "./api.js";
 import { byId, escapeHtml, inputById, toast } from "./dom.js";
 import {
   formatDay,
@@ -11,6 +16,7 @@ import {
 import { LANGUAGES } from "./i18n.js";
 import {
   bestItineraryIndex,
+  mergeItineraries,
   longestWait,
   modeFamily,
   shortTrainName,
@@ -24,6 +30,7 @@ import {
 } from "./locale.js";
 import { createJourneyMap } from "./map.js";
 import { parseJourney } from "./journey.js";
+import { pickCityStations, stationPairs, withStations } from "./cities.js";
 import { decodeJourney, encodeJourney } from "./share.js";
 import {
   TRAVEL_MODULES,
@@ -106,6 +113,15 @@ const timeZoneOf = (place) => place?.tz || HOME_TIME_ZONE;
 
 const arrow = () => i18n.t("common.arrow");
 
+/**
+ * Name shown for a place: "Paris (all stations)" for a city, else the station name.
+ * @param {Place} place
+ */
+const placeLabel = (place) =>
+  place.stations?.length
+    ? i18n.t("route.allStations", { city: place.name })
+    : place.name;
+
 const journeyMap = createJourneyMap("map", stopoverButton, () => i18n);
 
 /* ---------- Station input ---------- */
@@ -126,7 +142,7 @@ function stationField(index) {
           : "route.stopover",
     ),
   );
-  wrapper.innerHTML = `<input type="text" id="pt-${index}" autocomplete="off" spellcheck="false" dir="auto" placeholder="${placeholder}" aria-label="${placeholder}" value="${escapeHtml(place ? place.name : "")}">`;
+  wrapper.innerHTML = `<input type="text" id="pt-${index}" autocomplete="off" spellcheck="false" dir="auto" placeholder="${placeholder}" aria-label="${placeholder}" value="${escapeHtml(place ? placeLabel(place) : "")}">`;
   const input = /** @type {HTMLInputElement} */ (
     wrapper.querySelector("input")
   );
@@ -136,7 +152,7 @@ function stationField(index) {
   let typingTimer;
   /** @type {HTMLUListElement | null} */
   let list = null;
-  /** @type {import("./types.js").GeocodeMatch[]} */
+  /** @type {{ place: Place, label: string, detail: string }[]} */
   let suggestions = [];
   let active = -1;
 
@@ -145,20 +161,14 @@ function stationField(index) {
     list = null;
     active = -1;
   };
-  /** @param {import("./types.js").GeocodeMatch} match */
-  const choose = (match) => {
-    places[index] = {
-      id: match.id,
-      name: match.name,
-      lat: match.lat,
-      lon: match.lon,
-      tz: match.tz,
-      country: match.country,
-    };
-    input.value = match.name;
+  /** @param {{ place: Place }} suggestion */
+  const choose = ({ place: chosen }) => {
+    places[index] = chosen;
+    input.value = placeLabel(chosen);
     close();
     invalidateFrom(Math.max(0, index - 1));
     renderMap();
+    if (chosen.stations?.length) completeCityStations(index, chosen);
   };
   const show = () => {
     close();
@@ -166,19 +176,14 @@ function stationField(index) {
     const listElement = document.createElement("ul");
     listElement.className = "suggest";
     listElement.setAttribute("role", "listbox");
-    suggestions.forEach((match, matchIndex) => {
+    suggestions.forEach((suggestion, suggestionIndex) => {
       const item = document.createElement("li");
       item.setAttribute("role", "option");
-      if (matchIndex === active) item.className = "on";
-      const area =
-        (match.areas || []).find((candidate) => candidate.default)?.name || "";
-      const where = [area !== match.name ? area : "", match.country]
-        .filter(Boolean)
-        .join(" · ");
-      item.innerHTML = `<bdi>${escapeHtml(match.name)}</bdi><small><bdi>${escapeHtml(where)}</bdi></small>`;
+      if (suggestionIndex === active) item.className = "on";
+      item.innerHTML = `<bdi>${escapeHtml(suggestion.label)}</bdi><small><bdi>${escapeHtml(suggestion.detail)}</bdi></small>`;
       item.addEventListener("mousedown", (event) => {
         event.preventDefault();
-        choose(match);
+        choose(suggestion);
       });
       listElement.appendChild(item);
     });
@@ -197,12 +202,39 @@ function stationField(index) {
       pendingRequest?.abort();
       pendingRequest = new AbortController();
       try {
-        suggestions = await searchStations({
+        const found = await searchStations({
           text: query,
           language: i18n.language,
           railOnly: inputById("trainOnly").checked,
           signal: pendingRequest.signal,
         });
+        suggestions = [
+          ...found.cities.map((city) => ({
+            place: city,
+            label: placeLabel(city),
+            // The full station list is only known once chosen (map search).
+            detail: city.country ?? "",
+          })),
+          ...found.stations.map((match) => {
+            const area =
+              (match.areas || []).find((candidate) => candidate.default)
+                ?.name || "";
+            return {
+              place: {
+                id: match.id,
+                name: match.name,
+                lat: match.lat,
+                lon: match.lon,
+                tz: match.tz,
+                country: match.country,
+              },
+              label: match.name,
+              detail: [area !== match.name ? area : "", match.country]
+                .filter(Boolean)
+                .join(" · "),
+            };
+          }),
+        ];
         active = -1;
         show();
       } catch (error) {
@@ -230,7 +262,40 @@ function stationField(index) {
   });
   // Delay so that a click on a suggestion is handled before the list disappears.
   input.addEventListener("blur", () => setTimeout(close, 150));
+  if (place?.stations?.length) {
+    const list = document.createElement("small");
+    list.className = "city-stations";
+    list.innerHTML = `${i18n.html("route.stationCount", { count: place.stations.length })} · ${place.stations.map((station) => `<bdi>${escapeHtml(station.name)}</bdi>`).join(", ")}`;
+    wrapper.appendChild(list);
+  }
   return wrapper;
+}
+
+/**
+ * Replaces the provisional stations of a chosen city (from the name search) with all its
+ * main-line stations (map search). On failure the provisional ones stay: the journey can
+ * still be searched from them.
+ * @param {number} index
+ * @param {Place} city
+ */
+async function completeCityStations(index, city) {
+  try {
+    const stops = await searchCityStations({
+      lat: city.lat,
+      lon: city.lon,
+      language: i18n.language,
+    });
+    if (places[index] !== city) return;
+    places[index] = withStations(city, pickCityStations(stops));
+    invalidateFrom(Math.max(0, index - 1));
+    renderRoute();
+    renderMap();
+  } catch (error) {
+    console.warn(
+      "City stations unavailable, keeping the stations found by name",
+      error,
+    );
+  }
 }
 
 /**
@@ -383,6 +448,35 @@ function describeError(error) {
   return { key: "errors.network" };
 }
 
+/**
+ * Itineraries between two places; for a city "all stations", one request per station
+ * pair (at most MAX_STATION_REQUESTS), merged. Fails only if every request fails.
+ * @param {Place} from
+ * @param {Place} to
+ * @param {number} departureMs
+ * @param {SearchOptions} options
+ */
+async function searchSegment(from, to, departureMs, options) {
+  const answers = await Promise.allSettled(
+    stationPairs(from, to).map((pair) =>
+      searchItineraries({
+        fromId: pair.from.id,
+        toId: pair.to.id,
+        departureMs,
+        options,
+        language: i18n.language,
+      }),
+    ),
+  );
+  const lists = answers.flatMap((answer) =>
+    answer.status === "fulfilled" ? [answer.value] : [],
+  );
+  if (lists.length === 0) {
+    throw /** @type {PromiseRejectedResult} */ (answers[0]).reason;
+  }
+  return lists.length === 1 ? lists[0] : mergeItineraries(lists);
+}
+
 /** @param {number} start Index of the first segment to (re)compute. */
 async function searchFrom(start) {
   if (places.some((place) => !place)) {
@@ -418,13 +512,7 @@ async function searchFrom(start) {
       true,
     );
     try {
-      const itineraries = await searchItineraries({
-        fromId: from.id,
-        toId: to.id,
-        departureMs,
-        options,
-        language: i18n.language,
-      });
+      const itineraries = await searchSegment(from, to, departureMs, options);
       if (run !== searchRun) return;
       segments[index] = {
         ...segments[index],
@@ -524,7 +612,7 @@ function itineraryCard(segment, segmentIndex, itineraryIndex) {
       <span class="times">${timeHtml(itinerary.startTime, departureZone)} ${arrow()} ${timeHtml(itinerary.endTime, arrivalZone)}${extraDays > 0 ? `<sup>+${extraDays}</sup>` : ""}</span>
       <span class="meta">${escapeHtml(duration)} · ${i18n.html("results.transfers", { count: itinerary.transfers })}</span>
     </div>
-    <div class="chips">${chips}</div>
+    ${stationsLine(segment, itinerary)}<div class="chips">${chips}</div>
     ${longWaitWarning(itinerary)}${moduleWarnings(itinerary)}`;
   const choose = () => {
     if (segment.selected === itineraryIndex) return;
@@ -576,6 +664,21 @@ function moduleWarnings(itinerary) {
     ];
   });
   return warnings.join("") + statuses.join("");
+}
+
+/**
+ * Actual stations of an itinerary when the segment starts or ends at a city "all
+ * stations" (e.g. "Paris Gare de Lyon → Lyon Part-Dieu").
+ * @param {Segment} segment
+ * @param {Itinerary} itinerary
+ */
+function stationsLine(segment, itinerary) {
+  if (!segment.from.stations?.length && !segment.to.stations?.length) return "";
+  const vehicleLegs = transitLegs(itinerary);
+  const first = vehicleLegs[0];
+  const last = vehicleLegs[vehicleLegs.length - 1];
+  if (!first || !last) return "";
+  return `<div class="stations"><bdi>${escapeHtml(first.from.name)}</bdi> ${arrow()} <bdi>${escapeHtml(last.to.name)}</bdi></div>`;
 }
 
 /** @param {Itinerary} itinerary */

@@ -20,7 +20,10 @@
     "destination": "Aankomststation",
     "stopover": "Tussenstop",
     "remove": "Deze tussenstop verwijderen",
-    "add": "＋ Tussenstop toevoegen"
+    "add": "＋ Tussenstop toevoegen",
+    "allStations": "{{city}} (alle stations)",
+    "stationCount_one": "{{count}} station",
+    "stationCount_other": "{{count}} stations"
   },
   "stay": {
     "label": "Soort stop",

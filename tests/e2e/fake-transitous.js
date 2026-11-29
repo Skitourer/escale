@@ -27,14 +27,14 @@ function station(name, stopId) {
  */
 function itinerary(departureMs, fromId, toId, variant) {
   const start = departureMs + variant * 2 * HOUR;
-  const from = station(`Station ${fromId.slice(0, 6)}`, fromId);
-  const to = station(`Station ${toId.slice(0, 6)}`, toId);
+  const from = station(`Station ${fromId.slice(0, 14)}`, fromId);
+  const to = station(`Station ${toId.slice(0, 14)}`, toId);
   const junction = station("Gamma Junction", "gamma");
   const legs = [
     {
       mode: "HIGHSPEED_RAIL",
       displayName: `Fast ${100 + variant}`,
-      tripId: `fast-${start}`,
+      tripId: `fast-${fromId}-${start}`,
       startTime: new Date(start).toISOString(),
       endTime: new Date(start + 3 * HOUR).toISOString(),
       duration: 3 * 3600,
@@ -49,7 +49,7 @@ function itinerary(departureMs, fromId, toId, variant) {
     {
       mode: "REGIONAL_RAIL",
       displayName: `Local ${200 + variant}`,
-      tripId: `local-${start}`,
+      tripId: `local-${fromId}-${start}`,
       startTime: new Date(start + 3.5 * HOUR).toISOString(),
       endTime: new Date(start + 5 * HOUR).toISOString(),
       duration: 1.5 * 3600,
@@ -82,8 +82,41 @@ export function planResponse(url) {
   };
 }
 
-/** Answer for GET /api/v1/geocode. */
-export function geocodeResponse() {
+/**
+ * A fictitious city with three main-line stations and a metro stop.
+ * @param {string} id
+ * @param {number} importance
+ * @param {string[]} modes
+ */
+function testvilleStop(id, importance, modes = ["LONG_DISTANCE"]) {
+  return {
+    type: "STOP",
+    id: `testville-${id}`,
+    name: `Testville ${id}`,
+    lat: 48 + importance,
+    lon: 2,
+    tz: "Europe/Paris",
+    country: "FR",
+    modes,
+    importance,
+    // Like the real API: `matched` is false even for the typed city.
+    areas: [{ name: "Testville", default: true, matched: false }],
+  };
+}
+
+/**
+ * Answer for GET /api/v1/geocode.
+ * @param {URL} url
+ */
+export function geocodeResponse(url) {
+  if (url.searchParams.get("text")?.startsWith("Testville")) {
+    return [
+      testvilleStop("North", 0.9),
+      testvilleStop("South", 0.7),
+      testvilleStop("East", 0.5, ["REGIONAL_RAIL"]),
+      testvilleStop("Market", 0.3, ["SUBWAY"]),
+    ];
+  }
   return [
     {
       type: "STOP",
@@ -95,5 +128,37 @@ export function geocodeResponse() {
       modes: ["REGIONAL_RAIL"],
     },
     { type: "ADDRESS", id: "street", name: "Alpha Street", lat: 47, lon: 8 },
+  ];
+}
+
+/**
+ * Answer for GET /api/v1/map/stops around Testville: four main-line stations (one also
+ * listed as a platform of its parent), a metro stop and a bus stop.
+ */
+export function mapStopsResponse() {
+  /**
+   * @param {string} id
+   * @param {number} importance
+   * @param {string[]} modes
+   * @param {string} [parentId]
+   */
+  const stop = (id, importance, modes, parentId) => ({
+    name: `Testville ${id}`,
+    stopId: `testville-${id}`,
+    ...(parentId ? { parentId } : {}),
+    lat: 48 + importance,
+    lon: 2,
+    tz: "Europe/Paris",
+    importance,
+    modes,
+  });
+  return [
+    stop("North", 0.9, ["LONG_DISTANCE"]),
+    stop("North platform 3", 0.2, ["LONG_DISTANCE"], "testville-North"),
+    stop("South", 0.7, ["HIGHSPEED_RAIL"]),
+    stop("East", 0.5, ["REGIONAL_RAIL"]),
+    stop("West", 0.4, ["REGIONAL_RAIL"]),
+    stop("Market", 0.3, ["SUBWAY"]),
+    stop("Bus station", 0.6, ["BUS"]),
   ];
 }

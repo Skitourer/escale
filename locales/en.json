@@ -20,7 +20,10 @@
     "destination": "Arrival station",
     "stopover": "Stopover city",
     "remove": "Remove this stopover",
-    "add": "＋ Add a stopover"
+    "add": "＋ Add a stopover",
+    "allStations": "{{city}} (all stations)",
+    "stationCount_one": "{{count}} station",
+    "stationCount_other": "{{count}} stations"
   },
   "stay": {
     "label": "Kind of stop",

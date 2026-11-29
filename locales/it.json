@@ -20,7 +20,11 @@
     "destination": "Stazione di arrivo",
     "stopover": "Città di tappa",
     "remove": "Rimuovi questa tappa",
-    "add": "＋ Aggiungi una tappa"
+    "add": "＋ Aggiungi una tappa",
+    "allStations": "{{city}} (tutte le stazioni)",
+    "stationCount_one": "{{count}} stazione",
+    "stationCount_many": "{{count}} stazioni",
+    "stationCount_other": "{{count}} stazioni"
   },
   "stay": {
     "label": "Tipo di sosta",

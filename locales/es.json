@@ -20,7 +20,11 @@
     "destination": "Estación de llegada",
     "stopover": "Ciudad de parada",
     "remove": "Quitar esta parada",
-    "add": "＋ Añadir una parada"
+    "add": "＋ Añadir una parada",
+    "allStations": "{{city}} (todas las estaciones)",
+    "stationCount_one": "{{count}} estación",
+    "stationCount_many": "{{count}} estaciones",
+    "stationCount_other": "{{count}} estaciones"
   },
   "stay": {
     "label": "Tipo de parada",

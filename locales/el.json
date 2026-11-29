@@ -20,7 +20,10 @@
     "destination": "Σταθμός άφιξης",
     "stopover": "Πόλη στάσης",
     "remove": "Αφαίρεση αυτής της στάσης",
-    "add": "＋ Προσθήκη στάσης"
+    "add": "＋ Προσθήκη στάσης",
+    "allStations": "{{city}} (όλοι οι σταθμοί)",
+    "stationCount_one": "{{count}} σταθμός",
+    "stationCount_other": "{{count}} σταθμοί"
   },
   "stay": {
     "label": "Είδος στάσης",
