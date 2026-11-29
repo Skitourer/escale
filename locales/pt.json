@@ -33,7 +33,11 @@
     "stationCount_other": "{{count}} estações",
     "locate": "Usar a minha localização",
     "favoriteAdd": "Adicionar aos favoritos",
-    "favoriteRemove": "Remover dos favoritos"
+    "favoriteRemove": "Remover dos favoritos",
+    "addChoice": "＋ outra cidade",
+    "choicesOr": "ou",
+    "removeChoice": "Remover {{name}}",
+    "choicePlaceholder": "Outra cidade possível"
   },
   "stay": {
     "label": "Tipo de paragem",
@@ -92,6 +96,11 @@
   "results": {
     "segment": "Troço {{number}}",
     "tickets": "Bilhetes da {{operator}}",
+    "choiceKept": "Paragem escolhida: <b>{{place}}</b>, a que chega mais cedo ao ponto seguinte",
+    "choiceLater": "{{place}}: chegada {{duration}} mais tarde",
+    "choiceEarlier": "{{place}}: chegada {{duration}} mais cedo",
+    "choiceSame": "{{place}}: mesma hora de chegada",
+    "chooseChoice": "Escolher {{place}}",
     "from": "{{day}} a partir das {{time}}",
     "loading": "A procurar comboios…",
     "longWait": "Espera de {{duration}} em {{station}}",

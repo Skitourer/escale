@@ -13,6 +13,8 @@
  * @property {string} [tz] IANA time zone of the station.
  * @property {string} [country]
  * @property {Station[]} [stations] For "City (all stations)": its main-line stations.
+ * @property {Place[]} [choices] For a stopover with several possible cities (2 or 3,
+ *   this one among them): the search keeps the one that reaches the next point first.
  */
 
 /**

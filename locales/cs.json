@@ -34,7 +34,11 @@
     "stationCount_other": "{{count}} nádraží",
     "locate": "Použít mou polohu",
     "favoriteAdd": "Přidat do oblíbených",
-    "favoriteRemove": "Odebrat z oblíbených"
+    "favoriteRemove": "Odebrat z oblíbených",
+    "addChoice": "＋ jiné město",
+    "choicesOr": "nebo",
+    "removeChoice": "Odebrat {{name}}",
+    "choicePlaceholder": "Jiné možné město"
   },
   "stay": {
     "label": "Druh zastávky",
@@ -93,6 +97,11 @@
   "results": {
     "segment": "Úsek {{number}}",
     "tickets": "Jízdenky: {{operator}}",
+    "choiceKept": "Zvolená zastávka: <b>{{place}}</b>, nejdříve v dalším bodě",
+    "choiceLater": "{{place}}: příjezd o {{duration}} později",
+    "choiceEarlier": "{{place}}: příjezd o {{duration}} dříve",
+    "choiceSame": "{{place}}: stejný čas příjezdu",
+    "chooseChoice": "Zvolit {{place}}",
     "from": "{{day}} od {{time}}",
     "loading": "Hledám vlaky…",
     "longWait": "Čekání {{duration}} v {{station}}",

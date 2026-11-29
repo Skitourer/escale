@@ -37,6 +37,9 @@ chinois.
   point touché sur la carte** : la gare la plus proche est choisie.
 - Étapes ajoutées **avant** la recherche (« Ajouter une étape ») ou **après** (« Étape
   ici » sur une gare de correspondance, un arrêt intermédiaire ou un point de la carte).
+- Une étape peut avoir jusqu'à trois villes possibles (« nuit à Munich ou à Berlin ») :
+  chacune est cherchée et celle qui arrive le plus tôt au point suivant est retenue, les
+  autres à un geste.
 - Pour chaque étape : nuit sur place (départ le lendemain à l'heure choisie), pause de 2 à
   24 h, ou simple passage.
 - Recherche enchaînée tronçon par tronçon : choisir un autre train recalcule la suite.
@@ -124,8 +127,7 @@ Sans rien installer : `python3 -m http.server 8000`.
 
 ## Pistes
 
-- Plusieurs options par étape (ex. « nuit à Munich ou à Berlin, la plus rapide »).
-- Gares favorites et préférences (trains de nuit, couchettes).
+- Détails couchette et voiture-lit, quand les opérateurs les publient.
 
 ## Licence
 

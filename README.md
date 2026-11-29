@@ -36,6 +36,8 @@ Chinese.
   point tapped on the map**: the nearest station is chosen.
 - Stopovers added **before** searching ("Add a stopover") or **after** ("Stop here" on a
   transfer station, an intermediate stop or a point on the map).
+- A stopover can have up to three possible cities ("a night in Munich or Berlin"): each
+  is searched and the one reaching the next point first is kept, the others a tap away.
 - For each stopover: a night there (leave the next day at a chosen time), a 2 to 24-hour
   break, or just passing through.
 - Search chained segment by segment: choosing another train re-plans the rest.
@@ -118,8 +120,7 @@ Without installing anything: `python3 -m http.server 8000`.
 
 ## Ideas
 
-- Several options per stopover (e.g. "night in Munich or Berlin, whichever is faster").
-- Favourite stations and preferences (night trains, couchettes).
+- Couchette and sleeper details, when operators publish them.
 
 ## Licence
 

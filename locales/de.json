@@ -32,7 +32,11 @@
     "stationCount_other": "{{count}} Bahnhöfe",
     "locate": "Meinen Standort verwenden",
     "favoriteAdd": "Zu Favoriten hinzufügen",
-    "favoriteRemove": "Aus Favoriten entfernen"
+    "favoriteRemove": "Aus Favoriten entfernen",
+    "addChoice": "＋ andere Stadt",
+    "choicesOr": "oder",
+    "removeChoice": "{{name}} entfernen",
+    "choicePlaceholder": "Weitere mögliche Stadt"
   },
   "stay": {
     "label": "Art des Halts",
@@ -91,6 +95,11 @@
   "results": {
     "segment": "Teilstrecke {{number}}",
     "tickets": "Tickets bei {{operator}}",
+    "choiceKept": "Gewählter Zwischenstopp: <b>{{place}}</b>, am frühesten am nächsten Punkt",
+    "choiceLater": "{{place}}: Ankunft {{duration}} später",
+    "choiceEarlier": "{{place}}: Ankunft {{duration}} früher",
+    "choiceSame": "{{place}}: gleiche Ankunftszeit",
+    "chooseChoice": "{{place}} wählen",
     "from": "{{day}} ab {{time}}",
     "loading": "Züge werden gesucht…",
     "longWait": "{{duration}} Wartezeit in {{station}}",

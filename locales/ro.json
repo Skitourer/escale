@@ -33,7 +33,11 @@
     "stationCount_other": "{{count}} de gări",
     "locate": "Folosește locația mea",
     "favoriteAdd": "Adaugă la favorite",
-    "favoriteRemove": "Elimină din favorite"
+    "favoriteRemove": "Elimină din favorite",
+    "addChoice": "＋ alt oraș",
+    "choicesOr": "sau",
+    "removeChoice": "Elimină {{name}}",
+    "choicePlaceholder": "Alt oraș posibil"
   },
   "stay": {
     "label": "Tip de oprire",
@@ -92,6 +96,11 @@
   "results": {
     "segment": "Tronsonul {{number}}",
     "tickets": "Bilete la {{operator}}",
+    "choiceKept": "Oprire aleasă: <b>{{place}}</b>, cea mai devreme la următorul punct",
+    "choiceLater": "{{place}}: sosire cu {{duration}} mai târziu",
+    "choiceEarlier": "{{place}}: sosire cu {{duration}} mai devreme",
+    "choiceSame": "{{place}}: aceeași oră de sosire",
+    "chooseChoice": "Alege {{place}}",
     "from": "{{day}} de la {{time}}",
     "loading": "Se caută trenuri…",
     "longWait": "Așteptare de {{duration}} în {{station}}",

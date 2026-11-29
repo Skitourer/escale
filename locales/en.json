@@ -32,7 +32,11 @@
     "stationCount_other": "{{count}} stations",
     "locate": "Use my location",
     "favoriteAdd": "Add to favourites",
-    "favoriteRemove": "Remove from favourites"
+    "favoriteRemove": "Remove from favourites",
+    "addChoice": "＋ another city",
+    "choicesOr": "or",
+    "removeChoice": "Remove {{name}}",
+    "choicePlaceholder": "Another possible city"
   },
   "stay": {
     "label": "Kind of stop",
@@ -91,6 +95,11 @@
   "results": {
     "segment": "Segment {{number}}",
     "tickets": "Tickets from {{operator}}",
+    "choiceKept": "Stopover kept: <b>{{place}}</b>, the earliest at the next point",
+    "choiceLater": "{{place}}: arrives {{duration}} later",
+    "choiceEarlier": "{{place}}: arrives {{duration}} earlier",
+    "choiceSame": "{{place}}: arrives at the same time",
+    "chooseChoice": "Choose {{place}}",
     "from": "{{day}} from {{time}}",
     "loading": "Searching for trains…",
     "transfers_one": "{{count}} transfer",

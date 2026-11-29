@@ -33,7 +33,11 @@
     "stationCount_other": "{{count}} gares",
     "locate": "Utiliser ma position",
     "favoriteAdd": "Ajouter aux favoris",
-    "favoriteRemove": "Retirer des favoris"
+    "favoriteRemove": "Retirer des favoris",
+    "addChoice": "＋ autre ville",
+    "choicesOr": "ou",
+    "removeChoice": "Retirer {{name}}",
+    "choicePlaceholder": "Autre ville possible"
   },
   "stay": {
     "label": "Type d'arrêt",
@@ -92,6 +96,11 @@
   "results": {
     "segment": "Tronçon {{number}}",
     "tickets": "Billets chez {{operator}}",
+    "choiceKept": "Étape retenue : <b>{{place}}</b>, la plus tôt au point suivant",
+    "choiceLater": "{{place}} : arrivée {{duration}} plus tard",
+    "choiceEarlier": "{{place}} : arrivée {{duration}} plus tôt",
+    "choiceSame": "{{place}} : même heure d'arrivée",
+    "chooseChoice": "Choisir {{place}}",
     "from": "{{day}} dès {{time}}",
     "loading": "Recherche des trains…",
     "transfers_one": "{{count}} corresp.",

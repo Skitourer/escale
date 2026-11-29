@@ -64,6 +64,14 @@ import {
   savedPlaces,
   toggleFavorite,
 } from "./favorites.js";
+import {
+  MAX_CHOICES,
+  addChoice,
+  bestOption,
+  choicesOf,
+  removeChoice,
+  showChoice,
+} from "./choices.js";
 import { addAvoided, operatorsOf, withoutAvoided } from "./preferences.js";
 import {
   readAvoidedOperators,
@@ -108,6 +116,17 @@ import {
  * @property {number} selected Index of the chosen itinerary.
  * @property {boolean} loading
  * @property {{ key: string, params?: Params }} [error] Translation key of the error.
+ * @property {StopoverOption[]} [options] When `to` is a stopover with several possible
+ *   cities: what each gives, to show the comparison and switch without a new search.
+ */
+
+/**
+ * One possible city of a stopover, searched up to the next point.
+ * @typedef {object} StopoverOption
+ * @property {Place} place
+ * @property {Segment} arriving Segment to the city.
+ * @property {Segment} leaving Segment from the city to the next point.
+ * @property {number} arrivalMs Arrival at the next point.
  */
 
 const HOME_TIME_ZONE =
@@ -450,20 +469,76 @@ async function chooseFromMap(point, role) {
   }
 }
 
+/**
+ * Under a stopover's field: its other possible cities, each removable, and a link to add
+ * one (three at most). A plain stopover only shows the link.
+ * @param {number} index
+ * @param {Place} place
+ */
+function choicesLine(index, place) {
+  const line = document.createElement("div");
+  line.className = "choices";
+  const others = (place.choices ?? []).filter(
+    (choice) => choice.id !== place.id,
+  );
+  if (others.length) {
+    const or = document.createElement("span");
+    or.textContent = i18n.t("route.choicesOr");
+    line.appendChild(or);
+  }
+  for (const other of others) {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "choice-chip";
+    chip.innerHTML = `<bdi>${escapeHtml(other.name)}</bdi> <span aria-hidden="true">×</span>`;
+    chip.setAttribute(
+      "aria-label",
+      i18n.t("route.removeChoice", { name: other.name }),
+    );
+    chip.addEventListener("click", () => {
+      places[index] = removeChoice(place, other.id);
+      invalidateFrom(Math.max(0, index - 1));
+      renderRoute();
+      renderMap();
+    });
+    line.appendChild(chip);
+  }
+  if (choicesOf(place).length < MAX_CHOICES) {
+    const add = document.createElement("button");
+    add.type = "button";
+    add.className = "link-button add-choice";
+    add.textContent = i18n.t("route.addChoice");
+    add.addEventListener("click", () => {
+      addingChoiceAt = index;
+      renderRoute();
+      document.getElementById(`pt-${index}`)?.focus();
+    });
+    line.appendChild(add);
+  }
+  return line;
+}
+
+/** Index of the stopover whose field is being used to add another possible city. */
+let addingChoiceAt = -1;
+
 /** @param {number} index */
 function stationField(index) {
   const wrapper = document.createElement("div");
   wrapper.className = "field";
-  const place = places[index];
   const isFirst = index === 0;
   const isLast = index === places.length - 1;
+  const adding = addingChoiceAt === index;
+  // While adding a city, the field starts empty; the stopover keeps its place meanwhile.
+  const place = adding ? null : places[index];
   const placeholder = escapeHtml(
     i18n.t(
-      isFirst
-        ? "route.origin"
-        : isLast
-          ? "route.destination"
-          : "route.stopover",
+      adding
+        ? "route.choicePlaceholder"
+        : isFirst
+          ? "route.origin"
+          : isLast
+            ? "route.destination"
+            : "route.stopover",
     ),
   );
   const locateLabel = escapeHtml(i18n.t("route.locate"));
@@ -509,7 +584,9 @@ function stationField(index) {
    *   tap, which would reopen a phone's keyboard).
    */
   const choose = ({ place: chosen }, fromKeyboard = false) => {
-    places[index] = chosen;
+    const previous = places[index];
+    places[index] = adding && previous ? addChoice(previous, chosen) : chosen;
+    addingChoiceAt = -1;
     rememberPlace(chosen);
     close();
     invalidateFrom(Math.max(0, index - 1));
@@ -658,7 +735,18 @@ function stationField(index) {
     } else if (event.key === "Escape") close();
   });
   // Delay so that a click on a suggestion is handled before the list disappears.
-  input.addEventListener("blur", () => setTimeout(close, 150));
+  input.addEventListener("blur", () =>
+    setTimeout(() => {
+      close();
+      // Left without choosing: the stopover stays as it was.
+      if (adding && addingChoiceAt === index && !input.value.trim()) {
+        addingChoiceAt = -1;
+        renderRoute();
+      }
+    }, 150),
+  );
+  if (!isFirst && !isLast && place)
+    wrapper.appendChild(choicesLine(index, place));
   if (place?.stations?.length) {
     const list = document.createElement("small");
     list.className = "city-stations";
@@ -898,6 +986,169 @@ function localizeTrainNames(itineraries) {
 }
 
 /**
+ * Searches each possible city of the stopover reached by segment `index`, up to the next
+ * point, and keeps the one arriving there first. Fills segments `index` and `index + 1`.
+ * @param {number} index
+ * @param {number} departureMs
+ * @param {SearchOptions} options
+ * @param {number} run The search this belongs to.
+ * @returns {Promise<boolean>} Whether a city worked.
+ */
+async function compareChoices(index, departureMs, options, run) {
+  const from = /** @type {Place} */ (places[index]);
+  const stopover = /** @type {Place} */ (places[index + 1]);
+  const next = /** @type {Place} */ (places[index + 2]);
+  segments[index] = {
+    from,
+    to: stopover,
+    departureMs,
+    itineraries: null,
+    selected: 0,
+    loading: true,
+  };
+  renderResults();
+  /** @type {StopoverOption[]} */
+  const found = [];
+  for (const place of choicesOf(stopover)) {
+    setStatus(
+      "status.searching",
+      { from: from.name, to: place.name },
+      false,
+      true,
+    );
+    try {
+      const arrivingList = await searchSegment(
+        from,
+        place,
+        departureMs,
+        options,
+      );
+      if (run !== searchRun || arrivingList.length === 0) continue;
+      /** @type {Segment} */
+      const arriving = {
+        from,
+        to: place,
+        departureMs,
+        itineraries: arrivingList,
+        selected: defaultChoice(arrivingList),
+        loading: false,
+      };
+      const leavingMs = departureAfterStay(
+        Date.parse(arrivingList[arriving.selected].endTime),
+        stays[index],
+        timeZoneOf(place),
+      );
+      const leavingList = await searchSegment(place, next, leavingMs, options);
+      if (run !== searchRun || leavingList.length === 0) continue;
+      /** @type {Segment} */
+      const leaving = {
+        from: place,
+        to: next,
+        departureMs: leavingMs,
+        itineraries: leavingList,
+        selected: defaultChoice(leavingList),
+        loading: false,
+      };
+      found.push({
+        place,
+        arriving,
+        leaving,
+        arrivalMs: Date.parse(leavingList[leaving.selected].endTime),
+      });
+    } catch (error) {
+      // A city whose search fails is left out; the others still compete.
+      console.warn("Stopover city not searched", place.name, error);
+    }
+  }
+  const best = bestOption(found);
+  if (!best) {
+    segments[index] = {
+      ...segments[index],
+      loading: false,
+      error: { key: "status.noItinerary" },
+    };
+    renderResults();
+    setStatus("status.noItinerary", {}, true);
+    return false;
+  }
+  showStopoverOption(index, best, found);
+  return true;
+}
+
+/**
+ * Shows one city of a stopover with several: the place and its two segments.
+ * @param {number} index Segment reaching the stopover.
+ * @param {StopoverOption} option
+ * @param {StopoverOption[]} all Every city searched, kept for the comparison.
+ */
+function showStopoverOption(index, option, all) {
+  const stopover = showChoice(
+    /** @type {Place} */ (places[index + 1]),
+    option.place,
+  );
+  places[index + 1] = stopover;
+  segments[index] = { ...option.arriving, to: stopover, options: all };
+  segments[index + 1] = { ...option.leaving, from: stopover };
+}
+
+/**
+ * Which city of the stopover was kept, and how the others compare at the next point,
+ * each with a button to take it instead.
+ * @param {number} index
+ * @param {Segment} segment
+ */
+function choicesComparison(index, segment) {
+  const box = document.createElement("div");
+  box.className = "choice-note";
+  const options = segment.options ?? [];
+  const shown = options.find((option) => option.place.id === segment.to.id);
+  const intro = document.createElement("p");
+  intro.innerHTML = i18n.html("results.choiceKept", { place: segment.to.name });
+  box.appendChild(intro);
+  for (const option of options) {
+    if (option === shown) continue;
+    const row = document.createElement("p");
+    const gap = shown ? option.arrivalMs - shown.arrivalMs : 0;
+    const key =
+      gap > 0
+        ? "results.choiceLater"
+        : gap < 0
+          ? "results.choiceEarlier"
+          : "results.choiceSame";
+    row.innerHTML = i18n.html(key, {
+      place: option.place.name,
+      duration: formatDuration(Math.abs(gap), i18n),
+    });
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn small";
+    button.textContent = i18n.t("results.chooseChoice", {
+      place: option.place.name,
+    });
+    button.addEventListener("click", () => chooseStopoverOption(index, option));
+    row.append(" ", button);
+    box.appendChild(row);
+  }
+  return box;
+}
+
+/**
+ * The traveller picks another city of a stopover: no new search up to the next point,
+ * the rest of the journey is searched again.
+ * @param {number} index
+ * @param {StopoverOption} option
+ */
+function chooseStopoverOption(index, option) {
+  const all = segments[index]?.options ?? [option];
+  showStopoverOption(index, option, all);
+  segments.splice(index + 2);
+  renderRoute();
+  renderMap();
+  if (index + 2 < places.length - 1) searchFrom(index + 2);
+  else renderResults();
+}
+
+/**
  * Itinerary chosen by default: the best suitable one for the travel options, a night
  * train instead when that option is on and it arrives at most 3 hours later.
  * @param {Itinerary[]} itineraries
@@ -963,6 +1214,15 @@ async function searchFrom(start) {
     if (departureMs == null) break;
     const from = chosenPlaces[index];
     const to = chosenPlaces[index + 1];
+    // A stopover with several cities: both of its segments are searched per city.
+    if (to.choices?.length && index + 2 < chosenPlaces.length) {
+      const compared = await compareChoices(index, departureMs, options, run);
+      if (run !== searchRun || !compared) return;
+      index++;
+      renderResults();
+      renderMap();
+      continue;
+    }
     segments[index] = {
       from,
       to,
@@ -1363,6 +1623,8 @@ function renderResults() {
       (segment.itineraries ?? []).forEach((_, itineraryIndex) =>
         list.appendChild(itineraryCard(segment, index, itineraryIndex)),
       );
+      if (segment.options && segment.options.length > 1)
+        box.appendChild(choicesComparison(index, segment));
       box.appendChild(list);
     }
     root.appendChild(box);

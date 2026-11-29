@@ -32,7 +32,11 @@
     "stationCount_other": "{{count}} σταθμοί",
     "locate": "Χρήση της τοποθεσίας μου",
     "favoriteAdd": "Προσθήκη στα αγαπημένα",
-    "favoriteRemove": "Αφαίρεση από τα αγαπημένα"
+    "favoriteRemove": "Αφαίρεση από τα αγαπημένα",
+    "addChoice": "＋ άλλη πόλη",
+    "choicesOr": "ή",
+    "removeChoice": "Αφαίρεση {{name}}",
+    "choicePlaceholder": "Άλλη πιθανή πόλη"
   },
   "stay": {
     "label": "Είδος στάσης",
@@ -91,6 +95,11 @@
   "results": {
     "segment": "Τμήμα {{number}}",
     "tickets": "Εισιτήρια: {{operator}}",
+    "choiceKept": "Στάση που επιλέχθηκε: <b>{{place}}</b>, η νωρίτερη στο επόμενο σημείο",
+    "choiceLater": "{{place}}: άφιξη {{duration}} αργότερα",
+    "choiceEarlier": "{{place}}: άφιξη {{duration}} νωρίτερα",
+    "choiceSame": "{{place}}: ίδια ώρα άφιξης",
+    "chooseChoice": "Επιλογή {{place}}",
     "from": "{{day}} από τις {{time}}",
     "loading": "Αναζήτηση τρένων…",
     "longWait": "Αναμονή {{duration}} στο {{station}}",

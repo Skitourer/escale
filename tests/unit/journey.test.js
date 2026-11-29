@@ -197,3 +197,33 @@ describe("parseJourney with saved trains", () => {
     ).toThrow(InvalidJourneyError);
   });
 });
+
+describe("parseJourney with stopover choices", () => {
+  const munich = { id: "munich", name: "München Hbf", lat: 48.1, lon: 11.6 };
+  const berlin = { id: "berlin", name: "Berlin Hbf", lat: 52.5, lon: 13.4 };
+
+  it("keeps two or three possible cities for a stopover", () => {
+    const parsed = parseJourney({
+      ...valid,
+      points: [valid.points[0], { ...munich, choices: [munich, berlin] }, null],
+    });
+    expect(parsed.points[1]?.choices?.map((choice) => choice.id)).toEqual([
+      "munich",
+      "berlin",
+    ]);
+  });
+
+  it("rejects one city alone, too many, or choices inside choices", () => {
+    for (const choices of [
+      [munich],
+      [munich, berlin, munich, berlin],
+      [munich, { ...berlin, choices: [munich, berlin] }],
+    ])
+      expect(() =>
+        parseJourney({
+          ...valid,
+          points: [valid.points[0], { ...munich, choices }, null],
+        }),
+      ).toThrow(InvalidJourneyError);
+  });
+});

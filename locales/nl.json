@@ -32,7 +32,11 @@
     "stationCount_other": "{{count}} stations",
     "locate": "Mijn locatie gebruiken",
     "favoriteAdd": "Toevoegen aan favorieten",
-    "favoriteRemove": "Verwijderen uit favorieten"
+    "favoriteRemove": "Verwijderen uit favorieten",
+    "addChoice": "＋ andere stad",
+    "choicesOr": "of",
+    "removeChoice": "{{name}} verwijderen",
+    "choicePlaceholder": "Andere mogelijke stad"
   },
   "stay": {
     "label": "Soort stop",
@@ -91,6 +95,11 @@
   "results": {
     "segment": "Deeltraject {{number}}",
     "tickets": "Tickets bij {{operator}}",
+    "choiceKept": "Gekozen tussenstop: <b>{{place}}</b>, het vroegst bij het volgende punt",
+    "choiceLater": "{{place}}: aankomst {{duration}} later",
+    "choiceEarlier": "{{place}}: aankomst {{duration}} eerder",
+    "choiceSame": "{{place}}: zelfde aankomsttijd",
+    "chooseChoice": "{{place}} kiezen",
     "from": "{{day}} vanaf {{time}}",
     "loading": "Treinen zoeken…",
     "longWait": "{{duration}} wachten in {{station}}",
