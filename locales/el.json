@@ -144,6 +144,16 @@
     "FERRY": "Πλοίο",
     "WALK": "Με τα πόδια"
   },
+  "trainTypes": {
+    "local": "Τοπικό",
+    "rapid": "Ταχύ",
+    "sectionRapid": "Μερικώς ταχύ",
+    "specialRapid": "Ειδικό ταχύ",
+    "rapidExpress": "Ταχύ εξπρές",
+    "semiExpress": "Ημι-εξπρές",
+    "express": "Εξπρές",
+    "limitedExpress": "Περιορισμένο εξπρές"
+  },
   "coverage": {
     "open": "Χώρες με κάλυψη",
     "title": "Χώρες με κάλυψη",

@@ -144,6 +144,16 @@
     "FERRY": "Färja",
     "WALK": "Gång"
   },
+  "trainTypes": {
+    "local": "Lokaltåg",
+    "rapid": "Snabbtåg",
+    "sectionRapid": "Delvis snabbtåg",
+    "specialRapid": "Specialsnabbtåg",
+    "rapidExpress": "Snabbexpress",
+    "semiExpress": "Halvexpress",
+    "express": "Express",
+    "limitedExpress": "Limited Express"
+  },
   "coverage": {
     "open": "Täckta länder",
     "title": "Täckta länder",

@@ -154,6 +154,16 @@
     "FERRY": "Пором",
     "WALK": "Пішки"
   },
+  "trainTypes": {
+    "local": "Приміський",
+    "rapid": "Швидкий",
+    "sectionRapid": "Частково швидкий",
+    "specialRapid": "Спеціальний швидкий",
+    "rapidExpress": "Швидкий експрес",
+    "semiExpress": "Напівекспрес",
+    "express": "Експрес",
+    "limitedExpress": "Обмежений експрес"
+  },
   "coverage": {
     "open": "Охоплені країни",
     "title": "Охоплені країни",

@@ -149,6 +149,16 @@
     "FERRY": "Ferry",
     "WALK": "A pé"
   },
+  "trainTypes": {
+    "local": "Regional",
+    "rapid": "Rápido",
+    "sectionRapid": "Rápido parcial",
+    "specialRapid": "Rápido especial",
+    "rapidExpress": "Expresso rápido",
+    "semiExpress": "Semiexpresso",
+    "express": "Expresso",
+    "limitedExpress": "Expresso limitado"
+  },
   "coverage": {
     "open": "Países cobertos",
     "title": "Países cobertos",

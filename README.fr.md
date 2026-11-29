@@ -42,7 +42,8 @@ chinois.
 - Carte du parcours réel des trains, couleur par type de train.
 - Frise du voyage jour par jour.
 - Voyages enregistrés sur l'appareil et partage par lien.
-- Noms des gares japonaises dans la langue de l'appli, avec l'original : « Ōji (王子) ».
+- Noms des gares et des trains japonais dans la langue de l'appli, avec l'original :
+  « Ōji (王子) », « Express limité Azusa (特急あずさ) 5 ».
 - Encart « Pays couverts » : une carte et la liste des pays où Transitous a des
   horaires.
 - Encart « À propos et crédits » : Escale n'est qu'une interface vers

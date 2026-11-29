@@ -21,12 +21,16 @@ follow their journey. The owner wants no third-party service at run time and no 
   with the original, useful to read signs on site.
 - A stop matches a station of the same native name within 800 m; otherwise the original
   name stays. Files load on demand and are cached offline after first use.
+- Japanese train names need no data: named trains are written in kana, spelled in Latin
+  letters by a Hepburn table, and the service category (特急, 快速…) is translated from
+  the app's own texts: "特急あずさ5号" reads "Limited Express Azusa (特急あずさ) 5".
 - Japan first; other countries reuse the mechanism once their data is checked.
 
 ## Consequences
 
 - At Tokyo, 81 % of rail station names are found; small stops absent from Wikidata keep
-  their original name. Train and operator names are not translated.
+  their original name. Train names mixing kanji and kana stay as they are; operators
+  are already in Latin letters in Japanese feeds.
 - Data files to refresh now and then; the query must stay under Wikidata's 60 s limit.
 
 ## Rejected alternatives

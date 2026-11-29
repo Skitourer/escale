@@ -154,6 +154,16 @@
     "FERRY": "Trajekt",
     "WALK": "Pěšky"
   },
+  "trainTypes": {
+    "local": "Osobní",
+    "rapid": "Spěšný",
+    "sectionRapid": "Částečně spěšný",
+    "specialRapid": "Zvláštní spěšný",
+    "rapidExpress": "Rychlý expres",
+    "semiExpress": "Poloexpres",
+    "express": "Expres",
+    "limitedExpress": "Limitovaný expres"
+  },
   "coverage": {
     "open": "Pokryté země",
     "title": "Pokryté země",

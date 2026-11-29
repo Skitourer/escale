@@ -139,6 +139,16 @@
     "FERRY": "渡轮",
     "WALK": "步行"
   },
+  "trainTypes": {
+    "local": "普通",
+    "rapid": "快速",
+    "sectionRapid": "区间快速",
+    "specialRapid": "新快速",
+    "rapidExpress": "快速急行",
+    "semiExpress": "准急",
+    "express": "急行",
+    "limitedExpress": "特急"
+  },
   "coverage": {
     "open": "覆盖的国家",
     "title": "覆盖的国家",

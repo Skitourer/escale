@@ -23,13 +23,18 @@ propriétaire ne veut ni service tiers à l'exécution ni IA.
 - Un arrêt correspond à une gare de même nom d'origine à moins de 800 m ; sinon le nom
   d'origine reste. Les fichiers se chargent à la demande et sont gardés hors ligne après
   le premier usage.
+- Les noms de trains japonais n'ont pas besoin de données : les trains nommés s'écrivent
+  en kana, transcrits en lettres latines par une table Hepburn, et la catégorie (特急,
+  快速…) est traduite par les textes de l'appli : « 特急あずさ5号 » se lit « Express
+  limité Azusa (特急あずさ) 5 ».
 - Le Japon d'abord ; les autres pays réutilisent le mécanisme une fois leurs données
   vérifiées.
 
 ## Conséquences
 
 - À Tokyo, 81 % des noms de gares sont trouvés ; les petits arrêts absents de Wikidata
-  gardent leur nom d'origine. Les noms de trains et d'opérateurs ne sont pas traduits.
+  gardent leur nom d'origine. Les noms de trains mêlant kanji et kana restent tels quels ;
+  les opérateurs sont déjà en lettres latines dans les sources japonaises.
 - Fichiers de données à rafraîchir de temps en temps ; la requête doit rester sous la
   limite de 60 s de Wikidata.
 

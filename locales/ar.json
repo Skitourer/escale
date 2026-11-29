@@ -164,6 +164,16 @@
     "FERRY": "عبّارة",
     "WALK": "سيرًا على الأقدام"
   },
+  "trainTypes": {
+    "local": "محلي",
+    "rapid": "سريع",
+    "sectionRapid": "سريع جزئيًا",
+    "specialRapid": "سريع خاص",
+    "rapidExpress": "إكسبريس سريع",
+    "semiExpress": "شبه إكسبريس",
+    "express": "إكسبريس",
+    "limitedExpress": "إكسبريس محدود"
+  },
   "coverage": {
     "open": "البلدان المشمولة",
     "title": "البلدان المشمولة",

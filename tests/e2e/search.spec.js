@@ -245,4 +245,15 @@ test("a Japanese station is named in the app's language, with its original name"
     .getByRole("option", { name: /Ōji \(王子\)/ })
     .click();
   await expect(page.getByLabel("Gare de départ")).toHaveValue("Ōji (王子)");
+
+  // Its trains and stations read in French too, the original kept for station boards.
+  await page.getByLabel("Gare d'arrivée").fill("Omega");
+  await page
+    .getByRole("listbox")
+    .getByRole("option", { name: /Omega Terminus/ })
+    .click();
+  await page.getByRole("button", { name: "Chercher les trains" }).click();
+  const result = page.locator(".seg .it").first();
+  await expect(result).toContainText("Express limité Azusa (特急あずさ) 5");
+  await expect(result).toContainText("Shinjuku (新宿)");
 });
