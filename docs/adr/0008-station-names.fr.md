@@ -27,6 +27,12 @@ propriétaire ne veut ni service tiers à l'exécution ni IA.
   en kana, transcrits en lettres latines par une table Hepburn, et la catégorie (特急,
   快速…) est traduite par les textes de l'appli : « 特急あずさ5号 » se lit « Express
   limité Azusa (特急あずさ) 5 ».
+- Les alphabets n'ont pas besoin de dictionnaire : les noms en cyrillique, grec, géorgien
+  et arménien sont transcrits en lettres latines selon le système officiel de chaque pays
+  (Ukraine 2010, Bulgarie 2009, alphabet latin serbe, Macédoine du Nord, OACI pour le
+  russe, ELOT 743, Géorgie 2002, BGN/PCGN pour l'arménien), choisi selon l'écriture, les
+  lettres propres à une langue, puis le lieu de l'arrêt : « Kyiv-Pasazhyrskyi
+  (Київ-Пасажирський) ». Les lecteurs ukrainiens et grecs gardent leur écriture.
 - Le Japon d'abord ; les autres pays réutilisent le mécanisme une fois leurs données
   vérifiées.
 

@@ -259,6 +259,21 @@ describe("pickCityStations", () => {
     expect(picked.map((station) => station.name)).toEqual(["Roma Ostiense"]);
   });
 
+  it("recognises the city in another script and prefers full names to abbreviations", () => {
+    /** @type {[number, number]} */
+    const kyivStation = [50.4404, 30.4888];
+    const picked = pickCityStations(
+      [
+        stop("uz_1", "Kyiv-Pas", kyivStation, 0.01, ["LONG_DISTANCE"]),
+        stop("uz_2", "Київ-Пасажирський", kyivStation, 0.01, ["REGIONAL_RAIL"]),
+      ],
+      "Kyiv",
+    );
+    expect(picked.map((station) => station.name)).toEqual([
+      "Київ-Пасажирський",
+    ]);
+  });
+
   it("ranks hubs listed by many feeds above busy suburban stops, at most 6", () => {
     const hub = stop("normandy_1", "Paris Saint-Lazare", saintLazare, 0.0095, [
       "REGIONAL_RAIL",
