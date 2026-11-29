@@ -1,10 +1,11 @@
-// Minimal service worker: keeps the interface available offline.
-// Timetables (api.transitous.org) and map tiles always go through the network.
+// Minimal service worker: keeps the interface available offline, Leaflet included.
+// Timetables (api.transitous.org) and map tiles always go through the network; saved
+// journeys keep their trains in the page's own storage.
 // The WebWorker lib types `self` as a generic worker; this file runs as a service worker.
 const worker = /** @type {ServiceWorkerGlobalScope} */ (
   /** @type {unknown} */ (self)
 );
-const CACHE = "escale-v14";
+const CACHE = "escale-v15";
 const SHELL = [
   "./",
   "./index.html",
@@ -54,11 +55,29 @@ const SHELL = [
   "./locales/zh.json",
 ];
 
+/**
+ * Leaflet from cdnjs: without it the app cannot start, so it is kept offline too. The
+ * URLs are versioned, so the copy never goes stale. Fetched with CORS, as the page
+ * loads them (integrity check).
+ */
+const LIBRARIES = [
+  "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js",
+  "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css",
+];
+
 worker.addEventListener("install", (e) => {
   e.waitUntil(
     caches
       .open(CACHE)
-      .then((c) => c.addAll(SHELL))
+      .then((c) =>
+        c
+          .addAll(SHELL)
+          .then(() =>
+            c.addAll(
+              LIBRARIES.map((url) => new Request(url, { mode: "cors" })),
+            ),
+          ),
+      )
       .then(() => worker.skipWaiting()),
   );
 });
@@ -78,7 +97,15 @@ worker.addEventListener("activate", (e) => {
 
 worker.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.origin !== location.origin) return;
+  if (e.request.method !== "GET") return;
+  if (LIBRARIES.includes(url.href)) {
+    // Versioned library: the cached copy first, the network if it is missing.
+    e.respondWith(
+      caches.match(e.request).then((cached) => cached ?? fetch(e.request)),
+    );
+    return;
+  }
+  if (url.origin !== location.origin) return;
   // Network first, cache as a fallback.
   e.respondWith(
     // Revalidate with the server: GitHub Pages lets browsers reuse files for 10 minutes,

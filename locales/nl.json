@@ -73,6 +73,7 @@
     "serviceDown": "De dienstregelingsservice reageert niet. Controleer de verbinding en probeer het opnieuw.",
     "badLink": "Deze reislink is onleesbaar.",
     "welcome": "Kies je vertrek- en aankomststation en start de zoekopdracht. Tik dan op ‘Hier stoppen’ bij een overstapstation om daar te overnachten of een paar uur door te brengen.",
+    "offlineSaved": "Offline: treinen opgeslagen op {{date}}. Controleer ze opnieuw zodra je verbinding hebt.",
     "locating": "Je locatie wordt gezocht…",
     "findingStation": "Dichtstbijzijnde station wordt gezocht…",
     "locationDenied": "Je locatie is niet beschikbaar: sta locatietoegang toe in de browser of typ een station.",

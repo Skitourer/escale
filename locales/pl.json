@@ -75,6 +75,7 @@
     "serviceDown": "Serwis rozkładów jazdy nie odpowiada. Sprawdź połączenie i spróbuj ponownie.",
     "badLink": "Nie można odczytać linku do podróży.",
     "welcome": "Wybierz stację początkową i docelową, uruchom wyszukiwanie, a potem dotknij „Postój tutaj” przy stacji przesiadkowej, aby tam przenocować lub spędzić kilka godzin.",
+    "offlineSaved": "Offline: pociągi zapisane {{date}}. Sprawdź je ponownie po połączeniu.",
     "locating": "Ustalanie Twojej lokalizacji…",
     "findingStation": "Szukanie najbliższej stacji…",
     "locationDenied": "Twoja lokalizacja jest niedostępna: zezwól przeglądarce na dostęp do lokalizacji albo wpisz stację.",

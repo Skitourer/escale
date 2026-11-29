@@ -75,6 +75,7 @@
     "serviceDown": "Služba jízdních řádů neodpovídá. Zkontrolujte připojení a zkuste to znovu.",
     "badLink": "Odkaz na cestu nelze přečíst.",
     "welcome": "Zvolte výchozí a cílovou stanici a spusťte hledání. Pak na přestupní stanici klepněte na „Zastavit zde“, abyste tam přespali nebo strávili pár hodin.",
+    "offlineSaved": "Offline: vlaky uložené {{date}}. Po připojení je znovu ověřte.",
     "locating": "Zjišťuje se vaše poloha…",
     "findingStation": "Hledá se nejbližší nádraží…",
     "locationDenied": "Vaše poloha není k dispozici: povolte v prohlížeči přístup k poloze, nebo zadejte stanici.",

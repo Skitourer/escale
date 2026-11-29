@@ -310,4 +310,23 @@ test("Korean trains, operators and stations read in Latin letters", async ({
   await expect(result).toContainText("Korail");
   // Not in the dictionary: spelled with the Revised Romanization.
   await expect(result).toContainText("Byeollae (별래)");
+
+test("a saved journey shows its trains when timetables are out of reach", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await chooseJourney(page);
+  await page.getByRole("button", { name: "Chercher les trains" }).click();
+  await expect(page.locator("#frise")).toBeVisible();
+  await page.getByRole("button", { name: "Enregistrer ce voyage" }).click();
+
+  // Timetables now fail, as offline or when the service is down.
+  await page.route("https://api.transitous.org/api/v5/plan**", (route) =>
+    route.abort(),
+  );
+  await page.reload();
+  await page.locator("#saved").getByRole("button").first().click();
+  await expect(page.locator("#status")).toContainText("Hors ligne");
+  await expect(page.locator(".seg .it").first()).toContainText("Fast");
+  await expect(page.locator("#frise")).toBeVisible();
 });

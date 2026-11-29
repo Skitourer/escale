@@ -74,6 +74,7 @@
     "serviceDown": "Le service d'horaires ne répond pas. Vérifiez la connexion et relancez.",
     "badLink": "Le lien de voyage est illisible.",
     "welcome": "Choisissez vos gares de départ et d'arrivée et lancez la recherche, puis touchez « Étape ici » sur une gare de correspondance pour y dormir ou y passer quelques heures.",
+    "offlineSaved": "Hors ligne : trains enregistrés le {{date}}. Vérifiez-les dès que vous êtes connecté.",
     "locating": "Recherche de votre position…",
     "findingStation": "Recherche de la gare la plus proche…",
     "locationDenied": "Votre position n'est pas disponible : autorisez la localisation dans le navigateur, ou tapez une gare.",
