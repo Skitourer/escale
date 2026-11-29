@@ -276,7 +276,7 @@ Published with GitHub Pages from `main` at https://skitourer.github.io/escale/.
 `share.js`, `api.js`, `i18n.js`, `journey.js`, `modules.js` (travel modules, [ADR 0005](docs/adr/0005-travel-modules.md)), `cities.js` ("all stations", [ADR 0006](docs/adr/0006-all-stations.md)) (unit-tested, 80 % coverage floor); UI in `app.js`, `map.js`,
 `format.js`, `dom.js`, `storage.js`, `locale.js`; JSDoc types in `types.js` · `icon.svg`, `icons/` (brand, [docs/brand.md](docs/brand.md); PNGs from `npm run icons`) · `sw.js` (offline shell;
 list new files in `SHELL` and bump `CACHE`) · `manifest.webmanifest` · `icon.svg` ·
-`scripts/serve.js` (local static server) · `data/` (covered countries and outlines from `npm run coverage`, [ADR 0007](docs/adr/0007-coverage-map.md)) · `tests/unit` (vitest) · `tests/e2e`
+`scripts/serve.js` (local static server) · `data/` (covered countries and outlines from `npm run coverage`, [ADR 0007](docs/adr/0007-coverage-map.md); station names by country from `npm run station-names`, [ADR 0008](docs/adr/0008-station-names.md)) · `tests/unit` (vitest) · `tests/e2e`
 (Playwright, offline, fake Transitous in `fake-transitous.js`) · `docs/adr`.
 
 **External services.** Transitous API: free for open-source, non-commercial use, best

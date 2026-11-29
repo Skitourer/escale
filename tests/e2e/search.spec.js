@@ -234,3 +234,15 @@ test("the logo and the clear link start a new journey, which can be undone", asy
   await expect(page.getByLabel("Gare d'arrivée")).toHaveValue("");
   await expect(page).toHaveURL(/\/$/);
 });
+
+test("a Japanese station is named in the app's language, with its original name", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByLabel("Gare de départ").fill("王子");
+  await page
+    .getByRole("listbox")
+    .getByRole("option", { name: /Ōji \(王子\)/ })
+    .click();
+  await expect(page.getByLabel("Gare de départ")).toHaveValue("Ōji (王子)");
+});

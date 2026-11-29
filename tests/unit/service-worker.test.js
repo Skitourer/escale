@@ -11,7 +11,10 @@ const shell = [...shellBlock.matchAll(/"\.\/([^"]*)"/g)].map(
 
 /** @param {string} folder */
 const filesIn = (folder) =>
-  readdirSync(new URL(folder + "/", root)).map((name) => `${folder}/${name}`);
+  readdirSync(new URL(folder + "/", root), { withFileTypes: true })
+    // Subfolders (data/names: one dictionary per country) load on demand.
+    .filter((entry) => entry.isFile())
+    .map((entry) => `${folder}/${entry.name}`);
 
 it("caches every module, translation and asset of the app", () => {
   const expected = [

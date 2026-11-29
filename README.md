@@ -41,6 +41,7 @@ Chinese.
 - Map of the actual train routes, coloured by train type.
 - Day-by-day journey timeline.
 - Journeys saved on the device and shared by link.
+- Japanese station names shown in the app's language, with the original: "Ōji (王子)".
 - "Covered countries" box: a map and the list of countries where Transitous has
   timetables.
 - "About and credits" box: Escale is only an interface to
@@ -72,11 +73,13 @@ Without installing anything: `python3 -m http.server 8000`.
   [internationalisation](docs/adr/0004-internationalisation.md),
   [travel modules](docs/adr/0005-travel-modules.md),
   [all stations](docs/adr/0006-all-stations.md),
-  [covered countries map](docs/adr/0007-coverage-map.md).
+  [covered countries map](docs/adr/0007-coverage-map.md),
+  [station names](docs/adr/0008-station-names.md).
 - Publishing: GitHub Pages from `main` (Settings → Pages → Deploy from branch → `main` /
   root). The app can then be installed from the phone's browser ("Add to Home Screen").
 - `npm run screenshot -- <language>` regenerates the screenshots with fictitious
   timetables.
+- `npm run station-names -- jp` refreshes the Japanese station names from Wikidata.
 - `npm run coverage` refreshes the covered countries from Transitous' feed definitions.
 
 ## Limits

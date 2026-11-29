@@ -1,0 +1,42 @@
+# ADR 0008 : noms de gares dans la langue de l'appli
+
+[English](0008-station-names.md) · Statut : acceptée · Date : 2026-11-29
+
+## Contexte
+
+Transitous donne les noms de gares tels que les opérateurs les publient : au Japon,
+souvent en japonais seulement, quelle que soit la langue (`language`) demandée. Les
+voyageurs qui ne lisent pas cette écriture ne peuvent pas suivre leur trajet. Le
+propriétaire ne veut ni service tiers à l'exécution ni IA.
+
+## Décision
+
+- `npm run station-names -- <pays>` (à la main) demande à Wikidata (libellés sous CC0)
+  les gares du pays et écrit `data/names/<pays>.json` (nom d'origine, position à 0,001°,
+  nom latin tiré du libellé français, une simple romanisation) et un fichier
+  `data/names/<pays>.<langue>.json` par langue de l'appli, avec seulement les noms qui
+  diffèrent du nom latin.
+- Quand un nom est dans l'écriture du pays et dans ses limites, l'appli charge une fois le
+  fichier du pays et celui de la langue de l'utilisateur (173 ko + quelques ko compressés
+  pour le Japon), puis affiche « Ōji (王子) » : le nom dans la langue de l'utilisateur,
+  sinon le nom latin, avec l'original, utile pour lire les panneaux sur place.
+- Un arrêt correspond à une gare de même nom d'origine à moins de 800 m ; sinon le nom
+  d'origine reste. Les fichiers se chargent à la demande et sont gardés hors ligne après
+  le premier usage.
+- Le Japon d'abord ; les autres pays réutilisent le mécanisme une fois leurs données
+  vérifiées.
+
+## Conséquences
+
+- À Tokyo, 81 % des noms de gares sont trouvés ; les petits arrêts absents de Wikidata
+  gardent leur nom d'origine. Les noms de trains et d'opérateurs ne sont pas traduits.
+- Fichiers de données à rafraîchir de temps en temps ; la requête doit rester sous la
+  limite de 60 s de Wikidata.
+
+## Alternatives écartées
+
+- Interroger OpenStreetMap ou Wikidata en direct : une requête tierce par gare affichée.
+- Traduction automatique (en ligne ou dans le navigateur) : IA, et les noms propres sont
+  mal rendus.
+- Translittération seule : bien pour les alphabets, impossible pour les kanji sans un gros
+  dictionnaire.

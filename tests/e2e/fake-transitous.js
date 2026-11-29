@@ -133,6 +133,21 @@ export function geocodeResponse(url) {
       testvilleStop("Market", 0.3, ["SUBWAY"]),
     ];
   }
+  if (url.searchParams.get("text")?.startsWith("王子")) {
+    // A Japanese station, named in Japanese as in Japanese feeds.
+    return [
+      {
+        type: "STOP",
+        id: "oji",
+        name: "王子",
+        lat: 35.7531,
+        lon: 139.7378,
+        tz: "Asia/Tokyo",
+        country: "JP",
+        modes: ["SUBURBAN"],
+      },
+    ];
+  }
   if (url.searchParams.get("text")?.startsWith("Omega")) {
     return [
       {
