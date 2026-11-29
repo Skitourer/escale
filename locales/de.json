@@ -23,7 +23,8 @@
     "add": "＋ Zwischenstopp hinzufügen",
     "allStations": "{{city}} (alle Bahnhöfe)",
     "stationCount_one": "{{count}} Bahnhof",
-    "stationCount_other": "{{count}} Bahnhöfe"
+    "stationCount_other": "{{count}} Bahnhöfe",
+    "locate": "Meinen Standort verwenden"
   },
   "stay": {
     "label": "Art des Halts",
@@ -57,7 +58,10 @@
     "noItinerary": "Keine Verbindung auf dieser Teilstrecke gefunden. Versuchen Sie eine andere Uhrzeit, einen Zwischenstopp oder lassen Sie Fernbusse zu.",
     "serviceDown": "Der Fahrplandienst antwortet nicht. Prüfen Sie die Verbindung und versuchen Sie es erneut.",
     "badLink": "Dieser Reiselink ist nicht lesbar.",
-    "welcome": "Wählen Sie Abfahrts- und Ankunftsbahnhof und starten Sie die Suche. Tippen Sie dann bei einem Umsteigebahnhof auf „Hier halten“, um dort zu übernachten oder einige Stunden zu verbringen."
+    "welcome": "Wählen Sie Abfahrts- und Ankunftsbahnhof und starten Sie die Suche. Tippen Sie dann bei einem Umsteigebahnhof auf „Hier halten“, um dort zu übernachten oder einige Stunden zu verbringen.",
+    "locating": "Ihr Standort wird ermittelt…",
+    "locationDenied": "Ihr Standort ist nicht verfügbar: Erlauben Sie den Standortzugriff im Browser oder geben Sie einen Bahnhof ein.",
+    "noStationNearby": "Kein Bahnhof im Umkreis von etwa 5 km um Ihren Standort."
   },
   "errors": {
     "geocode": "Bahnhofssuche nicht verfügbar ({{status}})",

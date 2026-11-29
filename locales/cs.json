@@ -25,7 +25,8 @@
     "stationCount_one": "{{count}} nádraží",
     "stationCount_few": "{{count}} nádraží",
     "stationCount_many": "{{count}} nádraží",
-    "stationCount_other": "{{count}} nádraží"
+    "stationCount_other": "{{count}} nádraží",
+    "locate": "Použít mou polohu"
   },
   "stay": {
     "label": "Druh zastávky",
@@ -59,7 +60,10 @@
     "noItinerary": "Na tomto úseku nebylo nalezeno žádné spojení. Zkuste jiný čas, zastávku po cestě nebo povolte autobusy.",
     "serviceDown": "Služba jízdních řádů neodpovídá. Zkontrolujte připojení a zkuste to znovu.",
     "badLink": "Odkaz na cestu nelze přečíst.",
-    "welcome": "Zvolte výchozí a cílovou stanici a spusťte hledání. Pak na přestupní stanici klepněte na „Zastavit zde“, abyste tam přespali nebo strávili pár hodin."
+    "welcome": "Zvolte výchozí a cílovou stanici a spusťte hledání. Pak na přestupní stanici klepněte na „Zastavit zde“, abyste tam přespali nebo strávili pár hodin.",
+    "locating": "Zjišťuje se vaše poloha…",
+    "locationDenied": "Vaše poloha není k dispozici: povolte v prohlížeči přístup k poloze, nebo zadejte stanici.",
+    "noStationNearby": "Do vzdálenosti asi 5 km od vaší polohy není žádné nádraží."
   },
   "errors": {
     "geocode": "Hledání stanic není k dispozici ({{status}})",

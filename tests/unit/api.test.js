@@ -3,6 +3,7 @@ import {
   ApiError,
   cityStationsUrl,
   geocodeUrl,
+  nearbyStopsUrl,
   placesUrl,
   planUrl,
   rankStations,
@@ -91,6 +92,15 @@ describe("travel modules in the plan request", () => {
     });
     expect(url.searchParams.has("requireBikeTransport")).toBe(false);
     expect(url.searchParams.get("pedestrianProfile")).toBe("WHEELCHAIR");
+  });
+});
+
+describe("nearbyStopsUrl", () => {
+  it("asks for train stops within about 5 km of a position", () => {
+    const url = nearbyStopsUrl({ lat: 48.85, lon: 2.35, language: "fr" });
+    expect(url.pathname).toBe("/api/v1/map/stops");
+    expect(url.searchParams.get("min")).toBe("48.8050,2.2850");
+    expect(url.searchParams.get("max")).toBe("48.8950,2.4150");
   });
 });
 

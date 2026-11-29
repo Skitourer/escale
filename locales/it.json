@@ -24,7 +24,8 @@
     "allStations": "{{city}} (tutte le stazioni)",
     "stationCount_one": "{{count}} stazione",
     "stationCount_many": "{{count}} stazioni",
-    "stationCount_other": "{{count}} stazioni"
+    "stationCount_other": "{{count}} stazioni",
+    "locate": "Usa la mia posizione"
   },
   "stay": {
     "label": "Tipo di sosta",
@@ -58,7 +59,10 @@
     "noItinerary": "Nessun collegamento trovato su questa tratta. Prova un altro orario, una tappa intermedia o consenti gli autobus.",
     "serviceDown": "Il servizio orari non risponde. Controlla la connessione e riprova.",
     "badLink": "Il link del viaggio non è leggibile.",
-    "welcome": "Scegli le stazioni di partenza e di arrivo e avvia la ricerca, poi tocca «Tappa qui» su una stazione di cambio per dormirci o passarci qualche ora."
+    "welcome": "Scegli le stazioni di partenza e di arrivo e avvia la ricerca, poi tocca «Tappa qui» su una stazione di cambio per dormirci o passarci qualche ora.",
+    "locating": "Ricerca della tua posizione…",
+    "locationDenied": "La tua posizione non è disponibile: consenti l'accesso alla posizione nel browser oppure digita una stazione.",
+    "noStationNearby": "Nessuna stazione entro circa 5 km dalla tua posizione."
   },
   "errors": {
     "geocode": "Ricerca stazioni non disponibile ({{status}})",

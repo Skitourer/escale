@@ -281,6 +281,32 @@ button:focus-visible {
   background: var(--surface-2);
   color: var(--ink);
 }
+.input-row {
+  position: relative;
+}
+/* The page's direction, not the field's: a field in dir="auto" is left to right while
+   empty, even in Arabic, and the icon follows the page. */
+html:not([dir="rtl"]) .input-row input {
+  padding-right: 40px;
+}
+html[dir="rtl"] .input-row input {
+  padding-left: 40px;
+}
+.locate {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.locate:hover {
+  color: var(--accent);
+}
 .suggest {
   position: absolute;
   z-index: 1000;

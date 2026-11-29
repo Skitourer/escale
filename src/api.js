@@ -182,14 +182,26 @@ export async function searchItineraries(request) {
  * @param {{ lat: number, lon: number, language: string }} request
  */
 export function cityStationsUrl({ lat, lon, language }) {
+  return stopsAroundUrl({ lat, lon, language }, CITY_BOX);
+}
+
+/** Half size of the box searched around a position: about 5 km each way. */
+const NEARBY_BOX = { lat: 0.045, lon: 0.065 };
+
+/**
+ * Train stops in a box around a point.
+ * @param {{ lat: number, lon: number, language: string }} request
+ * @param {{ lat: number, lon: number }} box Half size, in degrees.
+ */
+function stopsAroundUrl({ lat, lon, language }, box) {
   const url = new URL(API_BASE + MAP_STOPS_PATH);
   url.searchParams.set(
     "min",
-    `${(lat - CITY_BOX.lat).toFixed(4)},${(lon - CITY_BOX.lon).toFixed(4)}`,
+    `${(lat - box.lat).toFixed(4)},${(lon - box.lon).toFixed(4)}`,
   );
   url.searchParams.set(
     "max",
-    `${(lat + CITY_BOX.lat).toFixed(4)},${(lon + CITY_BOX.lon).toFixed(4)}`,
+    `${(lat + box.lat).toFixed(4)},${(lon + box.lon).toFixed(4)}`,
   );
   url.searchParams.set("modes", TRAIN_STOP_MODES);
   url.searchParams.set("language", language);
@@ -197,11 +209,35 @@ export function cityStationsUrl({ lat, lon, language }) {
 }
 
 /**
+ * Train stops within about 5 km of a point (position, tap on the map).
+ * @param {{ lat: number, lon: number, language: string }} request
+ */
+export function nearbyStopsUrl(request) {
+  return stopsAroundUrl(request, NEARBY_BOX);
+}
+
+/**
+ * @param {URL} url
+ * @param {AbortSignal | undefined} signal
+ * @returns {Promise<import("./types.js").MapStop[]>}
+ */
+async function searchStops(url, signal) {
+  const response = await fetch(url, { signal });
+  if (!response.ok) throw new ApiError("geocode", response.status);
+  return response.json();
+}
+
+/**
+ * @param {Parameters<typeof nearbyStopsUrl>[0] & { signal?: AbortSignal }} request
+ */
+export function searchNearbyStops({ signal, ...request }) {
+  return searchStops(nearbyStopsUrl(request), signal);
+}
+
+/**
  * @param {Parameters<typeof cityStationsUrl>[0] & { signal?: AbortSignal }} request
  * @returns {Promise<import("./types.js").MapStop[]>}
  */
-export async function searchCityStations({ signal, ...request }) {
-  const response = await fetch(cityStationsUrl(request), { signal });
-  if (!response.ok) throw new ApiError("geocode", response.status);
-  return response.json();
+export function searchCityStations({ signal, ...request }) {
+  return searchStops(cityStationsUrl(request), signal);
 }

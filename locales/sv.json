@@ -23,7 +23,8 @@
     "add": "＋ Lägg till ett uppehåll",
     "allStations": "{{city}} (alla stationer)",
     "stationCount_one": "{{count}} station",
-    "stationCount_other": "{{count}} stationer"
+    "stationCount_other": "{{count}} stationer",
+    "locate": "Använd min plats"
   },
   "stay": {
     "label": "Typ av uppehåll",
@@ -57,7 +58,10 @@
     "noItinerary": "Ingen förbindelse hittades på den här delsträckan. Prova en annan tid, ett extra uppehåll eller tillåt bussar.",
     "serviceDown": "Tidtabellstjänsten svarar inte. Kontrollera anslutningen och försök igen.",
     "badLink": "Reselänken går inte att läsa.",
-    "welcome": "Välj avgångs- och ankomststation och starta sökningen. Tryck sedan på ”Stanna här” vid en bytesstation för att övernatta eller tillbringa några timmar där."
+    "welcome": "Välj avgångs- och ankomststation och starta sökningen. Tryck sedan på ”Stanna här” vid en bytesstation för att övernatta eller tillbringa några timmar där.",
+    "locating": "Söker din plats…",
+    "locationDenied": "Din plats är inte tillgänglig: tillåt platsåtkomst i webbläsaren eller skriv en station.",
+    "noStationNearby": "Ingen tågstation inom cirka 5 km från din plats."
   },
   "errors": {
     "geocode": "Stationssökning är inte tillgänglig ({{status}})",

@@ -146,3 +146,34 @@ test("a town found by its usual name is offered with its stations", async ({
   await suggestions.getByRole("option").first().click();
   await expect(page.locator(".city-stations")).toContainText("4 gares");
 });
+
+test.describe("with the location allowed", () => {
+  test.use({
+    permissions: ["geolocation"],
+    geolocation: { latitude: 48.001, longitude: 2 },
+  });
+
+  test("the locate button fills the field with the nearest station", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page
+      .getByRole("button", { name: "Utiliser ma position" })
+      .first()
+      .click();
+    await expect(page.getByLabel("Gare de départ")).toHaveValue(
+      "Testville South",
+    );
+  });
+});
+
+test("a refused location gives a clear message", async ({ page }) => {
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Utiliser ma position" })
+    .first()
+    .click();
+  await expect(page.locator("#status")).toContainText(
+    "Votre position n'est pas disponible",
+  );
+});

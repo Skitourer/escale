@@ -3,6 +3,7 @@ import {
   MAX_STATION_REQUESTS,
   cityGroups,
   isCityStation,
+  nearestStation,
   pickCityStations,
   stationPairs,
   stationsOf,
@@ -284,6 +285,45 @@ describe("pickCityStations", () => {
       "Nation",
     ]);
     expect(picked.map((station) => station.name)).not.toContain("Metro only");
+  });
+});
+
+describe("nearestStation", () => {
+  /**
+   * @param {string} stopId
+   * @param {string} name
+   * @param {number} lat
+   * @param {string[]} modes
+   * @returns {import("../../src/types.js").MapStop}
+   */
+  const stop = (stopId, name, lat, modes) => ({
+    stopId,
+    name,
+    lat,
+    lon: 2,
+    importance: 0.5,
+    modes,
+  });
+
+  it("picks the closest main-line station, not a closer metro stop", () => {
+    const station = nearestStation(
+      [
+        stop("a_1", "Far Central", 48.03, ["LONG_DISTANCE"]),
+        stop("b_1", "Near Halt", 48.01, ["REGIONAL_RAIL"]),
+        stop("c_1", "Metro", 48.001, ["SUBWAY"]),
+      ],
+      { lat: 48, lon: 2 },
+    );
+    expect(station).toMatchObject({ id: "b_1", name: "Near Halt" });
+  });
+
+  it("finds nothing among stops without trains", () => {
+    expect(
+      nearestStation([stop("c_1", "Metro", 48, ["SUBWAY"])], {
+        lat: 48,
+        lon: 2,
+      }),
+    ).toBeNull();
   });
 });
 
