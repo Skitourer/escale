@@ -17,6 +17,28 @@ function cssVariable(name) {
     .trim();
 }
 
+/** The whole world, as far as the Web Mercator projection goes. */
+const WORLD_BOUNDS = /** @type {[[number, number], [number, number]]} */ ([
+  [-85.05, -180],
+  [85.05, 180],
+]);
+
+/**
+ * Keeps one Earth on screen: the smallest zoom at which the world (256 px wide at zoom
+ * 0, twice as wide at each level) still fills the map, and no panning beyond it.
+ * @param {L.Map} map
+ */
+function keepOneWorld(map) {
+  const fit = () => {
+    const { x, y } = map.getSize();
+    map.setMinZoom(Math.max(0, Math.ceil(Math.log2(Math.max(x, y) / 256))));
+  };
+  map.setMaxBounds(WORLD_BOUNDS);
+  map.options.maxBoundsViscosity = 1;
+  fit();
+  map.on("resize", fit);
+}
+
 function prefersDark() {
   const theme = document.documentElement.dataset.theme;
   return (
@@ -47,9 +69,11 @@ export function createJourneyMap(
     zoomControl: true,
     attributionControl: true,
   }).setView(EUROPE_CENTER, 5);
+  keepOneWorld(map);
   // OpenStreetMap standard tiles; in dark mode a CSS filter inverts them (CARTO now needs a key).
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 18,
+    noWrap: true,
     attribution:
       '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(map);
@@ -201,5 +225,6 @@ export function createCoverageMap(element, outlines, covered) {
     }),
   }).addTo(map);
   map.fitBounds(EUROPE_BOUNDS);
+  keepOneWorld(map);
   return map;
 }
