@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/Skitourer/escale/compare/v0.5.0...v0.5.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* shorten the long wait warning to the wait itself ([#48](https://github.com/Skitourer/escale/issues/48)) ([939e845](https://github.com/Skitourer/escale/commit/939e8456662a862d9cf927e1f03cef6b1ab03625))
+
 ## [0.5.0](https://github.com/Skitourer/escale/compare/v0.4.0...v0.5.0) (2026-11-29)
 
 
