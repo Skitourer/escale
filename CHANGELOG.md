@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.10.0](https://github.com/Skitourer/escale/compare/v0.9.0...v0.10.0) (2026-11-29)
+
+
+### Features
+
+* Korean names in Latin letters and operators by their official names ([#62](https://github.com/Skitourer/escale/issues/62)) ([a66cc3c](https://github.com/Skitourer/escale/commit/a66cc3cc7bce228f9bcb37f3642ac94aef99744b))
+* operator names link to their ticket offices ([#65](https://github.com/Skitourer/escale/issues/65)) ([9d392b3](https://github.com/Skitourer/escale/commit/9d392b3c2a0f7282edd2b7375d3832745080f8cf))
+* saved journeys keep their trains, shown when offline ([#64](https://github.com/Skitourer/escale/issues/64)) ([c77f602](https://github.com/Skitourer/escale/commit/c77f602b11afe17baf69fd2d37d2518b44def489))
+
 ## [0.9.0](https://github.com/Skitourer/escale/compare/v0.8.0...v0.9.0) (2026-11-29)
 
 
