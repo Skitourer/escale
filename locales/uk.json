@@ -20,7 +20,12 @@
     "destination": "Станція прибуття",
     "stopover": "Місто зупинки",
     "remove": "Видалити цю зупинку",
-    "add": "＋ Додати зупинку"
+    "add": "＋ Додати зупинку",
+    "allStations": "{{city}} (усі вокзали)",
+    "stationCount_one": "{{count}} вокзал",
+    "stationCount_few": "{{count}} вокзали",
+    "stationCount_many": "{{count}} вокзалів",
+    "stationCount_other": "{{count}} вокзалу"
   },
   "stay": {
     "label": "Тип зупинки",

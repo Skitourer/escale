@@ -82,3 +82,39 @@ test("a tampered share link is rejected without running its content", async ({
   await expect(page.locator("img[src=x]")).toHaveCount(0);
   expect(dialogs).toEqual([]);
 });
+
+test("a city with several stations can be chosen as 'all stations'", async ({
+  page,
+}) => {
+  /** @type {string[]} */
+  const origins = [];
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    if (url.pathname.endsWith("/plan"))
+      origins.push(url.searchParams.get("fromPlace") ?? "");
+  });
+  await page.goto("/");
+  await page.getByLabel("Gare de départ").fill("Testville");
+  const suggestions = page.getByRole("listbox");
+  await expect(suggestions.getByRole("option").first()).toContainText(
+    "Testville (toutes gares)",
+  );
+  await expect(suggestions.getByRole("option").first()).toContainText(
+    "3 gares",
+  );
+  await suggestions.getByRole("option").first().click();
+  await expect(page.getByLabel("Gare de départ")).toHaveValue(
+    "Testville (toutes gares)",
+  );
+
+  await page.getByRole("button", { name: "Chercher les trains" }).click();
+  await expect(page.locator("#frise")).toBeVisible();
+  expect(origins.sort()).toEqual([
+    "testville-East",
+    "testville-North",
+    "testville-South",
+  ]);
+  await expect(page.locator(".seg .it .stations").first()).toContainText(
+    "Station testville-",
+  );
+});

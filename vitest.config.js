@@ -8,6 +8,7 @@ export default defineConfig({
       // Pure business logic; DOM modules are covered by the end-to-end tests.
       include: [
         "src/api.js",
+        "src/cities.js",
         "src/itinerary.js",
         "src/journey.js",
         "src/modules.js",

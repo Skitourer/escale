@@ -20,7 +20,14 @@
     "destination": "محطة الوصول",
     "stopover": "مدينة التوقف",
     "remove": "إزالة محطة التوقف هذه",
-    "add": "＋ إضافة محطة توقف"
+    "add": "＋ إضافة محطة توقف",
+    "allStations": "{{city}} (جميع المحطات)",
+    "stationCount_zero": "بدون محطات",
+    "stationCount_one": "محطة واحدة",
+    "stationCount_two": "محطتان",
+    "stationCount_few": "{{count}} محطات",
+    "stationCount_many": "{{count}} محطة",
+    "stationCount_other": "{{count}} محطة"
   },
   "stay": {
     "label": "نوع التوقف",

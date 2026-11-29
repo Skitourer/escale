@@ -20,7 +20,10 @@
     "destination": "Zielbahnhof",
     "stopover": "Zwischenstopp",
     "remove": "Diesen Zwischenstopp entfernen",
-    "add": "＋ Zwischenstopp hinzufügen"
+    "add": "＋ Zwischenstopp hinzufügen",
+    "allStations": "{{city}} (alle Bahnhöfe)",
+    "stationCount_one": "{{count}} Bahnhof",
+    "stationCount_other": "{{count}} Bahnhöfe"
   },
   "stay": {
     "label": "Art des Halts",

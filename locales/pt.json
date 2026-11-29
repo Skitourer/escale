@@ -20,7 +20,11 @@
     "destination": "Estação de chegada",
     "stopover": "Cidade de paragem",
     "remove": "Remover esta paragem",
-    "add": "＋ Adicionar uma paragem"
+    "add": "＋ Adicionar uma paragem",
+    "allStations": "{{city}} (todas as estações)",
+    "stationCount_one": "{{count}} estação",
+    "stationCount_many": "{{count}} estações",
+    "stationCount_other": "{{count}} estações"
   },
   "stay": {
     "label": "Tipo de paragem",

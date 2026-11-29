@@ -12,6 +12,17 @@
  * @property {number} lon
  * @property {string} [tz] IANA time zone of the station.
  * @property {string} [country]
+ * @property {Station[]} [stations] For "City (all stations)": its main-line stations.
+ */
+
+/**
+ * One station of a city chosen as "all stations".
+ * @typedef {object} Station
+ * @property {string} id
+ * @property {string} name
+ * @property {number} lat
+ * @property {number} lon
+ * @property {string} [tz]
  */
 
 /**
@@ -70,7 +81,8 @@
  * @property {string} [tz]
  * @property {string} [country]
  * @property {string[]} [modes]
- * @property {{ name: string, default?: boolean }[]} [areas]
+ * @property {{ name: string, default?: boolean, matched?: boolean }[]} [areas]
+ * @property {number} [importance] Importance of a stop, from 0 to 1.
  */
 
 /**

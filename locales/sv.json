@@ -20,7 +20,10 @@
     "destination": "Ankomststation",
     "stopover": "Uppehållsort",
     "remove": "Ta bort det här uppehållet",
-    "add": "＋ Lägg till ett uppehåll"
+    "add": "＋ Lägg till ett uppehåll",
+    "allStations": "{{city}} (alla stationer)",
+    "stationCount_one": "{{count}} station",
+    "stationCount_other": "{{count}} stationer"
   },
   "stay": {
     "label": "Typ av uppehåll",

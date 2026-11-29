@@ -20,7 +20,9 @@
     "destination": "到达车站",
     "stopover": "中途停留城市",
     "remove": "移除此中途停留",
-    "add": "＋ 添加中途停留"
+    "add": "＋ 添加中途停留",
+    "allStations": "{{city}}（所有车站）",
+    "stationCount_other": "{{count}} 个车站"
   },
   "stay": {
     "label": "停留方式",

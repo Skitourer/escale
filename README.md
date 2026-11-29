@@ -26,7 +26,8 @@ Chinese.
 
 ## Features
 
-- Station search with suggestions.
+- Station search with suggestions, including "Paris (all stations)" for cities with
+  several main-line stations.
 - Stopovers added **before** searching ("Add a stopover") or **after** ("Stop here" on a
   transfer station, an intermediate stop or a point on the map).
 - For each stopover: a night there (leave the next day at a chosen time), a 2 to 24-hour
@@ -61,7 +62,8 @@ Without installing anything: `python3 -m http.server 8000`.
   [continuous integration](docs/adr/0002-continuous-integration.md),
   [ES modules](docs/adr/0003-es-modules.md),
   [internationalisation](docs/adr/0004-internationalisation.md),
-  [travel modules](docs/adr/0005-travel-modules.md).
+  [travel modules](docs/adr/0005-travel-modules.md),
+  [all stations](docs/adr/0006-all-stations.md).
 - Publishing: GitHub Pages from `main` (Settings → Pages → Deploy from branch → `main` /
   root). The app can then be installed from the phone's browser ("Add to Home Screen").
 - `npm run screenshot -- <language>` regenerates the screenshots with fictitious

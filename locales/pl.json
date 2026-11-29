@@ -20,7 +20,12 @@
     "destination": "Stacja docelowa",
     "stopover": "Miasto postoju",
     "remove": "Usuń ten postój",
-    "add": "＋ Dodaj postój"
+    "add": "＋ Dodaj postój",
+    "allStations": "{{city}} (wszystkie dworce)",
+    "stationCount_one": "{{count}} dworzec",
+    "stationCount_few": "{{count}} dworce",
+    "stationCount_many": "{{count}} dworców",
+    "stationCount_other": "{{count}} dworca"
   },
   "stay": {
     "label": "Rodzaj postoju",

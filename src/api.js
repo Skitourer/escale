@@ -1,5 +1,6 @@
 /** Transitous (MOTIS 2) API client: https://transitous.org/api/ */
 
+import { cityGroups } from "./cities.js";
 import { cleanItineraries } from "./itinerary.js";
 import { moduleParameters } from "./modules.js";
 
@@ -67,7 +68,7 @@ export function planUrl({ fromId, toId, departureMs, options, language }) {
 }
 
 /**
- * Keeps stations only, rail stations first.
+ * Keeps stations only: rail stations first, then the most important ones.
  * @param {import("./types.js").GeocodeMatch[]} matches
  */
 export function rankStations(matches) {
@@ -78,7 +79,11 @@ export function rankStations(matches) {
     );
   return matches
     .filter((match) => match.type === "STOP")
-    .sort((a, b) => Number(servesRail(b)) - Number(servesRail(a)))
+    .sort(
+      (a, b) =>
+        Number(servesRail(b)) - Number(servesRail(a)) ||
+        (b.importance ?? 0) - (a.importance ?? 0),
+    )
     .slice(0, MAX_SUGGESTIONS);
 }
 
@@ -88,7 +93,9 @@ export function rankStations(matches) {
 export async function searchStations({ signal, ...request }) {
   const response = await fetch(geocodeUrl(request), { signal });
   if (!response.ok) throw new ApiError("geocode", response.status);
-  return rankStations(await response.json());
+  /** @type {import("./types.js").GeocodeMatch[]} */
+  const matches = await response.json();
+  return { cities: cityGroups(matches), stations: rankStations(matches) };
 }
 
 /**

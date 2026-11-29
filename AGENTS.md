@@ -272,7 +272,7 @@ Published with GitHub Pages from `main` at https://skitourer.github.io/escale/.
 
 **Layout.** `index.html` (markup) · `styles.css` · `locales/` (translations) · `src/` ES modules, no bundler
 ([ADR 0003](docs/adr/0003-es-modules.md)): pure logic in `time.js`, `itinerary.js`,
-`share.js`, `api.js`, `i18n.js`, `journey.js`, `modules.js` (travel modules, [ADR 0005](docs/adr/0005-travel-modules.md)) (unit-tested, 80 % coverage floor); UI in `app.js`, `map.js`,
+`share.js`, `api.js`, `i18n.js`, `journey.js`, `modules.js` (travel modules, [ADR 0005](docs/adr/0005-travel-modules.md)), `cities.js` ("all stations", [ADR 0006](docs/adr/0006-all-stations.md)) (unit-tested, 80 % coverage floor); UI in `app.js`, `map.js`,
 `format.js`, `dom.js`, `storage.js`, `locale.js`; JSDoc types in `types.js` · `icon.svg`, `icons/` (brand, [docs/brand.md](docs/brand.md); PNGs from `npm run icons`) · `sw.js` (offline shell;
 list new files in `SHELL` and bump `CACHE`) · `manifest.webmanifest` · `icon.svg` ·
 `scripts/serve.js` (local static server) · `tests/unit` (vitest) · `tests/e2e`

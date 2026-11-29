@@ -29,7 +29,7 @@ export const test = base.extend({
       const url = new URL(route.request().url());
       const body = url.pathname.endsWith("/plan")
         ? planResponse(url)
-        : geocodeResponse();
+        : geocodeResponse(url);
       await route.fulfill({ json: body });
     });
     // Everything else outside the local server (tiles, fonts) is blocked.

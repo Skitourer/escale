@@ -81,6 +81,36 @@ describe("travel modules in the plan request", () => {
   });
 });
 
+describe("rankStations by importance", () => {
+  it("puts the most important rail stations first", () => {
+    /** @type {GeocodeMatch[]} */
+    const matches = [
+      {
+        type: "STOP",
+        id: "small",
+        name: "Small",
+        lat: 0,
+        lon: 0,
+        modes: ["REGIONAL_RAIL"],
+        importance: 0.1,
+      },
+      {
+        type: "STOP",
+        id: "main",
+        name: "Main",
+        lat: 0,
+        lon: 0,
+        modes: ["LONG_DISTANCE"],
+        importance: 0.9,
+      },
+    ];
+    expect(rankStations(matches).map((match) => match.id)).toEqual([
+      "main",
+      "small",
+    ]);
+  });
+});
+
 describe("rankStations", () => {
   it("keeps stops only, rail first", () => {
     /** @type {GeocodeMatch[]} */
@@ -136,7 +166,7 @@ describe("successful requests", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(body)));
     await expect(
       searchStations({ text: "Alp", language: "fr", railOnly: true }),
-    ).resolves.toEqual(body);
+    ).resolves.toEqual({ cities: [], stations: body });
   });
 
   it("returns cleaned itineraries and tolerates a missing list", async () => {

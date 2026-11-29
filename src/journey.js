@@ -21,6 +21,8 @@ import { isModuleId, normaliseModules } from "./modules.js";
 
 const FORMAT_VERSION = 1;
 const MAX_PLACES = 12;
+/** Same cap as MAX_STATION_REQUESTS in cities.js. */
+const MAX_CITY_STATIONS = 6;
 const MAX_TEXT_LENGTH = 300;
 const MAX_TRANSFER_MINUTES = 120;
 const MAX_TRANSFERS = 10;
@@ -102,6 +104,20 @@ function parsePlace(value) {
   if (place.country !== undefined) {
     check(isText(place.country), "invalid country");
     parsed.country = /** @type {string} */ (place.country);
+  }
+  if (place.stations !== undefined) {
+    check(
+      Array.isArray(place.stations) &&
+        place.stations.length >= 2 &&
+        place.stations.length <= MAX_CITY_STATIONS,
+      "invalid city stations",
+    );
+    parsed.stations = place.stations.map((station) => {
+      check(isRecord(station) && station.stations === undefined, "nested city");
+      const { id, name, lat, lon, tz } =
+        /** @type {import("./types.js").Place} */ (parsePlace(station));
+      return { id, name, lat, lon, ...(tz ? { tz } : {}) };
+    });
   }
   return parsed;
 }
