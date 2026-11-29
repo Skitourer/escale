@@ -26,10 +26,27 @@ describe("nativeKey", () => {
 });
 
 describe("nameCountry", () => {
-  it("needs the Japanese dictionary for a Japanese name in Japan only", () => {
+  it("picks the country by script and place, keeping neighbours apart", () => {
     expect(nameCountry("王子", oji)).toBe("jp");
-    expect(nameCountry("北京南", { lat: 39.87, lon: 116.38 })).toBeNull();
+    expect(nameCountry("北京南", { lat: 39.86, lon: 116.38 })).toBe("cn");
+    // Harbin lies west of Hokkaido: China, not Japan.
+    expect(nameCountry("哈尔滨", { lat: 45.76, lon: 126.63 })).toBe("cn");
+    expect(nameCountry("台北", { lat: 25.05, lon: 121.52 })).toBe("tw");
+    expect(nameCountry("서울", { lat: 37.55, lon: 126.97 })).toBe("kr");
     expect(nameCountry("Ōji", oji)).toBeNull();
+  });
+
+  it("needs nothing for readers of the original", () => {
+    expect(nameCountry("北京南", { lat: 39.86, lon: 116.38 }, "zh")).toBeNull();
+    expect(nameCountry("王子", oji, "zh")).toBe("jp");
+  });
+});
+
+describe("nativeKey for Chinese and Korean", () => {
+  it("drops their words for station", () => {
+    expect(nativeKey("北京南站")).toBe("北京南");
+    expect(nativeKey("台北車站")).toBe("台北");
+    expect(nativeKey("서울역")).toBe("서울");
   });
 });
 

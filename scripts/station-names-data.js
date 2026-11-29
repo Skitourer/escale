@@ -30,7 +30,7 @@ export const LANGUAGES = [
  * @type {Record<string, RegExp>}
  */
 const STATION_WORDS = {
-  en: /\s+station$/i,
+  en: /\s+(?:railway |railroad |metro |subway |train )?station$/i,
   fr: /^gare (?:de |du |des |d')?/i,
   de: /^bahnhof\s+|\s+bahnhof$/i,
   es: /^estación (?:de )?/i,
@@ -44,7 +44,7 @@ const STATION_WORDS = {
   el: /^σταθμός /i,
   uk: /^(?:станція|вокзал) /i,
   ar: /^محطة /,
-  zh: /站$/,
+  zh: /(?:火?车站|車站|站)$/,
 };
 
 /**
@@ -70,7 +70,7 @@ export function bareLabel(label, language) {
 
 /**
  * Dictionary files: `common` holds each station's native key, position and Latin name
- * (from the French label, mostly a plain romanisation, else the English one); `byLanguage`
+ * (from the English label, else the French one); `byLanguage`
  * holds, per language, only the names that differ from the Latin one.
  * @param {WikidataStation[]} stations
  */
@@ -82,9 +82,11 @@ export function buildDictionary(stations) {
   /** @type {Map<string, Record<string, string>>} */
   const labelsOf = new Map();
   for (const station of stations) {
+    // English first: in China or Korea the French label is often an exonym ("Pékin"),
+    // kept for French readers; in Japan both are the same romanisation.
     const latin =
-      (station.labels.fr && bareLabel(station.labels.fr, "fr")) ||
-      (station.labels.en && bareLabel(station.labels.en, "en"));
+      (station.labels.en && bareLabel(station.labels.en, "en")) ||
+      (station.labels.fr && bareLabel(station.labels.fr, "fr"));
     const native = nativeKey(station.native);
     if (!latin || !native) continue;
     const index = String(kept.length);

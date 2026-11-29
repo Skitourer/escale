@@ -42,7 +42,8 @@ Chinese.
   railway lines (OpenRailwayMap).
 - Day-by-day journey timeline.
 - Journeys saved on the device and shared by link.
-- Japanese station and train names shown in the app's language, with the original:
+- Station names of Japan, China, Korea and Taiwan, and Japanese train names, shown in
+  the app's language with the original:
   "Ōji (王子)", "Limited Express Azusa (特急あずさ) 5"; Cyrillic, Greek, Georgian and
   Armenian names spelled in Latin letters: "Kyiv-Pasazhyrskyi (Київ-Пасажирський)".
 - "Covered countries" box: a map and the list of countries where Transitous has
@@ -82,7 +83,8 @@ Without installing anything: `python3 -m http.server 8000`.
   root). The app can then be installed from the phone's browser ("Add to Home Screen").
 - `npm run screenshot -- <language>` regenerates the screenshots with fictitious
   timetables.
-- `npm run station-names -- jp` refreshes the Japanese station names from Wikidata.
+- `npm run station-names -- <jp|cn|kr|tw>` refreshes a country's station names from
+  Wikidata.
 - `npm run coverage` refreshes the covered countries from Transitous' feed definitions.
 
 ## Limits

@@ -13,7 +13,7 @@ propriétaire ne veut ni service tiers à l'exécution ni IA.
 
 - `npm run station-names -- <pays>` (à la main) demande à Wikidata (libellés sous CC0)
   les gares du pays et écrit `data/names/<pays>.json` (nom d'origine, position à 0,001°,
-  nom latin tiré du libellé français, une simple romanisation) et un fichier
+  nom latin tiré du libellé anglais, sinon du français) et un fichier
   `data/names/<pays>.<langue>.json` par langue de l'appli, avec seulement les noms qui
   diffèrent du nom latin.
 - Quand un nom est dans l'écriture du pays et dans ses limites, l'appli charge une fois le
@@ -33,8 +33,11 @@ propriétaire ne veut ni service tiers à l'exécution ni IA.
   russe, ELOT 743, Géorgie 2002, BGN/PCGN pour l'arménien), choisi selon l'écriture, les
   lettres propres à une langue, puis le lieu de l'arrêt : « Kyiv-Pasazhyrskyi
   (Київ-Пасажирський) ». Les lecteurs ukrainiens et grecs gardent leur écriture.
-- Le Japon d'abord ; les autres pays réutilisent le mécanisme une fois leurs données
-  vérifiées.
+- Pays dotés d'un dictionnaire : Japon (11 807 gares), Chine (12 747), Corée (1 614),
+  Taïwan (664). Chacun est reconnu par son écriture et des cadres tracés autour, pour que
+  le nord-est de la Chine ne soit pas pris pour le Japon ; les lecteurs chinois gardent
+  les noms chinois en Chine et à Taïwan. Les lecteurs français ont les noms français
+  quand Wikidata les connaît (« Pékin-Sud »).
 
 ## Conséquences
 
