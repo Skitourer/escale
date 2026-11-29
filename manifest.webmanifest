@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Escale",
   "short_name": "Escale",
-  "description": "Train journeys across Europe, with the stopovers you choose.",
+  "description": "Train journeys anywhere, with the stopovers you choose.",
   "lang": "en",
   "dir": "auto",
   "start_url": "./",
