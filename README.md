@@ -46,7 +46,8 @@ Chinese.
 - Station names of Japan, China, Korea and Taiwan, and Japanese train names, shown in
   the app's language with the original:
   "Ōji (王子)", "Limited Express Azusa (特急あずさ) 5"; Cyrillic, Greek, Georgian and
-  Armenian names spelled in Latin letters: "Kyiv-Pasazhyrskyi (Київ-Пасажирський)".
+  Armenian names spelled in Latin letters: "Kyiv-Pasazhyrskyi (Київ-Пасажирський)";
+  Korean trains and operators too: "KTX-Sancheon 317", "Korail".
 - "Covered countries" box: a map and the list of countries where Transitous has
   timetables.
 - "About and credits" box: Escale is only an interface to

@@ -32,7 +32,11 @@ propriétaire ne veut ni service tiers à l'exécution ni IA.
   (Ukraine 2010, Bulgarie 2009, alphabet latin serbe, Macédoine du Nord, OACI pour le
   russe, ELOT 743, Géorgie 2002, BGN/PCGN pour l'arménien), choisi selon l'écriture, les
   lettres propres à une langue, puis le lieu de l'arrêt : « Kyiv-Pasazhyrskyi
-  (Київ-Пасажирський) ». Les lecteurs ukrainiens et grecs gardent leur écriture.
+  (Київ-Пасажирський) ». Les lecteurs ukrainiens et grecs gardent leur écriture. Le
+  coréen (hangeul) suit la romanisation révisée, celle des panneaux coréens, pour les noms
+  de trains et les gares absentes du dictionnaire.
+- Les opérateurs nommés dans leur écriture reçoivent leur nom latin officiel depuis une
+  courte liste (China Railway, Korail, JR East…), sinon une transcription si possible.
 - Pays dotés d'un dictionnaire : Japon (11 807 gares), Chine (12 747), Corée (1 614),
   Taïwan (664). Chacun est reconnu par son écriture et des cadres tracés autour, pour que
   le nord-est de la Chine ne soit pas pris pour le Japon ; les lecteurs chinois gardent

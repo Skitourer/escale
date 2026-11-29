@@ -77,6 +77,8 @@ export function planResponse(url) {
   const toId = url.searchParams.get("toPlace") ?? "to";
   if (fromId === "oji")
     return { itineraries: [japaneseItinerary(departureMs)] };
+  if (fromId === "seoul")
+    return { itineraries: [koreanItinerary(departureMs)] };
   return {
     itineraries: [0, 1].map((variant) =>
       itinerary(departureMs, fromId, toId, variant),
@@ -146,6 +148,20 @@ export function geocodeResponse(url) {
         tz: "Europe/Kyiv",
         country: "UA",
         modes: ["LONG_DISTANCE"],
+      },
+    ];
+  }
+  if (url.searchParams.get("text")?.startsWith("서울")) {
+    return [
+      {
+        type: "STOP",
+        id: "seoul",
+        name: "서울",
+        lat: 37.5547,
+        lon: 126.9707,
+        tz: "Asia/Seoul",
+        country: "KR",
+        modes: ["HIGHSPEED_RAIL"],
       },
     ];
   }
@@ -251,6 +267,37 @@ function japaneseItinerary(departureMs) {
       lon: 139.7006,
       ...tokyo,
     },
+  };
+  return {
+    startTime: leg.startTime,
+    endTime: leg.endTime,
+    transfers: 0,
+    legs: [leg],
+  };
+}
+
+/**
+ * A Korean train as Korail names it, from Seoul to a stop missing from the dictionary.
+ * @param {number} departureMs
+ */
+function koreanItinerary(departureMs) {
+  const seoul = { tz: "Asia/Seoul" };
+  const leg = {
+    mode: "HIGHSPEED_RAIL",
+    displayName: "KTX-산천 317",
+    agencyName: "코레일",
+    tripId: `ktx-${departureMs}`,
+    startTime: new Date(departureMs).toISOString(),
+    endTime: new Date(departureMs + 2 * HOUR).toISOString(),
+    duration: 7200,
+    from: {
+      name: "서울",
+      stopId: "seoul",
+      lat: 37.5547,
+      lon: 126.9707,
+      ...seoul,
+    },
+    to: { name: "별래", stopId: "byeollae", lat: 37.66, lon: 127.2, ...seoul },
   };
   return {
     startTime: leg.startTime,

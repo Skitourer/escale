@@ -48,7 +48,8 @@ chinois.
   la langue de l'appli avec l'original :
   « Ōji (王子) », « Express limité Azusa (特急あずさ) 5 » ; noms en cyrillique, grec,
   géorgien et arménien transcrits en lettres latines : « Kyiv-Pasazhyrskyi
-  (Київ-Пасажирський) ».
+  (Київ-Пасажирський) » ; trains et opérateurs coréens aussi : « KTX-Sancheon 317 »,
+  « Korail ».
 - Encart « Pays couverts » : une carte et la liste des pays où Transitous a des
   horaires.
 - Encart « À propos et crédits » : Escale n'est qu'une interface vers

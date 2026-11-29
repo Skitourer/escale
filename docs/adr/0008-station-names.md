@@ -29,7 +29,10 @@ follow their journey. The owner wants no third-party service at run time and no 
   Serbian Latin alphabet, North Macedonia, ICAO for Russian, ELOT 743, Georgia 2002,
   BGN/PCGN for Armenian), chosen by the script, letters only one language uses, then
   the stop's place: "Kyiv-Pasazhyrskyi (Київ-Пасажирський)". Ukrainian and Greek
-  readers keep their own script.
+  readers keep their own script. Korean (Hangul) follows the Revised Romanization, the
+  system of Korean signs, for train names and stations missing from the dictionary.
+- Operators named in their own script get their official Latin name from a short list
+  (China Railway, Korail, JR East…), else are spelled in Latin letters when possible.
 - Countries with a dictionary: Japan (11,807 stations), China (12,747), Korea (1,614),
   Taiwan (664). Each is found by its script and boxes drawn around it, so that
   north-east China is not taken for Japan; Chinese readers keep Chinese names in China
