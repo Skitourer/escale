@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/Skitourer/escale/compare/v0.2.0...v0.3.0) (2026-11-29)
+
+
+### Features
+
+* bike and reduced-mobility travel options ([#17](https://github.com/Skitourer/escale/issues/17)) ([7668a97](https://github.com/Skitourer/escale/commit/7668a97ea8ac1b3f104328d897b84cf958060a1c))
+
 ## [0.2.0](https://github.com/Skitourer/escale/compare/v0.1.0...v0.2.0) (2026-11-29)
 
 
