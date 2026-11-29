@@ -310,6 +310,7 @@ test("Korean trains, operators and stations read in Latin letters", async ({
   await expect(result).toContainText("Korail");
   // Not in the dictionary: spelled with the Revised Romanization.
   await expect(result).toContainText("Byeollae (별래)");
+});
 
 test("a saved journey shows its trains when timetables are out of reach", async ({
   page,
