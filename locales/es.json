@@ -86,7 +86,7 @@
     "segment": "Tramo {{number}}",
     "from": "{{day}} desde las {{time}}",
     "loading": "Buscando trenes…",
-    "longWait": "Espera de {{duration}} en {{station}}: quizá sería más cómodo hacer allí una parada.",
+    "longWait": "Espera de {{duration}} en {{station}}",
     "stopoverHere": "Parar aquí",
     "stopover": "Parada",
     "addStopoverTitle": "Añadir {{name}} como parada",

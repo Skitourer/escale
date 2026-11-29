@@ -85,7 +85,7 @@
     "segment": "Teilstrecke {{number}}",
     "from": "{{day}} ab {{time}}",
     "loading": "Züge werden gesucht…",
-    "longWait": "{{duration}} Wartezeit in {{station}}: Ein Zwischenstopp dort wäre vielleicht angenehmer.",
+    "longWait": "{{duration}} Wartezeit in {{station}}",
     "stopoverHere": "Hier halten",
     "stopover": "Halt",
     "addStopoverTitle": "{{name}} als Zwischenstopp hinzufügen",

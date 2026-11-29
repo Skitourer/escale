@@ -86,7 +86,7 @@
     "segment": "Tratta {{number}}",
     "from": "{{day}} dalle {{time}}",
     "loading": "Ricerca dei treni…",
-    "longWait": "Attesa di {{duration}} a {{station}}: una tappa lì sarebbe forse più comoda.",
+    "longWait": "Attesa di {{duration}} a {{station}}",
     "stopoverHere": "Tappa qui",
     "stopover": "Tappa",
     "addStopoverTitle": "Aggiungi {{name}} come tappa",

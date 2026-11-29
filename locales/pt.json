@@ -86,7 +86,7 @@
     "segment": "Troço {{number}}",
     "from": "{{day}} a partir das {{time}}",
     "loading": "A procurar comboios…",
-    "longWait": "Espera de {{duration}} em {{station}}: talvez fosse mais confortável fazer aí uma paragem.",
+    "longWait": "Espera de {{duration}} em {{station}}",
     "stopoverHere": "Parar aqui",
     "stopover": "Paragem",
     "addStopoverTitle": "Adicionar {{name}} como paragem",

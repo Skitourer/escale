@@ -87,7 +87,7 @@
     "segment": "Відрізок {{number}}",
     "from": "{{day}} з {{time}}",
     "loading": "Пошук потягів…",
-    "longWait": "Очікування {{duration}} у {{station}}: можливо, зручніше зробити там зупинку.",
+    "longWait": "Очікування {{duration}} у {{station}}",
     "stopoverHere": "Зупинка тут",
     "stopover": "Зупинка",
     "addStopoverTitle": "Додати {{name}} як зупинку",

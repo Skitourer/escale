@@ -87,7 +87,7 @@
     "segment": "Úsek {{number}}",
     "from": "{{day}} od {{time}}",
     "loading": "Hledám vlaky…",
-    "longWait": "Čekání {{duration}} v {{station}}: zastávka tam by možná byla pohodlnější.",
+    "longWait": "Čekání {{duration}} v {{station}}",
     "stopoverHere": "Zastavit zde",
     "stopover": "Zastávka",
     "addStopoverTitle": "Přidat {{name}} jako zastávku",

@@ -85,7 +85,7 @@
     "segment": "Τμήμα {{number}}",
     "from": "{{day}} από τις {{time}}",
     "loading": "Αναζήτηση τρένων…",
-    "longWait": "Αναμονή {{duration}} στο {{station}}: μια στάση εκεί ίσως είναι πιο άνετη.",
+    "longWait": "Αναμονή {{duration}} στο {{station}}",
     "stopoverHere": "Στάση εδώ",
     "stopover": "Στάση",
     "addStopoverTitle": "Προσθήκη του {{name}} ως στάσης",

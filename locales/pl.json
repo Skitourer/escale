@@ -87,7 +87,7 @@
     "segment": "Odcinek {{number}}",
     "from": "{{day}} od {{time}}",
     "loading": "Wyszukiwanie pociągów…",
-    "longWait": "{{duration}} oczekiwania w {{station}}: postój w tym miejscu mógłby być wygodniejszy.",
+    "longWait": "{{duration}} oczekiwania w {{station}}",
     "stopoverHere": "Postój tutaj",
     "stopover": "Postój",
     "addStopoverTitle": "Dodaj {{name}} jako postój",

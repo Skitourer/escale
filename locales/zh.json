@@ -84,7 +84,7 @@
     "segment": "第 {{number}} 段",
     "from": "{{day}} {{time}} 起",
     "loading": "正在搜索火车…",
-    "longWait": "在 {{station}} 需等待 {{duration}}：在那里中途停留可能更舒适。",
+    "longWait": "在 {{station}} 需等待 {{duration}}",
     "stopoverHere": "在此停留",
     "stopover": "停留",
     "addStopoverTitle": "将 {{name}} 添加为中途停留",

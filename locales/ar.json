@@ -89,7 +89,7 @@
     "segment": "المقطع {{number}}",
     "from": "{{day}} ابتداءً من {{time}}",
     "loading": "جارٍ البحث عن القطارات…",
-    "longWait": "انتظار {{duration}} في {{station}}: ربما يكون التوقف هناك أكثر راحة.",
+    "longWait": "انتظار {{duration}} في {{station}}",
     "stopoverHere": "توقف هنا",
     "stopover": "توقف",
     "addStopoverTitle": "إضافة {{name}} كمحطة توقف",

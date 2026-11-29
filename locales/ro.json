@@ -86,7 +86,7 @@
     "segment": "Tronsonul {{number}}",
     "from": "{{day}} de la {{time}}",
     "loading": "Se caută trenuri…",
-    "longWait": "Așteptare de {{duration}} în {{station}}: o oprire acolo ar fi poate mai confortabilă.",
+    "longWait": "Așteptare de {{duration}} în {{station}}",
     "stopoverHere": "Oprire aici",
     "stopover": "Oprire",
     "addStopoverTitle": "Adaugă {{name}} ca oprire",
