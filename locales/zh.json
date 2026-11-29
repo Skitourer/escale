@@ -126,8 +126,10 @@
     "edit": "更改选项",
     "bike": {
       "label": "自行车",
-      "notice": "仅显示可携带自行车的列车。自行车位通常需要预订（TGV、ICE、Intercity 等）：请向运营商确认。",
-      "unsuitable": "{{train}}：可能不允许携带自行车"
+      "notice": "显示所有列车；运营商有说明时，每趟列车都会标明是否可携带自行车。自行车位通常需要预订（TGV、ICE、Intercity 等）。",
+      "unsuitable": "{{train}}：不可携带自行车",
+      "accepted": "所有列车均可携带自行车",
+      "toCheck": "需确认是否可携带自行车：{{trains}}"
     },
     "wheelchair": {
       "label": "行动不便",

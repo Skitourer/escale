@@ -134,8 +134,10 @@
     "edit": "Cambiar las opciones",
     "bike": {
       "label": "Bicicleta",
-      "notice": "Solo trenes que admiten bicicletas. A menudo hay que reservar plaza para la bici (TGV, ICE, Intercity…): compruébalo con el operador.",
-      "unsuitable": "{{train}}: puede que no admita bicicletas"
+      "notice": "Se muestran todos los trenes; cada uno indica si admite bicicletas cuando el operador lo declara. A menudo hay que reservar plaza para la bici (TGV, ICE, Intercity…).",
+      "unsuitable": "{{train}}: no admite bicicletas",
+      "accepted": "Bicicleta admitida en todos los trenes",
+      "toCheck": "Bicicleta por comprobar en {{trains}}"
     },
     "wheelchair": {
       "label": "Movilidad reducida",

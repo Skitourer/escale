@@ -13,7 +13,12 @@ voyage le demande. Les deux premières : voyager avec un vélo et avec une mobil
   les paramètres qu'il ajoute à la requête Transitous, une correspondance minimale
   facultative, et un test qui signale les trajets qui ne lui conviennent pas. Un nouveau
   module ne demande aucun autre changement que ses textes.
-- Vélo : `requireBikeTransport=true` ne garde que les trains qui acceptent les vélos.
+- Vélo : pas de filtre. Chaque train est affiché avec ce que l'opérateur déclare (vélo
+  accepté, refusé, ou à vérifier quand le flux ne dit rien) ; le trajet proposé par défaut
+  évite les trains qui refusent le vélo. Une première version utilisait
+  `requireBikeTransport=true`, mais beaucoup de flux laissent `bikes_allowed` vide : des
+  trains qui acceptent les vélos disparaissaient (signalé par le propriétaire : TER
+  Saint-Nazaire–Nantes).
 - Mobilité réduite : `pedestrianProfile=WHEELCHAIR` calcule les parties à pied sans
   marches ; MOTIS ne filtre pas les trains, donc ceux signalés `NOT_ACCESSIBLE` reçoivent
   une alerte. La correspondance minimale passe à 30 minutes sauf si l'utilisateur en a
@@ -30,6 +35,8 @@ voyage le demande. Les deux premières : voyager avec un vélo et avec une mobil
 
 ## Alternatives écartées
 
+- Filtrer sur la donnée vélo (`requireBikeTransport`) : cache les trains dont la donnée
+  manque.
 - Interrupteurs sur l'écran principal : plus visibles, mais contraires à « simple par
   défaut ».
 - Masquer les trains non accessibles : cacherait des trajets dont la donnée manque

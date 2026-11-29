@@ -134,8 +134,10 @@
     "edit": "Modifică opțiunile",
     "bike": {
       "label": "Bicicletă",
-      "notice": "Doar trenuri care acceptă biciclete. Locul pentru bicicletă trebuie adesea rezervat (TGV, ICE, Intercity…): verifică la operator.",
-      "unsuitable": "{{train}}: bicicleta poate să nu fie acceptată"
+      "notice": "Sunt afișate toate trenurile; fiecare arată dacă acceptă biciclete, când operatorul o declară. Locul pentru bicicletă trebuie adesea rezervat (TGV, ICE, Intercity…).",
+      "unsuitable": "{{train}}: bicicletele nu sunt acceptate",
+      "accepted": "Bicicletă acceptată în toate trenurile",
+      "toCheck": "Bicicletă de verificat pentru {{trains}}"
     },
     "wheelchair": {
       "label": "Mobilitate redusă",

@@ -52,7 +52,7 @@ describe("request URLs", () => {
 });
 
 describe("travel modules in the plan request", () => {
-  it("adds the bike and wheelchair parameters", () => {
+  it("adds wheelchair routing, and no bike filter", () => {
     const url = planUrl({
       fromId: "a",
       toId: "b",
@@ -65,7 +65,7 @@ describe("travel modules in the plan request", () => {
       },
       language: "fr",
     });
-    expect(url.searchParams.get("requireBikeTransport")).toBe("true");
+    expect(url.searchParams.has("requireBikeTransport")).toBe(false);
     expect(url.searchParams.get("pedestrianProfile")).toBe("WHEELCHAIR");
   });
 });

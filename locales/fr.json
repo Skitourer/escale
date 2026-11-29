@@ -134,8 +134,10 @@
     "edit": "Modifier les options",
     "bike": {
       "label": "Vélo",
-      "notice": "Uniquement les trains qui acceptent les vélos. La place vélo est souvent à réserver (TGV, ICE, Intercités…) : vérifiez auprès de l'opérateur.",
-      "unsuitable": "{{train}} : vélo peut-être non admis"
+      "notice": "Tous les trains sont proposés ; chacun indique s'il accepte les vélos quand l'opérateur le déclare. La place vélo est souvent à réserver (TGV, ICE, Intercités…).",
+      "unsuitable": "{{train}} : vélo non admis",
+      "accepted": "Vélo accepté dans tous les trains",
+      "toCheck": "Vélo à vérifier pour {{trains}}"
     },
     "wheelchair": {
       "label": "Mobilité réduite",
