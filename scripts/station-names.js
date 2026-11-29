@@ -67,8 +67,15 @@ for (const station of stations.values())
   station.native =
     natives.map((code) => station.labels[code]).find(Boolean) ?? "";
 
+// Wikidata answers in no particular order: sorting by item number keeps the files
+// identical from one run to the next, so the monthly refresh only shows real changes.
+/** @param {string} uri "http://www.wikidata.org/entity/Q12345" */
+const itemNumber = (uri) => Number(uri.slice(uri.lastIndexOf("Q") + 1));
 const { common, byLanguage } = buildDictionary(
-  [...stations.values()].filter((station) => station.native),
+  [...stations.entries()]
+    .sort(([a], [b]) => itemNumber(a) - itemNumber(b))
+    .map(([, station]) => station)
+    .filter((station) => station.native),
 );
 const folder = fileURLToPath(new URL("../data/names/", import.meta.url));
 await mkdir(folder, { recursive: true });
