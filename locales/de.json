@@ -55,6 +55,10 @@
     "swap": "⇅ Umkehren",
     "swapTitle": "Reise umkehren"
   },
+  "suggest": {
+    "city": "Stadt",
+    "station": "Bahnhof"
+  },
   "status": {
     "searching": "Suche {{from}} → {{to}}…",
     "chooseStations": "Wählen Sie für jeden Punkt der Reise einen Bahnhof aus der Liste.",

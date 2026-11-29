@@ -59,6 +59,10 @@
     "swap": "⇅ عكس",
     "swapTitle": "عكس اتجاه الرحلة"
   },
+  "suggest": {
+    "city": "مدينة",
+    "station": "محطة"
+  },
   "status": {
     "searching": "جارٍ البحث {{from}} ← {{to}}…",
     "chooseStations": "اختر محطة من القائمة لكل نقطة في الرحلة.",

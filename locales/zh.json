@@ -54,6 +54,10 @@
     "swap": "⇅ 反向",
     "swapTitle": "反转行程"
   },
+  "suggest": {
+    "city": "城市",
+    "station": "车站"
+  },
   "status": {
     "searching": "正在搜索 {{from}} → {{to}}…",
     "chooseStations": "请为行程中的每个地点从列表中选择车站。",

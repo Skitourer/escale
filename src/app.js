@@ -132,11 +132,22 @@ const placeLabel = (place) =>
     ? i18n.t("route.allStations", { city: place.name })
     : place.name;
 
-/** @typedef {{ place: Place, label: string, detail: string }} Suggestion */
+/**
+ * A city stands for all its stations; a station is one place to leave from.
+ * @typedef {{ place: Place, kind: "city" | "station", label: string, detail: string }} Suggestion
+ */
+
+/** Small icons telling a city (buildings) from a station (train front) in the list. */
+const KIND_ICONS = {
+  city: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 21V10l5-3v14M8 21V4l7 3v14M15 21V11l6 2v8M2 21h20"/></svg>',
+  station:
+    '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l-2-4M15 21l2-4"/><circle cx="9" cy="14" r=".6" fill="currentColor"/><circle cx="15" cy="14" r=".6" fill="currentColor"/></svg>',
+};
 
 /** @param {Place} city "All stations" place. @returns {Suggestion} */
 const citySuggestion = (city) => ({
   place: city,
+  kind: "city",
   label: placeLabel(city),
   detail: city.country ?? "",
 });
@@ -148,6 +159,7 @@ const citySuggestion = (city) => ({
  */
 const cityStationSuggestion = (station, city) => ({
   place: { ...station, ...(city.country ? { country: city.country } : {}) },
+  kind: "station",
   label: station.name,
   detail: [city.name, city.country].filter(Boolean).join(" · "),
 });
@@ -165,6 +177,7 @@ function matchSuggestion(match) {
       tz: match.tz,
       country: match.country,
     },
+    kind: "station",
     label: match.name,
     detail: [area !== match.name ? area : "", match.country]
       .filter(Boolean)
@@ -350,8 +363,15 @@ function stationField(index) {
     suggestions.forEach((suggestion, suggestionIndex) => {
       const item = document.createElement("li");
       item.setAttribute("role", "option");
-      if (suggestionIndex === active) item.className = "on";
-      item.innerHTML = `<bdi>${escapeHtml(suggestion.label)}</bdi><small><bdi>${escapeHtml(suggestion.detail)}</bdi></small>`;
+      const kindName = i18n.t(`suggest.${suggestion.kind}`);
+      const detail = [kindName, suggestion.detail].filter(Boolean).join(" · ");
+      item.className = [
+        `kind-${suggestion.kind}`,
+        suggestionIndex === active ? "on" : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+      item.innerHTML = `${KIND_ICONS[suggestion.kind]}<bdi class="name">${escapeHtml(suggestion.label)}</bdi><small><bdi>${escapeHtml(detail)}</bdi></small>`;
       item.addEventListener("mousedown", (event) => {
         event.preventDefault();
         choose(suggestion);

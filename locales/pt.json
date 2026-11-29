@@ -56,6 +56,10 @@
     "swap": "⇅ Inverter",
     "swapTitle": "Inverter a viagem"
   },
+  "suggest": {
+    "city": "Cidade",
+    "station": "Estação"
+  },
   "status": {
     "searching": "A procurar {{from}} → {{to}}…",
     "chooseStations": "Escolha uma estação da lista para cada ponto da viagem.",
