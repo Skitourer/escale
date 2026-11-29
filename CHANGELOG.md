@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.4.0](https://github.com/Skitourer/escale/compare/v0.3.0...v0.4.0) (2026-11-29)
+
+
+### Features
+
+* about box with credits, thanking Transitous first ([#35](https://github.com/Skitourer/escale/issues/35)) ([b645930](https://github.com/Skitourer/escale/commit/b645930d48462e6f1251a76e55cf639a10393d99))
+* choose a station by tapping the map ([#38](https://github.com/Skitourer/escale/issues/38)) ([b86b28a](https://github.com/Skitourer/escale/commit/b86b28a20bf57c7f9af3dad7ff36b6ec5345a293))
+* explain how to start and add stopovers on the empty journey ([#27](https://github.com/Skitourer/escale/issues/27)) ([f9777af](https://github.com/Skitourer/escale/commit/f9777af227bdb6a440034fe4eb2182585289fc54))
+* fill a station field with the nearest station to my location ([#37](https://github.com/Skitourer/escale/issues/37)) ([d4b9572](https://github.com/Skitourer/escale/commit/d4b9572fa937bad0cf0e035984a5f68e832b1476))
+* search a city as "all stations" ([#23](https://github.com/Skitourer/escale/issues/23)) ([d24762a](https://github.com/Skitourer/escale/commit/d24762a77444c620e4c1b7999066c8a6733185c3))
+* start with an empty journey instead of the Montpellier to Warsaw example ([#26](https://github.com/Skitourer/escale/issues/26)) ([38e29a7](https://github.com/Skitourer/escale/commit/38e29a73deb94e0ca4ad442a13ad69f8ef1ed528))
+
+
+### Bug Fixes
+
+* find cities by their usual name (Rome, Varsovie, Munich) ([#34](https://github.com/Skitourer/escale/issues/34)) ([ae9f5eb](https://github.com/Skitourer/escale/commit/ae9f5eb079d3ead43ebfa367a519eb1434a37412))
+* flag bike carriage per train instead of filtering ([#19](https://github.com/Skitourer/escale/issues/19)) ([2257e76](https://github.com/Skitourer/escale/commit/2257e766adbdfbf6243b135923d09e44858873bf))
+* list a city's own stations and merge duplicates from several feeds ([#25](https://github.com/Skitourer/escale/issues/25)) ([bb87aec](https://github.com/Skitourer/escale/commit/bb87aec7b964befaea8c395c4dd7b850c372feab))
+* load Leaflet from the CDN with an integrity check ([#33](https://github.com/Skitourer/escale/issues/33)) ([21c46b3](https://github.com/Skitourer/escale/commit/21c46b3fd8f06bb9744fa511315a50366ed77464))
+* point npm start to the local server script ([#24](https://github.com/Skitourer/escale/issues/24)) ([2b6934b](https://github.com/Skitourer/escale/commit/2b6934bb9b60d1c6e89b6caeb687e04d990917a4))
+* revalidate app files so a deployment is picked up at once ([#22](https://github.com/Skitourer/escale/issues/22)) ([4442c34](https://github.com/Skitourer/escale/commit/4442c3495dad6dc507af5556d1cfb64cd698e5f2))
+* search stations only, rail stations when trains only, near Europe first ([#21](https://github.com/Skitourer/escale/issues/21)) ([00caf98](https://github.com/Skitourer/escale/commit/00caf98bd205b594bbaf7b83b8bb5fbadeefee37))
+
 ## [0.3.0](https://github.com/Skitourer/escale/compare/v0.2.0...v0.3.0) (2026-11-29)
 
 

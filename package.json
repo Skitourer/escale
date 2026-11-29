@@ -1,6 +1,6 @@
 {
   "name": "escale",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Train journeys across Europe with user-chosen stopovers.",
   "license": "MIT",
