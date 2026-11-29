@@ -33,6 +33,7 @@ import {
 } from "./locale.js";
 import { createCoverageMap, createJourneyMap } from "./map.js";
 import { calendarEvents, toIcs } from "./calendar.js";
+import { journeyCarbon } from "./carbon.js";
 import { countryNames } from "./coverage.js";
 import { ticketUrl } from "./tickets.js";
 import { indexByNative, nameCountry, translatedName } from "./station-names.js";
@@ -1308,6 +1309,7 @@ function renderTimeline() {
     : "";
   let html = `<div class="label">${i18n.html("timeline.title")}</div>
     <div class="summary"><span>${i18n.html("timeline.doorToDoor", { duration: formatDuration(end - start, i18n) })}</span><span>${i18n.html("timeline.trains", { count: trainCount })}</span>${nights}</div>`;
+  html += carbonLine(chosen);
   for (const [date, rows] of days) {
     const items = rows
       .map(
@@ -1323,6 +1325,31 @@ function renderTimeline() {
   byId("save").addEventListener("click", saveJourney);
   byId("share").addEventListener("click", shareJourney);
   byId("calendar").addEventListener("click", () => downloadCalendar(chosen));
+}
+
+/**
+ * One discreet line comparing the journey's emissions by train, plane and car.
+ * @param {Itinerary[]} chosen
+ */
+function carbonLine(chosen) {
+  const carbon = journeyCarbon(chosen);
+  if (!carbon) return "";
+  const kilograms = new Intl.NumberFormat(i18n.language, {
+    maximumFractionDigits: 0,
+  });
+  /** @param {number} value Small values keep one decimal: "2.5", not "3". */
+  const format = (value) =>
+    value < 10
+      ? new Intl.NumberFormat(i18n.language, {
+          maximumFractionDigits: 1,
+        }).format(value)
+      : kilograms.format(value);
+  const title = escapeHtml(i18n.t("timeline.carbonSource"));
+  return `<div class="carbon" title="${title}">${i18n.html("timeline.carbon", {
+    train: format(carbon.trainKg),
+    plane: format(carbon.planeKg),
+    car: format(carbon.carKg),
+  })}</div>`;
 }
 
 /**

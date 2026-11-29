@@ -117,7 +117,9 @@
     "breakAt": "in <b>{{place}}</b> · {{duration}}",
     "save": "Save this journey",
     "share": "Copy the link",
-    "calendar": "Add to calendar"
+    "calendar": "Add to calendar",
+    "carbon": "<b>≈ {{train}} kg CO₂e</b> by train · plane ≈ {{plane}} kg · car ≈ {{car}} kg",
+    "carbonSource": "Order of magnitude for one traveller, from ADEME Impact CO2 factors (France): rougher elsewhere."
   },
   "share": {
     "copied": "Link copied",

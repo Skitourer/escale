@@ -111,6 +111,8 @@
     "save": "保存此行程",
     "share": "复制链接",
     "calendar": "添加到日历",
+    "carbon": "<b>乘火车约 {{train}} 公斤 CO₂e</b> · 飞机约 {{plane}} 公斤 · 汽车约 {{car}} 公斤",
+    "carbonSource": "单人数量级估算，采用 ADEME Impact CO2 系数（法国）：在其他国家更粗略。",
     "trains_other": "<b>{{count}}</b> 趟火车",
     "nights_other": "中途过夜 <b>{{count}}</b> 晚"
   },

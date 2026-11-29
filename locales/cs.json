@@ -120,6 +120,8 @@
     "save": "Uložit tuto cestu",
     "share": "Kopírovat odkaz",
     "calendar": "Přidat do kalendáře",
+    "carbon": "<b>≈ {{train}} kg CO₂e</b> vlakem · letadlo ≈ {{plane}} kg · auto ≈ {{car}} kg",
+    "carbonSource": "Řádový odhad pro jednu osobu, faktory ADEME Impact CO2 (Francie): jinde méně přesné.",
     "trains_one": "<b>{{count}}</b> vlak",
     "trains_few": "<b>{{count}}</b> vlaky",
     "trains_many": "<b>{{count}}</b> vlaku",

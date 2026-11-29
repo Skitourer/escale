@@ -114,6 +114,8 @@
     "save": "Spara den här resan",
     "share": "Kopiera länken",
     "calendar": "Lägg till i kalendern",
+    "carbon": "<b>≈ {{train}} kg CO₂e</b> med tåg · flyg ≈ {{plane}} kg · bil ≈ {{car}} kg",
+    "carbonSource": "Storleksordning för en person, faktorer från ADEME Impact CO2 (Frankrike): grövre på andra håll.",
     "trains_one": "<b>{{count}}</b> tåg",
     "trains_other": "<b>{{count}}</b> tåg",
     "nights_one": "<b>{{count}}</b> övernattning längs vägen",

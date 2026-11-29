@@ -42,7 +42,8 @@ Chinese.
 - Each operator's name links to where its tickets are sold.
 - Map of the actual train routes, coloured by train type, with an optional layer of
   railway lines (OpenRailwayMap).
-- Day-by-day journey timeline.
+- Day-by-day journey timeline, with the journey's emissions compared with plane and car
+  (order of magnitude, ADEME Impact CO2 factors).
 - Journeys saved on the device with their trains, readable offline; shared by link, or
   added to any calendar (.ics file: each train, night and break).
 - Station names of Japan, China, Korea and Taiwan, and Japanese train names, shown in
@@ -82,7 +83,8 @@ Without installing anything: `python3 -m http.server 8000`.
   [travel modules](docs/adr/0005-travel-modules.md),
   [all stations](docs/adr/0006-all-stations.md),
   [covered countries map](docs/adr/0007-coverage-map.md),
-  [station names](docs/adr/0008-station-names.md).
+  [station names](docs/adr/0008-station-names.md),
+  [carbon comparison](docs/adr/0009-carbon.md).
 - Publishing: GitHub Pages from `main` (Settings → Pages → Deploy from branch → `main` /
   root). The app can then be installed from the phone's browser ("Add to Home Screen").
 - `npm run screenshot -- <language>` regenerates the screenshots with fictitious

@@ -21,6 +21,8 @@ test("search, add a night stopover at a transfer station, see the timeline", asy
   await expect(page.locator(".seg")).toHaveCount(2);
   await expect(page.getByLabel("Ville étape")).toHaveValue("Gamma Junction");
   await expect(page.locator("#frise")).toContainText("Nuit");
+  // Emissions compared on one line.
+  await expect(page.locator("#frise .carbon")).toContainText("en train");
   await expect(page.locator("#frise")).toContainText("Gamma Junction");
 });
 
