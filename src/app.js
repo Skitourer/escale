@@ -1249,6 +1249,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
 function start() {
   translatePage(i18n);
   setUpLanguagePicker();
+  setUpAboutBox();
   inputById("minTransfer").value = String(
     suggestedMinTransfer({
       current: 0,
@@ -1279,6 +1280,15 @@ function start() {
   renderAll();
   renderSavedJourneys();
   setStatus("status.welcome");
+}
+
+/** "About and credits" box: a native dialog, closed by its button, Escape or a click outside. */
+function setUpAboutBox() {
+  const dialog = /** @type {HTMLDialogElement} */ (byId("about"));
+  byId("openAbout").addEventListener("click", () => dialog.showModal());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
 }
 
 start();

@@ -127,6 +127,16 @@
     "FERRY": "Färja",
     "WALK": "Gång"
   },
+  "about": {
+    "open": "Om och tack",
+    "title": "Om Escale",
+    "transitous": "Escale finns tack vare <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">Transitous</a>. Transitous gör det viktiga arbetet: det samlar öppna tidtabeller från trafikföretag i Europa och längre bort, och beräknar varje resa med MOTIS-motorn. Escale är bara ett enkelt gränssnitt till dess API.",
+    "thanks": "Ett stort tack till Transitous-gemenskapen och till alla som publicerar öppna trafikdata. Vill du hjälpa till, bidra med data eller stöd projektet på <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">transitous.org</a>.",
+    "map": "Karta © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>-bidragsgivare, visad med <a href=\"https://leafletjs.com/\" target=\"_blank\" rel=\"noopener\">Leaflet</a>.",
+    "code": "Fri programvara under MIT-licens: <a href=\"https://github.com/Skitourer/escale\" target=\"_blank\" rel=\"noopener\">källkod</a>. Utvecklad med hjälp av Claude (Anthropic).",
+    "translations": "Översättningarna utöver franska är skrivna av en AI och behöver granskas av modersmålstalare: rättelser är välkomna.",
+    "close": "Stäng"
+  },
   "footer": "Tidtabeller: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (öppna data, utan priser eller bokning). Karta © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Kontrollera alltid en förbindelse hos trafikföretagen innan du bokar.",
   "modules": {
     "title": "Resa med",

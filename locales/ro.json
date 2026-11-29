@@ -132,6 +132,16 @@
     "FERRY": "Feribot",
     "WALK": "Pe jos"
   },
+  "about": {
+    "open": "Despre și mulțumiri",
+    "title": "Despre Escale",
+    "transitous": "Escale există datorită <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">Transitous</a>. Transitous face munca esențială: adună orarele deschise ale operatorilor de transport din Europa și nu numai, și calculează fiecare călătorie cu motorul MOTIS. Escale este doar o interfață simplă pentru API-ul său.",
+    "thanks": "Mulțumiri din suflet comunității Transitous și tuturor celor care publică date de transport deschise. Ca să ajuți, contribuie cu date sau susține proiectul pe <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">transitous.org</a>.",
+    "map": "Hartă © contributorii <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>, afișată cu <a href=\"https://leafletjs.com/\" target=\"_blank\" rel=\"noopener\">Leaflet</a>.",
+    "code": "Software liber sub licența MIT: <a href=\"https://github.com/Skitourer/escale\" target=\"_blank\" rel=\"noopener\">cod sursă</a>. Dezvoltat cu ajutorul lui Claude (Anthropic).",
+    "translations": "Traducerile în afară de franceză au fost scrise de o IA și trebuie verificate de vorbitori nativi: corecturile sunt binevenite.",
+    "close": "Închide"
+  },
   "footer": "Mersul trenurilor: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (date deschise, fără prețuri sau rezervări). Hartă © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Verifică întotdeauna o legătură la operatori înainte de a rezerva.",
   "modules": {
     "title": "Călătoresc cu",

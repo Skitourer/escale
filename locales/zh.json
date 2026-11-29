@@ -122,6 +122,16 @@
     "FERRY": "渡轮",
     "WALK": "步行"
   },
+  "about": {
+    "open": "关于与致谢",
+    "title": "关于 Escale",
+    "transitous": "Escale 的存在要归功于 <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">Transitous</a>。Transitous 完成了最核心的工作：它汇集欧洲及其他地区交通运营商的开放时刻表，并使用 MOTIS 引擎计算每一段行程。Escale 只是其 API 的一个简单界面。",
+    "thanks": "衷心感谢 Transitous 社区以及所有发布开放交通数据的人。如需帮助，请贡献数据或在 <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">transitous.org</a> 上支持该项目。",
+    "map": "地图 © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a> 贡献者，使用 <a href=\"https://leafletjs.com/\" target=\"_blank\" rel=\"noopener\">Leaflet</a> 显示。",
+    "code": "MIT 许可证下的自由软件：<a href=\"https://github.com/Skitourer/escale\" target=\"_blank\" rel=\"noopener\">源代码</a>。在 Claude（Anthropic）的帮助下开发。",
+    "translations": "除法语外的翻译由人工智能撰写，需要母语人士审校：欢迎指正。",
+    "close": "关闭"
+  },
   "footer": "时刻表：<a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a>（开放数据，不含票价和预订）。地图 © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>。预订前请务必向运营商核实车次。",
   "modules": {
     "title": "出行方式",

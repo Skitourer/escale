@@ -132,6 +132,16 @@
     "FERRY": "Ferry",
     "WALK": "A pé"
   },
+  "about": {
+    "open": "Sobre e créditos",
+    "title": "Sobre o Escale",
+    "transitous": "O Escale existe graças ao <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">Transitous</a>. O Transitous faz o trabalho essencial: reúne os horários abertos dos operadores de transporte da Europa e de outros lugares, e calcula cada viagem com o motor MOTIS. O Escale é apenas uma interface simples para a sua API.",
+    "thanks": "Um enorme obrigado à comunidade do Transitous e a todas as pessoas que publicam dados de transporte abertos. Para ajudar, contribua com dados ou apoie o projeto em <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">transitous.org</a>.",
+    "map": "Mapa © contribuidores do <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>, apresentado com <a href=\"https://leafletjs.com/\" target=\"_blank\" rel=\"noopener\">Leaflet</a>.",
+    "code": "Software livre sob licença MIT: <a href=\"https://github.com/Skitourer/escale\" target=\"_blank\" rel=\"noopener\">código-fonte</a>. Desenvolvido com a ajuda do Claude (Anthropic).",
+    "translations": "As traduções que não a francesa foram escritas por uma IA e precisam de revisão por falantes nativos: as correções são bem-vindas.",
+    "close": "Fechar"
+  },
   "footer": "Horários: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (dados abertos, sem preços nem reservas). Mapa © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Confirme sempre uma ligação junto dos operadores antes de reservar.",
   "modules": {
     "title": "Viajar com",

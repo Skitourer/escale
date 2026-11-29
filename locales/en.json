@@ -127,6 +127,16 @@
     "FERRY": "Ferry",
     "WALK": "Walk"
   },
+  "about": {
+    "open": "About and credits",
+    "title": "About Escale",
+    "transitous": "Escale exists thanks to <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">Transitous</a>. Transitous does the essential work: it gathers the open timetables of transport operators across Europe and beyond, and computes every journey with the MOTIS engine. Escale is only a simple interface to its API.",
+    "thanks": "A huge thank you to the Transitous community and to everyone who publishes open transport data. To help, contribute data or support the project on <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">transitous.org</a>.",
+    "map": "Map © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a> contributors, shown with <a href=\"https://leafletjs.com/\" target=\"_blank\" rel=\"noopener\">Leaflet</a>.",
+    "code": "Free software under the MIT licence: <a href=\"https://github.com/Skitourer/escale\" target=\"_blank\" rel=\"noopener\">source code</a>. Developed with the help of Claude (Anthropic).",
+    "translations": "Translations other than French were written by an AI and need review by native speakers: corrections are welcome.",
+    "close": "Close"
+  },
   "footer": "Timetables: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (open data, no prices or booking). Map © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Always check a connection with the operators before booking.",
   "modules": {
     "title": "Travel with",
