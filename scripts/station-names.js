@@ -10,26 +10,32 @@ import { fileURLToPath } from "node:url";
 import { LANGUAGES, buildDictionary } from "./station-names-data.js";
 
 /**
- * Countries with a dictionary: native language and Wikidata item. Naming the item
- * directly keeps the query under Wikidata's 60-second limit (a lookup by ISO code did
- * not).
+ * Countries with a dictionary: native label languages, preferred first, and Wikidata
+ * item. Naming the item directly keeps the query under Wikidata's 60-second limit (a
+ * lookup by ISO code did not).
+ * @type {Record<string, { natives: string[], item: string }>}
  */
-const COUNTRIES = { jp: { language: "ja", item: "Q17" } };
+const COUNTRIES = {
+  jp: { natives: ["ja"], item: "Q17" },
+  cn: { natives: ["zh-hans", "zh-cn", "zh"], item: "Q148" },
+  tw: { natives: ["zh-tw", "zh-hant", "zh"], item: "Q865" },
+  kr: { natives: ["ko"], item: "Q884" },
+};
 
 const country = process.argv[2] ?? "";
-const settings = COUNTRIES[/** @type {keyof typeof COUNTRIES} */ (country)];
+const settings = COUNTRIES[country];
 if (!settings) {
   console.error(`Usage: npm run station-names -- <${Object.keys(COUNTRIES)}>`);
   process.exit(1);
 }
-const native = settings.language;
+const { natives } = settings;
 
 // Railway stations (Q55488 and its subclasses: metro, tram stops…) of the country, with
 // their position and labels in the native language and the app's languages.
 const query = `SELECT ?s ?coord ?label WHERE {
   ?s wdt:P31/wdt:P279* wd:Q55488; wdt:P17 wd:${settings.item}; wdt:P625 ?coord.
   ?s rdfs:label ?label.
-  FILTER(LANG(?label) IN (${[native, ...LANGUAGES].map((code) => `"${code}"`).join(",")}))
+  FILTER(LANG(?label) IN (${[...new Set([...natives, ...LANGUAGES])].map((code) => `"${code}"`).join(",")}))
 }`;
 const url = new URL("https://query.wikidata.org/sparql");
 url.searchParams.set("query", query);
@@ -54,10 +60,12 @@ for (const { s, coord, label } of answer.results.bindings) {
   const [lon, lat] = coord.value.slice(6, -1).split(" ").map(Number);
   if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
   const station = stations.get(s.value) ?? { native: "", lat, lon, labels: {} };
-  if (label["xml:lang"] === native) station.native = label.value;
-  else station.labels[label["xml:lang"]] = label.value;
+  station.labels[label["xml:lang"]] = label.value;
   stations.set(s.value, station);
 }
+for (const station of stations.values())
+  station.native =
+    natives.map((code) => station.labels[code]).find(Boolean) ?? "";
 
 const { common, byLanguage } = buildDictionary(
   [...stations.values()].filter((station) => station.native),

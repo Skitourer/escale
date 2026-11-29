@@ -36,7 +36,7 @@ const toHiragana = (character) => {
 };
 
 /** Hiragana, katakana and the long vowel mark only. */
-const ALL_KANA = /^[ぁ-ゖァ-ヺー]+$/;
+const ALL_KANA = /^[\u3041-\u3096\u30a1-\u30fa\u30fc]+$/;
 
 /**
  * Kana in Latin letters, capitalised ("のぞみ" → "Nozomi", "サンダーバード" →

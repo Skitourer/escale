@@ -93,10 +93,10 @@ export const TABLES = {
 };
 
 const SCRIPTS = {
-  cyrillic: /[Ѐ-ӿ]/,
-  greek: /[Ͱ-Ͽἀ-῿]/,
-  georgian: /[Ⴀ-ჿ]/,
-  armenian: /[԰-֏]/,
+  cyrillic: /[\u0400-\u04ff]/,
+  greek: /[\u0370-\u03ff\u1f00-\u1fff]/,
+  georgian: /[\u10a0-\u10ff]/,
+  armenian: /[\u0530-\u058f]/,
 };
 
 /**

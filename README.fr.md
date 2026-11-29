@@ -43,7 +43,8 @@ chinois.
   facultative des voies ferrées (OpenRailwayMap).
 - Frise du voyage jour par jour.
 - Voyages enregistrés sur l'appareil et partage par lien.
-- Noms des gares et des trains japonais dans la langue de l'appli, avec l'original :
+- Noms des gares du Japon, de Chine, de Corée et de Taïwan, et des trains japonais, dans
+  la langue de l'appli avec l'original :
   « Ōji (王子) », « Express limité Azusa (特急あずさ) 5 » ; noms en cyrillique, grec,
   géorgien et arménien transcrits en lettres latines : « Kyiv-Pasazhyrskyi
   (Київ-Пасажирський) ».
@@ -84,7 +85,8 @@ Sans rien installer : `python3 -m http.server 8000`.
   `main` / racine). L'appli s'installe ensuite depuis le navigateur du téléphone
   (« Ajouter à l'écran d'accueil »).
 - `npm run screenshot -- <langue>` régénère les captures avec des horaires fictifs.
-- `npm run station-names -- jp` met à jour les noms des gares japonaises depuis Wikidata.
+- `npm run station-names -- <jp|cn|kr|tw>` met à jour les noms de gares d'un pays depuis
+  Wikidata.
 - `npm run coverage` met à jour les pays couverts à partir des définitions de sources de
   Transitous.
 

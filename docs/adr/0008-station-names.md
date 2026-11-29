@@ -12,7 +12,7 @@ follow their journey. The owner wants no third-party service at run time and no 
 
 - `npm run station-names -- <country>` (by hand) asks Wikidata (labels are CC0) for the
   country's railway stations and writes `data/names/<country>.json` (native name,
-  position to 0.001°, Latin name from the French label, a plain romanisation) and one
+  position to 0.001°, Latin name from the English label, else the French one) and one
   `data/names/<country>.<language>.json` per app language, holding only the names that
   differ from the Latin one.
 - When a name is in the country's script and inside its bounds, the app loads the
@@ -30,7 +30,10 @@ follow their journey. The owner wants no third-party service at run time and no 
   BGN/PCGN for Armenian), chosen by the script, letters only one language uses, then
   the stop's place: "Kyiv-Pasazhyrskyi (Київ-Пасажирський)". Ukrainian and Greek
   readers keep their own script.
-- Japan first; other countries reuse the mechanism once their data is checked.
+- Countries with a dictionary: Japan (11,807 stations), China (12,747), Korea (1,614),
+  Taiwan (664). Each is found by its script and boxes drawn around it, so that
+  north-east China is not taken for Japan; Chinese readers keep Chinese names in China
+  and Taiwan. French readers get French names where Wikidata has them ("Pékin-Sud").
 
 ## Consequences
 
