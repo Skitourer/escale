@@ -3,6 +3,8 @@
  * start or end at any of them, as on rail operators' sites. Pure module.
  */
 
+import { latinName } from "./transliterate.js";
+
 /** Agreed with the owner: at most 6 plan requests per segment. */
 export const MAX_STATION_REQUESTS = 6;
 
@@ -253,7 +255,7 @@ function readableCase(name) {
  * Readable name of a station: one that names the city ("Paris-Nord" rather than
  * "Magenta", an RER stop next to it), else the name of its long-distance stop ("Roma
  * Ostiense" rather than "Porta San Paolo", the suburban stop next to it), not in
- * capitals, the base of other names ("Paris Gare de Lyon" rather than
+ * capitals, not abbreviated, the base of other names ("Paris Gare de Lyon" rather than
  * "Paris-Gare-de-Lyon", given "Paris Gare de Lyon Hall 1 - 2"), the shortest.
  * @param {MapStop[]} cluster
  * @param {string} cityName
@@ -264,9 +266,33 @@ function stationName(cluster, cityName) {
   const longDistanceNames = new Set(
     cluster.filter(servesLongDistance).map((stop) => stop.name),
   );
+  /**
+   * Comparable form in Latin letters: the city may be named "Kyiv" and its stations
+   * "Київ-…", and feeds mix both scripts.
+   * @param {string} name
+   */
+  const spelled = (name) =>
+    simplify(latinName(name, cluster[0], "")).replace(/\.$/, "");
+  /** @param {string} name */
+  const namesCity = (name) =>
+    simplify(name).includes(city) || spelled(name).includes(city);
+  /**
+   * A name cut in the middle of a word of another one ("Kyiv-Pas" for
+   * "Київ-Пасажирський") is an abbreviation.
+   * @param {string} name
+   */
+  const isAbbreviation = (name) =>
+    names.some((other) => {
+      const [short, long] = [spelled(name), spelled(other)];
+      return (
+        long.length > short.length &&
+        long.startsWith(short) &&
+        /\p{L}/u.test(long[short.length])
+      );
+    });
   /** @param {string} name */
   const score = (name) =>
-    (simplify(name).includes(city) ? 0 : longDistanceNames.has(name) ? 2 : 4) +
+    (namesCity(name) ? 0 : longDistanceNames.has(name) ? 2 : 4) +
     (name === name.toUpperCase() ? 1 : 0);
   /** @param {string} name */
   const longerVariants = (name) =>
@@ -274,6 +300,7 @@ function stationName(cluster, cityName) {
   const [best] = names.sort(
     (a, b) =>
       score(a) - score(b) ||
+      Number(isAbbreviation(a)) - Number(isAbbreviation(b)) ||
       longerVariants(b) - longerVariants(a) ||
       a.length - b.length,
   );

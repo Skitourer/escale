@@ -24,6 +24,12 @@ follow their journey. The owner wants no third-party service at run time and no 
 - Japanese train names need no data: named trains are written in kana, spelled in Latin
   letters by a Hepburn table, and the service category (特急, 快速…) is translated from
   the app's own texts: "特急あずさ5号" reads "Limited Express Azusa (特急あずさ) 5".
+- Alphabets need no dictionary: Cyrillic, Greek, Georgian and Armenian names are spelled
+  in Latin letters with each country's official system (Ukraine 2010, Bulgaria 2009,
+  Serbian Latin alphabet, North Macedonia, ICAO for Russian, ELOT 743, Georgia 2002,
+  BGN/PCGN for Armenian), chosen by the script, letters only one language uses, then
+  the stop's place: "Kyiv-Pasazhyrskyi (Київ-Пасажирський)". Ukrainian and Greek
+  readers keep their own script.
 - Japan first; other countries reuse the mechanism once their data is checked.
 
 ## Consequences

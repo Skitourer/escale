@@ -42,7 +42,8 @@ Chinese.
 - Day-by-day journey timeline.
 - Journeys saved on the device and shared by link.
 - Japanese station and train names shown in the app's language, with the original:
-  "Ōji (王子)", "Limited Express Azusa (特急あずさ) 5".
+  "Ōji (王子)", "Limited Express Azusa (特急あずさ) 5"; Cyrillic, Greek, Georgian and
+  Armenian names spelled in Latin letters: "Kyiv-Pasazhyrskyi (Київ-Пасажирський)".
 - "Covered countries" box: a map and the list of countries where Transitous has
   timetables.
 - "About and credits" box: Escale is only an interface to

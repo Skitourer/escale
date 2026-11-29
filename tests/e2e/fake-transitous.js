@@ -135,6 +135,20 @@ export function geocodeResponse(url) {
       testvilleStop("Market", 0.3, ["SUBWAY"]),
     ];
   }
+  if (url.searchParams.get("text")?.startsWith("Київ")) {
+    return [
+      {
+        type: "STOP",
+        id: "kyiv",
+        name: "Київ-Пасажирський",
+        lat: 50.4404,
+        lon: 30.4888,
+        tz: "Europe/Kyiv",
+        country: "UA",
+        modes: ["LONG_DISTANCE"],
+      },
+    ];
+  }
   if (url.searchParams.get("text")?.startsWith("王子")) {
     // A Japanese station, named in Japanese as in Japanese feeds.
     return [

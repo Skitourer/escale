@@ -35,6 +35,7 @@ import { createCoverageMap, createJourneyMap } from "./map.js";
 import { countryNames } from "./coverage.js";
 import { indexByNative, nameCountry, translatedName } from "./station-names.js";
 import { japaneseTrainName } from "./japanese.js";
+import { latinName, transliteratedName } from "./transliterate.js";
 import { parseJourney } from "./journey.js";
 import {
   isCityStation,
@@ -170,8 +171,11 @@ const cityStationSuggestion = (station, city) => ({
 
 /** @param {GeocodeMatch} match @returns {Suggestion} */
 function matchSuggestion(match) {
-  const area =
-    (match.areas || []).find((candidate) => candidate.default)?.name || "";
+  const area = latinName(
+    (match.areas || []).find((candidate) => candidate.default)?.name || "",
+    match,
+    i18n.language,
+  );
   return {
     place: {
       id: match.id,
@@ -257,7 +261,11 @@ async function localizeNames(named) {
   await Promise.all(
     named.map(async (item) => {
       const country = nameCountry(item.name, item);
-      if (!country) return;
+      if (!country) {
+        // Alphabets need no dictionary: spelled in Latin letters on the spot.
+        item.name = transliteratedName(item.name, item, i18n.language);
+        return;
+      }
       try {
         const { dictionary, index } = await nameDictionary(country);
         item.name = translatedName(item.name, item, dictionary, index);
@@ -471,6 +479,12 @@ function stationField(index) {
           signal: pendingRequest.signal,
         });
         await localizeNames(found.stations);
+        // City names in Latin letters only: "Kyiv (all stations)", not "Kyiv (Київ) (…)".
+        for (const city of [
+          ...found.cities,
+          ...(found.town ? [found.town] : []),
+        ])
+          city.name = latinName(city.name, city, i18n.language);
         const others = found.stations.map(matchSuggestion);
         suggestions = [...found.cities.map(citySuggestion), ...others];
         active = -1;
@@ -750,17 +764,21 @@ async function searchSegment(from, to, departureMs, options) {
 }
 
 /**
- * Japanese train names made readable in the app's language ("のぞみ243号" → "Nozomi
- * (のぞみ) 243"); other names stay as they are.
+ * Train names made readable in the app's language: Japanese ones ("のぞみ243号" →
+ * "Nozomi (のぞみ) 243"), and those in Cyrillic, Greek, Georgian or Armenian spelled in
+ * Latin letters; other names stay as they are.
  * @param {Itinerary[]} itineraries Changed in place.
  */
 function localizeTrainNames(itineraries) {
   for (const leg of itineraries.flatMap(transitLegs)) {
     const name = trainName(leg);
-    if (name && nameCountry(name, leg.from) === "jp")
-      leg.displayName = japaneseTrainName(name, (serviceType) =>
-        i18n.t(`trainTypes.${serviceType}`),
-      );
+    if (!name) continue;
+    leg.displayName =
+      nameCountry(name, leg.from) === "jp"
+        ? japaneseTrainName(name, (serviceType) =>
+            i18n.t(`trainTypes.${serviceType}`),
+          )
+        : transliteratedName(name, leg.from, i18n.language);
   }
 }
 

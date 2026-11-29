@@ -257,3 +257,17 @@ test("a Japanese station is named in the app's language, with its original name"
   await expect(result).toContainText("Express limité Azusa (特急あずさ) 5");
   await expect(result).toContainText("Shinjuku (新宿)");
 });
+
+test("a Cyrillic station is spelled in Latin letters, with its original name", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByLabel("Gare de départ").fill("Київ");
+  await page
+    .getByRole("listbox")
+    .getByRole("option", { name: /Kyiv-Pasazhyrskyi/ })
+    .click();
+  await expect(page.getByLabel("Gare de départ")).toHaveValue(
+    "Kyiv-Pasazhyrskyi (Київ-Пасажирський)",
+  );
+});
