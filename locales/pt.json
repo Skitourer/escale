@@ -195,6 +195,13 @@
     "close": "Fechar"
   },
   "footer": "Horários fornecidos pelo <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> a partir dos dados abertos que os operadores decidem partilhar: podem por isso estar incompletos, e não incluem preços nem reservas. Mapa © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Confirme sempre a sua viagem junto dos operadores antes de reservar.",
+  "preferences": {
+    "avoidLabel": "Evitar operadores",
+    "avoidPlaceholder": "Nome do operador e depois Enter",
+    "avoidSummary": "Sem {{operators}}",
+    "remove": "Deixar de evitar {{operator}}",
+    "allAvoided": "Todas as viagens usam um operador evitado: são todas mostradas."
+  },
   "modules": {
     "title": "Viajar com",
     "edit": "Alterar as opções",
@@ -209,6 +216,10 @@
       "label": "Mobilidade reduzida",
       "notice": "Transbordos sem degraus quando há dados (incompletos nalguns países); tempo mínimo de transbordo de 30 min. Reserve a assistência na estação junto do operador.",
       "unsuitable": "{{train}} está assinalado como não acessível em cadeira de rodas"
+    },
+    "nightTrains": {
+      "label": "Preferir comboios noturnos",
+      "notice": "Um comboio noturno é escolhido por defeito se chegar no máximo 3 h depois da viagem mais rápida."
     }
   }
 }

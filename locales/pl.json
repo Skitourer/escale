@@ -200,6 +200,13 @@
     "close": "Zamknij"
   },
   "footer": "Rozkłady z <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a>, oparte na otwartych danych, które przewoźnicy zdecydują się udostępnić: mogą więc być niepełne i nie zawierają cen ani rezerwacji. Mapa © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Przed rezerwacją zawsze sprawdź podróż u przewoźników.",
+  "preferences": {
+    "avoidLabel": "Unikaj przewoźników",
+    "avoidPlaceholder": "Nazwa przewoźnika, potem Enter",
+    "avoidSummary": "Bez {{operators}}",
+    "remove": "Przestań unikać {{operator}}",
+    "allAvoided": "Wszystkie połączenia korzystają z unikanego przewoźnika: wyświetlono wszystkie."
+  },
   "modules": {
     "title": "Podróżuję z",
     "edit": "Zmień opcje",
@@ -214,6 +221,10 @@
       "label": "Ograniczona mobilność",
       "notice": "Przesiadki bez schodów tam, gdzie są dane (w niektórych krajach niepełne); minimalny czas przesiadki 30 min. Pomoc na stacji zamów u przewoźnika.",
       "unsuitable": "{{train}} jest oznaczony jako niedostępny dla wózków"
+    },
+    "nightTrains": {
+      "label": "Preferuj pociągi nocne",
+      "notice": "Pociąg nocny jest wybierany domyślnie, jeśli przyjeżdża najwyżej 3 godziny po najszybszym połączeniu."
     }
   }
 }

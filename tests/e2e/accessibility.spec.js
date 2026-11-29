@@ -61,3 +61,13 @@ test("the about and covered countries boxes have no accessibility violation", as
   await expect(page.locator("#coverageList")).toContainText("France");
   expect(await violations(page)).toEqual([]);
 });
+
+test("the search options, with an avoided operator, have no accessibility violation", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByText("Options de recherche").click();
+  await page.getByLabel("Éviter des opérateurs").fill("FlixTrain");
+  await page.getByLabel("Éviter des opérateurs").press("Enter");
+  expect(await violations(page)).toEqual([]);
+});

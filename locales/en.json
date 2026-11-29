@@ -190,6 +190,13 @@
     "close": "Close"
   },
   "footer": "Timetables from <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a>, built from the open data that operators choose to share: they may be incomplete, and include no prices or booking. Map © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Always check your journey with the operators before booking.",
+  "preferences": {
+    "avoidLabel": "Avoid operators",
+    "avoidPlaceholder": "Operator name, then Enter",
+    "avoidSummary": "Without {{operators}}",
+    "remove": "Stop avoiding {{operator}}",
+    "allAvoided": "Every journey uses an avoided operator: they are all shown."
+  },
   "modules": {
     "title": "Travel with",
     "edit": "Change the options",
@@ -204,6 +211,10 @@
       "label": "Reduced mobility",
       "notice": "Step-free transfers where the data exists (it is incomplete in some countries); minimum transfer time set to 30 min. Book station assistance with the operator.",
       "unsuitable": "{{train}} is flagged not wheelchair accessible"
+    },
+    "nightTrains": {
+      "label": "Night trains preferred",
+      "notice": "A night train is chosen by default when it arrives at most 3 hours after the fastest journey."
     }
   }
 }

@@ -144,3 +144,30 @@ export const writeFavorites = (places) => writePlaces(FAVORITES_ITEM, places);
 export const readRecents = () => readPlaces(RECENTS_ITEM);
 /** @param {import("./types.js").Place[]} places */
 export const writeRecents = (places) => writePlaces(RECENTS_ITEM, places);
+
+const AVOIDED_ITEM = "escale.avoidedOperators";
+
+/** Operators the traveller avoids; anything else than short names is dropped. */
+export function readAvoidedOperators() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(AVOIDED_ITEM) ?? "[]");
+    return Array.isArray(stored)
+      ? stored.filter(
+          (name) =>
+            typeof name === "string" && name.length > 0 && name.length <= 80,
+        )
+      : [];
+  } catch {
+    // Storage unavailable or corrupted: no operator is avoided.
+    return [];
+  }
+}
+
+/** @param {string[]} names */
+export function writeAvoidedOperators(names) {
+  try {
+    localStorage.setItem(AVOIDED_ITEM, JSON.stringify(names));
+  } catch {
+    // Not saved: the list still applies to this visit.
+  }
+}

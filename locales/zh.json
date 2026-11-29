@@ -185,6 +185,13 @@
     "close": "关闭"
   },
   "footer": "时刻表由 <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> 提供，基于运营商自愿共享的开放数据：因此可能不完整，且不含票价和预订。地图 © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>。预订前请务必向运营商核实您的行程。",
+  "preferences": {
+    "avoidLabel": "避开运营商",
+    "avoidPlaceholder": "输入运营商名称后按回车",
+    "avoidSummary": "不含 {{operators}}",
+    "remove": "不再避开 {{operator}}",
+    "allAvoided": "所有行程都经过被避开的运营商：全部显示。"
+  },
   "modules": {
     "title": "出行方式",
     "edit": "更改选项",
@@ -199,6 +206,10 @@
       "label": "行动不便",
       "notice": "在有数据的地方提供无台阶换乘（部分国家数据不完整）；最短换乘时间设为 30 分钟。请向运营商预约车站协助服务。",
       "unsuitable": "{{train}} 标注为不适合轮椅通行"
+    },
+    "nightTrains": {
+      "label": "优先夜间列车",
+      "notice": "如果夜间列车比最快行程晚到不超过 3 小时，则默认选择它。"
     }
   }
 }

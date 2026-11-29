@@ -52,6 +52,7 @@ import { decodeJourney, encodeJourney } from "./share.js";
 import {
   TRAVEL_MODULES,
   normaliseModules,
+  preferNightTrain,
   preferSuitable,
   suggestedMinTransfer,
   undeclaredLegs,
@@ -63,7 +64,10 @@ import {
   savedPlaces,
   toggleFavorite,
 } from "./favorites.js";
+import { addAvoided, operatorsOf, withoutAvoided } from "./preferences.js";
 import {
+  readAvoidedOperators,
+  writeAvoidedOperators,
   readFavorites,
   readRecents,
   writeFavorites,
@@ -863,7 +867,10 @@ async function searchSegment(from, to, departureMs, options) {
   if (lists.length === 0) {
     throw /** @type {PromiseRejectedResult} */ (answers[0]).reason;
   }
-  const itineraries = lists.length === 1 ? lists[0] : mergeItineraries(lists);
+  const merged = lists.length === 1 ? lists[0] : mergeItineraries(lists);
+  const { itineraries, allAvoided } = withoutAvoided(merged, avoidedOperators);
+  // Every itinerary uses an avoided operator: all are shown, and the traveller is told.
+  if (allAvoided) toast(i18n.t("preferences.allAvoided"));
   await localizeNames(namedStopsOf(itineraries));
   localizeTrainNames(itineraries);
   return itineraries;
@@ -888,6 +895,53 @@ function localizeTrainNames(itineraries) {
           )
         : transliteratedName(name, leg.from, i18n.language);
   }
+}
+
+/**
+ * Itinerary chosen by default: the best suitable one for the travel options, a night
+ * train instead when that option is on and it arrives at most 3 hours later.
+ * @param {Itinerary[]} itineraries
+ */
+function defaultChoice(itineraries) {
+  const chosen = preferSuitable(itineraries, activeModules, bestItineraryIndex);
+  return activeModules.includes("nightTrains")
+    ? preferNightTrain(itineraries, chosen)
+    : chosen;
+}
+
+/** Operators the traveller avoids (see preferences.js), kept on the device. */
+let avoidedOperators = readAvoidedOperators();
+
+/** The avoided operators as removable chips, and the operators seen as suggestions. */
+function renderAvoided() {
+  const list = byId("avoidList");
+  list.innerHTML = "";
+  for (const operator of avoidedOperators) {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "avoid-chip";
+    chip.innerHTML = `<bdi>${escapeHtml(operator)}</bdi> <span aria-hidden="true">×</span>`;
+    chip.setAttribute("aria-label", i18n.t("preferences.remove", { operator }));
+    chip.addEventListener("click", () => {
+      setAvoided(avoidedOperators.filter((name) => name !== operator));
+    });
+    list.appendChild(chip);
+  }
+  const seen = operatorsOf(
+    segments.flatMap((segment) => segment?.itineraries ?? []),
+  );
+  byId("operatorList").innerHTML = seen
+    .map((name) => `<option value="${escapeHtml(name)}"></option>`)
+    .join("");
+}
+
+/** @param {string[]} names */
+function setAvoided(names) {
+  avoidedOperators = names;
+  writeAvoidedOperators(names);
+  renderAvoided();
+  renderModules();
+  invalidateFrom(0);
 }
 
 /** @param {number} start Index of the first segment to (re)compute. */
@@ -931,9 +985,7 @@ async function searchFrom(start) {
         ...segments[index],
         itineraries,
         // With options on, avoid by default the itineraries with a train that refuses them.
-        selected: itineraries.length
-          ? preferSuitable(itineraries, activeModules, bestItineraryIndex)
-          : 0,
+        selected: itineraries.length ? defaultChoice(itineraries) : 0,
         loading: false,
       };
       if (itineraries.length === 0) {
@@ -1316,6 +1368,8 @@ function renderResults() {
     root.appendChild(box);
   });
   renderTimeline();
+  // Operators of the new results become suggestions in "Avoid operators".
+  renderAvoided();
 }
 
 /* ---------- Day-by-day timeline ---------- */
@@ -1657,15 +1711,20 @@ function renderModules() {
     fieldset.appendChild(row);
   }
   const summary = byId("activeModules");
-  summary.hidden = activeModules.length === 0;
-  summary.innerHTML = TRAVEL_MODULES.filter((module) =>
-    activeModules.includes(module.id),
-  )
-    .map(
+  summary.hidden = activeModules.length === 0 && avoidedOperators.length === 0;
+  summary.innerHTML = [
+    ...TRAVEL_MODULES.filter((module) => activeModules.includes(module.id)).map(
       (module) =>
         `<span aria-hidden="true">${module.icon}</span> ${i18n.html(`modules.${module.id}.label`)}`,
-    )
-    .join(" · ");
+    ),
+    ...(avoidedOperators.length
+      ? [
+          i18n.html("preferences.avoidSummary", {
+            operators: avoidedOperators.join(", "),
+          }),
+        ]
+      : []),
+  ].join(" · ");
   summary.title = i18n.t("modules.edit");
 }
 
@@ -1719,6 +1778,20 @@ byId("addStop").addEventListener("click", () => {
   document.getElementById("pt-" + (places.length - 2))?.focus();
 });
 byId("search").addEventListener("click", () => searchFrom(0));
+inputById("avoidInput").addEventListener("keydown", (event) => {
+  if (event.key !== "Enter") return;
+  event.preventDefault();
+  const input = /** @type {HTMLInputElement} */ (event.target);
+  setAvoided(addAvoided(avoidedOperators, input.value));
+  input.value = "";
+});
+// Choosing a suggested operator from the list adds it at once.
+inputById("avoidInput").addEventListener("change", (event) => {
+  const input = /** @type {HTMLInputElement} */ (event.target);
+  if (!input.value.trim()) return;
+  setAvoided(addAvoided(avoidedOperators, input.value));
+  input.value = "";
+});
 inputById("minTransfer").addEventListener("input", () => {
   minTransferChosenByUser = true;
 });
@@ -1754,6 +1827,7 @@ function start() {
   setUpLanguagePicker();
   setUpAboutBox();
   setUpCoverageBox();
+  renderAvoided();
   inputById("minTransfer").value = String(
     suggestedMinTransfer({
       current: 0,

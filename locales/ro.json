@@ -195,6 +195,13 @@
     "close": "Închide"
   },
   "footer": "Orare furnizate de <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> din datele deschise pe care operatorii aleg să le partajeze: pot fi deci incomplete și nu includ prețuri sau rezervări. Hartă © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Verifică întotdeauna călătoria la operatori înainte de a rezerva.",
+  "preferences": {
+    "avoidLabel": "Evită operatori",
+    "avoidPlaceholder": "Numele operatorului, apoi Enter",
+    "avoidSummary": "Fără {{operators}}",
+    "remove": "Nu mai evita {{operator}}",
+    "allAvoided": "Toate călătoriile folosesc un operator evitat: sunt afișate toate."
+  },
   "modules": {
     "title": "Călătoresc cu",
     "edit": "Modifică opțiunile",
@@ -209,6 +216,10 @@
       "label": "Mobilitate redusă",
       "notice": "Schimbări fără trepte acolo unde există date (incomplete în unele țări); timp minim de schimbare 30 min. Rezervă asistența în gară la operator.",
       "unsuitable": "{{train}} este semnalat ca neaccesibil pentru scaun cu rotile"
+    },
+    "nightTrains": {
+      "label": "Trenuri de noapte de preferat",
+      "notice": "Un tren de noapte este ales implicit dacă ajunge cel mult cu 3 ore după cea mai rapidă călătorie."
     }
   }
 }

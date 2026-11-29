@@ -92,3 +92,41 @@ test("the summary chip opens the options", async ({ page }) => {
   await page.locator("#activeModules").click();
   await expect(page.getByLabel("Vélo")).toBeVisible();
 });
+
+test("avoided operators are left out, or all shown when every journey uses one", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await chooseJourney(page);
+  await page.getByText("Options de recherche").click();
+  const field = page.getByLabel("Éviter des opérateurs");
+  await field.fill("SNCF");
+  await field.press("Enter");
+  await expect(
+    page.getByRole("button", { name: "Ne plus éviter SNCF" }),
+  ).toBeVisible();
+  await expect(page.locator("#activeModules")).toContainText("Sans SNCF");
+
+  // Every fake journey starts with an SNCF train: all are shown, and the traveller told.
+  await page.getByRole("button", { name: "Chercher les trains" }).click();
+  await expect(page.locator(".toast")).toContainText("opérateur évité");
+  await expect(page.locator(".seg").first().locator(".it")).toHaveCount(2);
+
+  await page.reload();
+  await expect(page.locator("#activeModules")).toContainText("Sans SNCF");
+});
+
+test("night trains can be preferred, and the choice is remembered", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByText("Options de recherche").click();
+  await page.getByLabel("Trains de nuit de préférence").check();
+  await expect(page.locator("#activeModules")).toContainText(
+    "Trains de nuit de préférence",
+  );
+  await page.reload();
+  await expect(page.locator("#activeModules")).toContainText(
+    "Trains de nuit de préférence",
+  );
+});

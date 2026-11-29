@@ -190,6 +190,13 @@
     "close": "Stäng"
   },
   "footer": "Tidtabeller från <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a>, byggda på de öppna data som trafikföretagen väljer att dela: de kan därför vara ofullständiga och innehåller varken priser eller bokning. Karta © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Kontrollera alltid resan hos trafikföretagen innan du bokar.",
+  "preferences": {
+    "avoidLabel": "Undvik trafikföretag",
+    "avoidPlaceholder": "Trafikföretagets namn, sedan Enter",
+    "avoidSummary": "Utan {{operators}}",
+    "remove": "Sluta undvika {{operator}}",
+    "allAvoided": "Alla resor använder ett undvikt trafikföretag: alla visas."
+  },
   "modules": {
     "title": "Resa med",
     "edit": "Ändra alternativen",
@@ -204,6 +211,10 @@
       "label": "Nedsatt rörlighet",
       "notice": "Byten utan trappor där data finns (ofullständiga i vissa länder); minsta bytestid satt till 30 min. Boka assistans på stationen hos trafikföretaget.",
       "unsuitable": "{{train}} är markerat som ej rullstolsanpassat"
+    },
+    "nightTrains": {
+      "label": "Helst nattåg",
+      "notice": "Ett nattåg väljs som standard om det kommer fram högst 3 timmar efter den snabbaste resan."
     }
   }
 }

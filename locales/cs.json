@@ -200,6 +200,13 @@
     "close": "Zavřít"
   },
   "footer": "Jízdní řády z <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a>, sestavené z otevřených dat, která se dopravci rozhodnou sdílet: mohou proto být neúplné a neobsahují ceny ani rezervace. Mapa © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Před rezervací si spojení vždy ověřte u dopravců.",
+  "preferences": {
+    "avoidLabel": "Vyhnout se dopravcům",
+    "avoidPlaceholder": "Název dopravce, pak Enter",
+    "avoidSummary": "Bez {{operators}}",
+    "remove": "Přestat se vyhýbat {{operator}}",
+    "allAvoided": "Všechna spojení využívají dopravce, kterému se vyhýbáte: zobrazují se všechna."
+  },
   "modules": {
     "title": "Cestuji s",
     "edit": "Změnit možnosti",
@@ -214,6 +221,10 @@
       "label": "Omezená pohyblivost",
       "notice": "Bezbariérové přestupy, kde jsou data (v některých zemích neúplná); minimální doba přestupu 30 min. Asistenci na nádraží si objednejte u dopravce.",
       "unsuitable": "{{train}} je označen jako nepřístupný pro vozíčkáře"
+    },
+    "nightTrains": {
+      "label": "Přednostně noční vlaky",
+      "notice": "Noční vlak se vybere, pokud přijede nejvýše 3 hodiny po nejrychlejším spojení."
     }
   }
 }
