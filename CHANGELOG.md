@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.8.0](https://github.com/Skitourer/escale/compare/v0.7.0...v0.8.0) (2026-11-29)
+
+
+### Features
+
+* station names of China, Korea and Taiwan in the app's language ([#57](https://github.com/Skitourer/escale/issues/57)) ([9c3a07c](https://github.com/Skitourer/escale/commit/9c3a07cba3841ac71122bce4ba50532e3ff59c10))
+
+
+### Bug Fixes
+
+* drop the identity replacement in station labels, refresh screenshots ([#59](https://github.com/Skitourer/escale/issues/59)) ([0390e04](https://github.com/Skitourer/escale/commit/0390e04e8f7471e8b11fc8001260a4231bf41d02))
+
 ## [0.7.0](https://github.com/Skitourer/escale/compare/v0.6.0...v0.7.0) (2026-11-29)
 
 
