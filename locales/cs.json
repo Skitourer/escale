@@ -32,7 +32,9 @@
     "stationCount_few": "{{count}} nádraží",
     "stationCount_many": "{{count}} nádraží",
     "stationCount_other": "{{count}} nádraží",
-    "locate": "Použít mou polohu"
+    "locate": "Použít mou polohu",
+    "favoriteAdd": "Přidat do oblíbených",
+    "favoriteRemove": "Odebrat z oblíbených"
   },
   "stay": {
     "label": "Druh zastávky",
@@ -65,7 +67,9 @@
   },
   "suggest": {
     "city": "Město",
-    "station": "Nádraží"
+    "station": "Nádraží",
+    "favorite": "Oblíbená",
+    "recent": "Nedávná"
   },
   "status": {
     "searching": "Hledám {{from}} → {{to}}…",

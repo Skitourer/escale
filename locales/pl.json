@@ -32,7 +32,9 @@
     "stationCount_few": "{{count}} dworce",
     "stationCount_many": "{{count}} dworców",
     "stationCount_other": "{{count}} dworca",
-    "locate": "Użyj mojej lokalizacji"
+    "locate": "Użyj mojej lokalizacji",
+    "favoriteAdd": "Dodaj do ulubionych",
+    "favoriteRemove": "Usuń z ulubionych"
   },
   "stay": {
     "label": "Rodzaj postoju",
@@ -65,7 +67,9 @@
   },
   "suggest": {
     "city": "Miasto",
-    "station": "Stacja"
+    "station": "Stacja",
+    "favorite": "Ulubiona",
+    "recent": "Ostatnia"
   },
   "status": {
     "searching": "Wyszukiwanie {{from}} → {{to}}…",

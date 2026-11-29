@@ -31,6 +31,8 @@ chinois.
 - Recherche de gares avec suggestions, dont « Paris (toutes gares) » pour les villes à
   plusieurs grandes gares ; les villes se trouvent aussi par leur nom usuel (« Rome »
   pour Roma).
+- Gares favorites (l'étoile dans un champ) et récentes, proposées quand on touche un
+  champ avant de taper.
 - Départ ou arrivée depuis **ma position** (la cible dans chaque champ) ou depuis **un
   point touché sur la carte** : la gare la plus proche est choisie.
 - Étapes ajoutées **avant** la recherche (« Ajouter une étape ») ou **après** (« Étape
@@ -109,7 +111,8 @@ Sans rien installer : `python3 -m http.server 8000`.
 
 ## Vie privée
 
-- Ni compte, ni pistage, ni statistiques ; les voyages enregistrés restent sur l'appareil.
+- Ni compte, ni pistage, ni statistiques ; les voyages enregistrés, les gares favorites et
+  récentes restent sur l'appareil.
 - Les recherches vont directement du navigateur à l'API Transitous ; la page charge aussi
   les tuiles de la carte depuis OpenStreetMap, Leaflet depuis cdnjs et, quand la couche
   « Voies ferrées » est active, les tuiles ferroviaires depuis OpenRailwayMap. Les

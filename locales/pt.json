@@ -31,7 +31,9 @@
     "stationCount_one": "{{count}} estação",
     "stationCount_many": "{{count}} estações",
     "stationCount_other": "{{count}} estações",
-    "locate": "Usar a minha localização"
+    "locate": "Usar a minha localização",
+    "favoriteAdd": "Adicionar aos favoritos",
+    "favoriteRemove": "Remover dos favoritos"
   },
   "stay": {
     "label": "Tipo de paragem",
@@ -64,7 +66,9 @@
   },
   "suggest": {
     "city": "Cidade",
-    "station": "Estação"
+    "station": "Estação",
+    "favorite": "Favorito",
+    "recent": "Recente"
   },
   "status": {
     "searching": "A procurar {{from}} → {{to}}…",

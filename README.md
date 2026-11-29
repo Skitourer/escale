@@ -30,6 +30,8 @@ Chinese.
 - Station search with suggestions, including "Paris (all stations)" for cities with
   several main-line stations; cities are also found by their usual name ("Rome" for
   Roma).
+- Favourite stations (the star in a field) and recent ones, offered when a field is
+  touched before typing.
 - Departure or arrival from **my location** (the crosshair in each field) or from **a
   point tapped on the map**: the nearest station is chosen.
 - Stopovers added **before** searching ("Add a stopover") or **after** ("Stop here" on a
@@ -105,7 +107,8 @@ Without installing anything: `python3 -m http.server 8000`.
 
 ## Privacy
 
-- No account, no tracking, no analytics; saved journeys stay on the device.
+- No account, no tracking, no analytics; saved journeys, favourite and recent stations
+  stay on the device.
 - Searches go straight from the browser to the Transitous API; the page also loads map
   tiles from OpenStreetMap, Leaflet from cdnjs and, when the "Railways" layer is on,
   railway tiles from OpenRailwayMap. Fonts are served by the app itself.

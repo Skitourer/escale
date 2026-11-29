@@ -311,6 +311,30 @@ html:not([dir="rtl"]) .input-row input {
 html[dir="rtl"] .input-row input {
   padding-left: 40px;
 }
+html:not([dir="rtl"]) .input-row.with-favorite input {
+  padding-right: 80px;
+}
+html[dir="rtl"] .input-row.with-favorite input {
+  padding-left: 80px;
+}
+.favorite {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 40px;
+  width: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.favorite[aria-pressed="true"] {
+  color: var(--night);
+}
+.suggest li.saved-favorite svg {
+  color: var(--night);
+}
 .locate {
   position: absolute;
   inset-block: 0;

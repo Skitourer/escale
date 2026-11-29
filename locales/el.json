@@ -30,7 +30,9 @@
     "allStations": "{{city}} (όλοι οι σταθμοί)",
     "stationCount_one": "{{count}} σταθμός",
     "stationCount_other": "{{count}} σταθμοί",
-    "locate": "Χρήση της τοποθεσίας μου"
+    "locate": "Χρήση της τοποθεσίας μου",
+    "favoriteAdd": "Προσθήκη στα αγαπημένα",
+    "favoriteRemove": "Αφαίρεση από τα αγαπημένα"
   },
   "stay": {
     "label": "Είδος στάσης",
@@ -63,7 +65,9 @@
   },
   "suggest": {
     "city": "Πόλη",
-    "station": "Σταθμός"
+    "station": "Σταθμός",
+    "favorite": "Αγαπημένο",
+    "recent": "Πρόσφατο"
   },
   "status": {
     "searching": "Αναζήτηση {{from}} → {{to}}…",

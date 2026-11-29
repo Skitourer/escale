@@ -34,7 +34,9 @@
     "stationCount_few": "{{count}} محطات",
     "stationCount_many": "{{count}} محطة",
     "stationCount_other": "{{count}} محطة",
-    "locate": "استخدام موقعي"
+    "locate": "استخدام موقعي",
+    "favoriteAdd": "إضافة إلى المفضلة",
+    "favoriteRemove": "إزالة من المفضلة"
   },
   "stay": {
     "label": "نوع التوقف",
@@ -67,7 +69,9 @@
   },
   "suggest": {
     "city": "مدينة",
-    "station": "محطة"
+    "station": "محطة",
+    "favorite": "مفضلة",
+    "recent": "حديثة"
   },
   "status": {
     "searching": "جارٍ البحث {{from}} ← {{to}}…",
