@@ -209,6 +209,7 @@ export function createJourneyMap(
         .slice(0, -1)
         .forEach((leg) => {
           const marker = L.marker([leg.to.lat, leg.to.lon], {
+            title: leg.to.name,
             icon: L.divIcon({
               className: "",
               html: '<div class="map-xfer"></div>',
@@ -237,6 +238,8 @@ export function createJourneyMap(
           iconAnchor: [13, 13],
         }),
         zIndexOffset: 1000,
+        // Leaflet makes markers buttons: they need a name for screen readers.
+        title: place.name,
       })
         .bindTooltip(escapeHtml(place.name))
         .addTo(layer);

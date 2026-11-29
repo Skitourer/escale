@@ -969,9 +969,6 @@ function itineraryCard(segment, segmentIndex, itineraryIndex) {
   const isSelected = itineraryIndex === segment.selected;
   const card = document.createElement("div");
   card.className = "it" + (isSelected ? " sel" : "");
-  card.tabIndex = 0;
-  card.setAttribute("role", "button");
-  card.setAttribute("aria-pressed", String(isSelected));
   const chips = transitLegs(itinerary)
     .map(
       (leg) =>
@@ -983,10 +980,10 @@ function itineraryCard(segment, segmentIndex, itineraryIndex) {
     i18n,
   );
   card.innerHTML = `
-    <div class="it-top">
+    <button type="button" class="it-top" aria-pressed="${isSelected}">
       <span class="times">${timeHtml(itinerary.startTime, departureZone)} ${arrow()} ${timeHtml(itinerary.endTime, arrivalZone)}${extraDays > 0 ? `<sup>+${extraDays}</sup>` : ""}</span>
       <span class="meta">${escapeHtml(duration)} · ${i18n.html("results.transfers", { count: itinerary.transfers })}</span>
-    </div>
+    </button>
     ${stationsLine(segment, itinerary)}<div class="chips">${chips}</div>
     ${longWaitWarning(itinerary)}${moduleWarnings(itinerary)}`;
   const choose = () => {
@@ -996,15 +993,11 @@ function itineraryCard(segment, segmentIndex, itineraryIndex) {
     renderMap();
     searchFrom(segmentIndex + 1);
   };
+  // The times row is the button (keyboard, screen readers); a click anywhere on the card
+  // outside its own buttons and links chooses it too.
   card.addEventListener("click", (event) => {
-    if (!(event.target instanceof Element && event.target.closest(".legs")))
-      choose();
-  });
-  card.addEventListener("keydown", (event) => {
-    if ((event.key === "Enter" || event.key === " ") && event.target === card) {
-      event.preventDefault();
-      choose();
-    }
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target?.closest(".legs, .wait button, a")) choose();
   });
   const wait = longestWait(itinerary);
   if (wait?.overnight)
