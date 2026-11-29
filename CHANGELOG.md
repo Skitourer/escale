@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.12.0](https://github.com/Skitourer/escale/compare/v0.11.0...v0.12.0) (2026-11-29)
+
+
+### Features
+
+* a stopover can have several possible cities, the fastest kept ([#77](https://github.com/Skitourer/escale/issues/77)) ([799436f](https://github.com/Skitourer/escale/commit/799436f89273cbced4421a24690bd77760545dbf))
+* favourite and recent stations, offered in an empty field ([#75](https://github.com/Skitourer/escale/issues/75)) ([404cb94](https://github.com/Skitourer/escale/commit/404cb94f3a7871369b6865fc582af5292d40edcd))
+* prefer night trains and avoid operators, in the search options ([#76](https://github.com/Skitourer/escale/issues/76)) ([bfcf8b7](https://github.com/Skitourer/escale/commit/bfcf8b7131796131dd1bf3cc62cffe9379ac7f4a))
+* serve the fonts from the app instead of Google Fonts ([#72](https://github.com/Skitourer/escale/issues/72)) ([ae58f59](https://github.com/Skitourer/escale/commit/ae58f59c6a10e7420cd68c13220581d7dbe02c3d))
+
 ## [0.11.0](https://github.com/Skitourer/escale/compare/v0.10.0...v0.11.0) (2026-11-29)
 
 
