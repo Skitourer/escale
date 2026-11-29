@@ -7,6 +7,7 @@
 import { chromium, devices } from "@playwright/test";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { serveLeafletLocally } from "./offline-leaflet.js";
 
 const PORT = 4174;
 const language = process.argv[2] ?? "fr";
@@ -15,7 +16,6 @@ const output = (part) =>
   fileURLToPath(
     new URL(`../docs/screenshot-${language}-${part}.png`, import.meta.url),
   );
-const leafletDist = new URL("../node_modules/leaflet/dist/", import.meta.url);
 
 const munich = {
   name: "München Hbf",
@@ -180,15 +180,11 @@ try {
       const url = new URL(route.request().url());
       if (url.hostname === "api.transitous.org")
         return route.fulfill({ json: plan(url) });
-      if (url.hostname === "cdnjs.cloudflare.com") {
-        const name = url.pathname.split("/").pop()?.replace(".min.", ".") ?? "";
-        return route.fulfill({
-          path: fileURLToPath(new URL(name, leafletDist)),
-        });
-      }
       return route.abort();
     },
   );
+  // Registered last, so it takes precedence over the catch-all above.
+  await serveLeafletLocally(page, `http://localhost:${PORT}`);
   const journey = {
     v: 1,
     points: [montpellier, munich, warsaw].map(
