@@ -4,12 +4,14 @@
 
 [English](README.md)
 
-**Planifier un voyage en train à travers l'Europe, simplement, et s'arrêter où l'on veut.**
+**Planifier un voyage en train, simplement, et s'arrêter où l'on veut.**
 
-Escale cherche les trains entre deux villes européennes et laisse ajouter des étapes : une
+Escale cherche les trains entre deux villes et laisse ajouter des étapes : une
 nuit à Francfort, une pause de 4 h à Munich. Pour les voyageurs qui préfèrent le train à
 l'avion et trouvent difficile d'organiser un trajet à travers plusieurs pays. Simple par
-défaut, avec des options à activer quand le voyage le demande.
+défaut, avec des options à activer quand le voyage le demande. L'appli fonctionne partout où
+Transitous a des horaires, dans le monde entier ; la carte s'ouvre sur l'Europe, où la
+couverture est la meilleure pour l'instant.
 
 👉 **[Ouvrir l'appli](https://skitourer.github.io/escale/)**
 
@@ -19,8 +21,8 @@ défaut, avec des options à activer quand le voyage le demande.
 </p>
 
 Application web installable (PWA), sans serveur : elle interroge directement l'API ouverte
-[Transitous](https://transitous.org) (moteur MOTIS, données GTFS/NeTEx des opérateurs
-européens). Disponible en 15 langues : anglais, français, allemand, espagnol, italien,
+[Transitous](https://transitous.org) (moteur MOTIS, données ouvertes GTFS/NeTEx des
+opérateurs de transport). Disponible en 15 langues : anglais, français, allemand, espagnol, italien,
 polonais, néerlandais, portugais, roumain, tchèque, suédois, grec, ukrainien, arabe et
 chinois.
 
