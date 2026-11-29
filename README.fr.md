@@ -42,7 +42,8 @@ chinois.
 - Carte du parcours réel des trains, couleur par type de train, avec une couche
   facultative des voies ferrées (OpenRailwayMap).
 - Frise du voyage jour par jour.
-- Voyages enregistrés sur l'appareil et partage par lien.
+- Voyages enregistrés sur l'appareil, partagés par lien ou ajoutés à n'importe quel agenda
+  (fichier .ics : chaque train, nuit et pause).
 - Noms des gares du Japon, de Chine, de Corée et de Taïwan, et des trains japonais, dans
   la langue de l'appli avec l'original :
   « Ōji (王子) », « Express limité Azusa (特急あずさ) 5 » ; noms en cyrillique, grec,

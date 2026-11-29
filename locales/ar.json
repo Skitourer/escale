@@ -122,6 +122,7 @@
     "breakAt": "في <b>{{place}}</b> · {{duration}}",
     "save": "حفظ هذه الرحلة",
     "share": "نسخ الرابط",
+    "calendar": "إضافة إلى التقويم",
     "trains_zero": "<b>{{count}}</b> قطار",
     "trains_one": "<b>قطار</b> واحد",
     "trains_two": "<b>قطاران</b>",
@@ -175,6 +176,10 @@
     "semiExpress": "شبه إكسبريس",
     "express": "إكسبريس",
     "limitedExpress": "إكسبريس محدود"
+  },
+  "calendar": {
+    "nightAt": "ليلة في {{place}}",
+    "breakAt": "استراحة في {{place}}"
   },
   "coverage": {
     "open": "البلدان المشمولة",

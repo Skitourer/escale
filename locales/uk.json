@@ -116,6 +116,7 @@
     "breakAt": "у <b>{{place}}</b> · {{duration}}",
     "save": "Зберегти подорож",
     "share": "Копіювати посилання",
+    "calendar": "Додати до календаря",
     "trains_one": "<b>{{count}}</b> потяг",
     "trains_few": "<b>{{count}}</b> потяги",
     "trains_many": "<b>{{count}}</b> потягів",
@@ -165,6 +166,10 @@
     "semiExpress": "Напівекспрес",
     "express": "Експрес",
     "limitedExpress": "Обмежений експрес"
+  },
+  "calendar": {
+    "nightAt": "Ночівля: {{place}}",
+    "breakAt": "Перерва: {{place}}"
   },
   "coverage": {
     "open": "Охоплені країни",

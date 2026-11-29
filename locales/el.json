@@ -110,6 +110,7 @@
     "breakAt": "στο <b>{{place}}</b> · {{duration}}",
     "save": "Αποθήκευση ταξιδιού",
     "share": "Αντιγραφή συνδέσμου",
+    "calendar": "Προσθήκη στο ημερολόγιο",
     "trains_one": "<b>{{count}}</b> τρένο",
     "trains_other": "<b>{{count}}</b> τρένα",
     "nights_one": "<b>{{count}}</b> διανυκτέρευση σε στάση",
@@ -155,6 +156,10 @@
     "semiExpress": "Ημι-εξπρές",
     "express": "Εξπρές",
     "limitedExpress": "Περιορισμένο εξπρές"
+  },
+  "calendar": {
+    "nightAt": "Διανυκτέρευση: {{place}}",
+    "breakAt": "Διάλειμμα: {{place}}"
   },
   "coverage": {
     "open": "Χώρες με κάλυψη",

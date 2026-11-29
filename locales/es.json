@@ -113,6 +113,7 @@
     "breakAt": "en <b>{{place}}</b> · {{duration}}",
     "save": "Guardar este viaje",
     "share": "Copiar el enlace",
+    "calendar": "Añadir al calendario",
     "trains_one": "<b>{{count}}</b> tren",
     "trains_many": "<b>{{count}}</b> trenes",
     "trains_other": "<b>{{count}}</b> trenes",
@@ -160,6 +161,10 @@
     "semiExpress": "Semiexpreso",
     "express": "Expreso",
     "limitedExpress": "Expreso limitado"
+  },
+  "calendar": {
+    "nightAt": "Noche en {{place}}",
+    "breakAt": "Pausa en {{place}}"
   },
   "coverage": {
     "open": "Países cubiertos",

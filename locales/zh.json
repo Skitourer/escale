@@ -107,6 +107,7 @@
     "breakAt": "在 <b>{{place}}</b> · {{duration}}",
     "save": "保存此行程",
     "share": "复制链接",
+    "calendar": "添加到日历",
     "trains_other": "<b>{{count}}</b> 趟火车",
     "nights_other": "中途过夜 <b>{{count}}</b> 晚"
   },
@@ -150,6 +151,10 @@
     "semiExpress": "准急",
     "express": "急行",
     "limitedExpress": "特急"
+  },
+  "calendar": {
+    "nightAt": "在 {{place}} 过夜",
+    "breakAt": "在 {{place}} 停留"
   },
   "coverage": {
     "open": "覆盖的国家",
