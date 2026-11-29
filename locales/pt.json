@@ -74,6 +74,7 @@
     "serviceDown": "O serviço de horários não responde. Verifique a ligação à internet e tente novamente.",
     "badLink": "O link da viagem não pode ser lido.",
     "welcome": "Escolha as estações de partida e de chegada e inicie a pesquisa; depois toque em «Parar aqui» numa estação de transbordo para lá dormir ou passar algumas horas.",
+    "offlineSaved": "Sem ligação: comboios guardados em {{date}}. Verifique-os de novo quando tiver ligação.",
     "locating": "A procurar a sua localização…",
     "findingStation": "A procurar a estação mais próxima…",
     "locationDenied": "A sua localização não está disponível: permita o acesso à localização no navegador ou escreva uma estação.",

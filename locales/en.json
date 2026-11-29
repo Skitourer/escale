@@ -73,6 +73,7 @@
     "serviceDown": "The timetable service is not responding. Check your connection and try again.",
     "badLink": "This journey link cannot be read.",
     "welcome": "Choose your departure and arrival stations and start the search, then tap “Stop here” on a transfer station to spend the night or a few hours there.",
+    "offlineSaved": "Offline: trains saved on {{date}}. Check them again once connected.",
     "locating": "Looking for your location…",
     "findingStation": "Looking for the nearest station…",
     "locationDenied": "Your location is not available: allow location access in the browser, or type a station.",

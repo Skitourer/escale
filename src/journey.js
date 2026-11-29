@@ -17,6 +17,8 @@ import { isModuleId, normaliseModules } from "./modules.js";
  * @property {(string | null)[]} [sel]
  * @property {string} [name]
  * @property {number} [saved]
+ * @property {import("./types.js").Itinerary[]} [trips] The chosen train of each
+ *   segment, kept with saved journeys (never in share links) to show them offline.
  */
 
 const FORMAT_VERSION = 1;
@@ -28,6 +30,10 @@ const MAX_TRANSFER_MINUTES = 120;
 const MAX_TRANSFERS = 10;
 const MINUTES_PER_DAY = 1440;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
+/** Generous caps for a saved itinerary, far above real ones. */
+const MAX_LEGS = 30;
+const MAX_STOPS_PER_LEG = 300;
+const MAX_GEOMETRY_LENGTH = 200_000;
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 /** Error raised when a journey has an unexpected shape. */
@@ -182,6 +188,156 @@ function parseOptions(value) {
   return parsed;
 }
 
+/** @param {unknown} value */
+const isDateTime = (value) =>
+  typeof value === "string" &&
+  value.length <= 40 &&
+  Number.isFinite(Date.parse(value));
+
+/**
+ * @param {unknown} value
+ * @returns {import("./types.js").StopPoint}
+ */
+function parseStop(value) {
+  check(isRecord(value), "stop is not an object");
+  const stop = /** @type {Record<string, unknown>} */ (value);
+  check(isText(stop.name), "stop without name");
+  check(
+    isNumberBetween(stop.lat, -90, 90) && isNumberBetween(stop.lon, -180, 180),
+    "stop without coordinates",
+  );
+  /** @type {import("./types.js").StopPoint} */
+  const parsed = {
+    name: /** @type {string} */ (stop.name),
+    lat: /** @type {number} */ (stop.lat),
+    lon: /** @type {number} */ (stop.lon),
+  };
+  if (stop.stopId !== undefined) {
+    check(isText(stop.stopId), "invalid stop id");
+    parsed.stopId = /** @type {string} */ (stop.stopId);
+  }
+  if (stop.tz !== undefined) {
+    check(
+      isText(stop.tz) && isTimeZone(/** @type {string} */ (stop.tz)),
+      "unknown time zone",
+    );
+    parsed.tz = /** @type {string} */ (stop.tz);
+  }
+  for (const key of /** @type {const} */ (["arrival", "departure"])) {
+    if (stop[key] === undefined) continue;
+    check(isDateTime(stop[key]), "invalid stop time");
+    parsed[key] = /** @type {string} */ (stop[key]);
+  }
+  return parsed;
+}
+
+/** Optional texts of a leg, copied when valid. */
+const LEG_TEXTS = /** @type {const} */ ([
+  "displayName",
+  "routeShortName",
+  "tripShortName",
+  "tripId",
+  "agencyName",
+  "reservation",
+]);
+
+/**
+ * @param {unknown} value
+ * @returns {import("./types.js").Leg}
+ */
+function parseLeg(value) {
+  check(isRecord(value), "leg is not an object");
+  const leg = /** @type {Record<string, unknown>} */ (value);
+  check(isText(leg.mode), "leg without mode");
+  check(
+    isDateTime(leg.startTime) && isDateTime(leg.endTime),
+    "leg without times",
+  );
+  /** @type {import("./types.js").Leg} */
+  const parsed = {
+    mode: /** @type {string} */ (leg.mode),
+    startTime: /** @type {string} */ (leg.startTime),
+    endTime: /** @type {string} */ (leg.endTime),
+    duration: isNumberBetween(leg.duration, 0, 1e7)
+      ? /** @type {number} */ (leg.duration)
+      : 0,
+    from: parseStop(leg.from),
+    to: parseStop(leg.to),
+  };
+  for (const key of LEG_TEXTS) {
+    if (leg[key] === undefined) continue;
+    check(isText(leg[key]), `invalid ${key}`);
+    parsed[key] = /** @type {string} */ (leg[key]);
+  }
+  for (const key of /** @type {const} */ (["realTime", "bikesAllowed"])) {
+    if (leg[key] === undefined) continue;
+    check(typeof leg[key] === "boolean", `invalid ${key}`);
+    parsed[key] = /** @type {boolean} */ (leg[key]);
+  }
+  if (leg.wheelchairAccessible !== undefined) {
+    check(
+      leg.wheelchairAccessible === "ACCESSIBLE" ||
+        leg.wheelchairAccessible === "NOT_ACCESSIBLE",
+      "invalid accessibility",
+    );
+    parsed.wheelchairAccessible = leg.wheelchairAccessible;
+  }
+  if (leg.intermediateStops !== undefined) {
+    check(
+      Array.isArray(leg.intermediateStops) &&
+        leg.intermediateStops.length <= MAX_STOPS_PER_LEG,
+      "invalid intermediate stops",
+    );
+    parsed.intermediateStops = leg.intermediateStops.map(parseStop);
+  }
+  if (leg.legGeometry !== undefined) {
+    check(isRecord(leg.legGeometry), "invalid geometry");
+    const geometry = /** @type {Record<string, unknown>} */ (leg.legGeometry);
+    check(
+      typeof geometry.points === "string" &&
+        geometry.points.length <= MAX_GEOMETRY_LENGTH &&
+        (geometry.precision === undefined ||
+          (Number.isInteger(geometry.precision) &&
+            isNumberBetween(geometry.precision, 1, 10))),
+      "invalid geometry",
+    );
+    parsed.legGeometry = {
+      points: geometry.points,
+      ...(geometry.precision !== undefined
+        ? { precision: /** @type {number} */ (geometry.precision) }
+        : {}),
+    };
+  }
+  return parsed;
+}
+
+/**
+ * @param {unknown} value
+ * @returns {import("./types.js").Itinerary}
+ */
+function parseItinerary(value) {
+  check(isRecord(value), "itinerary is not an object");
+  const itinerary = /** @type {Record<string, unknown>} */ (value);
+  check(
+    isDateTime(itinerary.startTime) && isDateTime(itinerary.endTime),
+    "itinerary without times",
+  );
+  check(
+    Array.isArray(itinerary.legs) &&
+      itinerary.legs.length > 0 &&
+      itinerary.legs.length <= MAX_LEGS,
+    "invalid legs",
+  );
+  return {
+    startTime: /** @type {string} */ (itinerary.startTime),
+    endTime: /** @type {string} */ (itinerary.endTime),
+    transfers: isNumberBetween(itinerary.transfers, 0, MAX_LEGS)
+      ? /** @type {number} */ (itinerary.transfers)
+      : 0,
+    legs: itinerary.legs.map(parseLeg),
+  };
+}
+
 /**
  * Returns a clean copy of a journey, or throws InvalidJourneyError.
  * @param {unknown} value
@@ -230,6 +386,14 @@ export function parseJourney(value) {
       "invalid save date",
     );
     parsed.saved = /** @type {number} */ (journey.saved);
+  }
+  if (journey.trips !== undefined) {
+    check(
+      Array.isArray(journey.trips) &&
+        journey.trips.length === journey.points.length - 1,
+      "invalid trips",
+    );
+    parsed.trips = journey.trips.map(parseItinerary);
   }
   return parsed;
 }

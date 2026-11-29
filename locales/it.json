@@ -74,6 +74,7 @@
     "serviceDown": "Il servizio orari non risponde. Controlla la connessione e riprova.",
     "badLink": "Il link del viaggio non è leggibile.",
     "welcome": "Scegli le stazioni di partenza e di arrivo e avvia la ricerca, poi tocca «Tappa qui» su una stazione di cambio per dormirci o passarci qualche ora.",
+    "offlineSaved": "Offline: treni salvati il {{date}}. Ricontrollali appena sei connesso.",
     "locating": "Ricerca della tua posizione…",
     "findingStation": "Ricerca della stazione più vicina…",
     "locationDenied": "La tua posizione non è disponibile: consenti l'accesso alla posizione nel browser oppure digita una stazione.",

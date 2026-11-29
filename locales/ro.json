@@ -74,6 +74,7 @@
     "serviceDown": "Serviciul de mersul trenurilor nu răspunde. Verifică conexiunea și încearcă din nou.",
     "badLink": "Linkul călătoriei nu poate fi citit.",
     "welcome": "Alege gările de plecare și de sosire și pornește căutarea, apoi atinge „Oprire aici” la o gară de schimbare ca să înnoptezi sau să petreci câteva ore acolo.",
+    "offlineSaved": "Offline: trenuri salvate la {{date}}. Verifică-le din nou când ai conexiune.",
     "locating": "Se caută locația ta…",
     "findingStation": "Se caută cea mai apropiată gară…",
     "locationDenied": "Locația ta nu este disponibilă: permite accesul la locație în browser sau scrie o gară.",

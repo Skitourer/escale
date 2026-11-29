@@ -41,8 +41,8 @@ Chinese.
 - Map of the actual train routes, coloured by train type, with an optional layer of
   railway lines (OpenRailwayMap).
 - Day-by-day journey timeline.
-- Journeys saved on the device, shared by link, or added to any calendar (.ics file:
-  each train, night and break).
+- Journeys saved on the device with their trains, readable offline; shared by link, or
+  added to any calendar (.ics file: each train, night and break).
 - Station names of Japan, China, Korea and Taiwan, and Japanese train names, shown in
   the app's language with the original:
   "Ōji (王子)", "Limited Express Azusa (特急あずさ) 5"; Cyrillic, Greek, Georgian and

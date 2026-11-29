@@ -856,6 +856,8 @@ async function searchFrom(start) {
         error: describeError(error),
       };
       renderResults();
+      // Saved trains are better than nothing when timetables are out of reach.
+      if (showOfflineCopy()) return;
       setStatus("status.serviceDown", {}, true);
       return;
     }
@@ -863,6 +865,46 @@ async function searchFrom(start) {
     renderMap();
   }
   if (run === searchRun) setStatus(null);
+}
+
+/**
+ * Trains saved with the journey last opened, shown when timetables cannot be fetched
+ * (offline, service down), as long as the journey is unchanged.
+ * @type {{ trips: Itinerary[], saved: number, key: string } | null}
+ */
+let offlineCopy = null;
+
+/** What the saved trains depend on: places, stays and date. */
+const journeyKey = () =>
+  JSON.stringify([
+    places.map((place) => place?.id ?? null),
+    stays,
+    inputById("date").value,
+  ]);
+
+/**
+ * Shows the saved trains instead of a search, with the date they were saved.
+ * @returns {boolean} Whether they could be shown (the journey still matches them).
+ */
+function showOfflineCopy() {
+  if (!offlineCopy || offlineCopy.key !== journeyKey()) return false;
+  searchRun++;
+  segments = offlineCopy.trips.map((trip, index) => ({
+    from: /** @type {Place} */ (places[index]),
+    to: /** @type {Place} */ (places[index + 1]),
+    departureMs: departureFor(index) ?? Date.parse(trip.startTime),
+    itineraries: [trip],
+    selected: 0,
+    loading: false,
+  }));
+  renderAll();
+  setStatus("status.offlineSaved", {
+    date: new Intl.DateTimeFormat(i18n.language, {
+      dateStyle: "medium",
+      timeStyle: "short",
+    }).format(new Date(offlineCopy.saved)),
+  });
+  return true;
 }
 
 /* ---------- Results ---------- */
@@ -1343,6 +1385,17 @@ function restore(journey, searchNow) {
   }
   segments = [];
   renderAll();
+  offlineCopy = journey.trips
+    ? {
+        trips: journey.trips,
+        saved: journey.saved ?? Date.now(),
+        key: journeyKey(),
+      }
+    : null;
+  if (offlineCopy && !navigator.onLine) {
+    showOfflineCopy();
+    return;
+  }
   if (searchNow && places.every(Boolean)) searchFrom(0);
 }
 
@@ -1378,6 +1431,15 @@ function saveJourney() {
     .map((place) => place.name.split(/[ ,(]/)[0])
     .join(" → ");
   journey.saved = Date.now();
+  // The chosen trains travel with the journey, to show it without a connection.
+  const complete =
+    segments.length === places.length - 1 &&
+    segments.every((segment) => segment?.itineraries?.length);
+  if (complete)
+    journey.trips = segments.map(
+      (segment) =>
+        /** @type {Itinerary[]} */ (segment.itineraries)[segment.selected],
+    );
   const others = readSavedJourneys().filter(
     (saved) => saved.name !== journey.name || saved.date !== journey.date,
   );

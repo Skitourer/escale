@@ -120,3 +120,66 @@ describe("parseJourney", () => {
     expect(() => parseJourney([valid])).toThrow(InvalidJourneyError);
   });
 });
+
+describe("parseJourney with saved trains", () => {
+  /** @param {string} name @param {number} lat */
+  const stop = (name, lat) => ({ name, lat, lon: 5, tz: "Europe/Paris" });
+  /** @param {string} from @param {string} to */
+  const trip = (from, to) => ({
+    startTime: "2026-12-08T07:00:00Z",
+    endTime: "2026-12-08T09:00:00Z",
+    transfers: 0,
+    legs: [
+      {
+        mode: "HIGHSPEED_RAIL",
+        startTime: "2026-12-08T07:00:00Z",
+        endTime: "2026-12-08T09:00:00Z",
+        duration: 7200,
+        displayName: "TGV 6204",
+        agencyName: "SNCF",
+        from: stop(from, 45),
+        to: stop(to, 46),
+        intermediateStops: [stop("Gamma", 45.5)],
+        legGeometry: { points: "_p~iF~ps|U", precision: 5 },
+        wheelchairAccessible: "ACCESSIBLE",
+      },
+    ],
+  });
+  const withTrips = {
+    ...valid,
+    trips: [trip("Alpha", "Beta"), trip("Beta", "Omega")],
+  };
+
+  it("keeps one train per segment, field by field", () => {
+    const parsed = parseJourney({
+      ...withTrips,
+      trips: [
+        { ...trip("Alpha", "Beta"), extra: "dropped" },
+        trip("Beta", "Omega"),
+      ],
+    });
+    expect(parsed.trips).toHaveLength(2);
+    expect(parsed.trips?.[0].legs[0]).toMatchObject({
+      displayName: "TGV 6204",
+      from: { name: "Alpha" },
+      legGeometry: { points: "_p~iF~ps|U", precision: 5 },
+    });
+    expect(parsed.trips?.[0]).not.toHaveProperty("extra");
+  });
+
+  it("rejects trains that do not fit the journey or are malformed", () => {
+    expect(() => parseJourney({ ...valid, trips: [trip("A", "B")] })).toThrow(
+      InvalidJourneyError,
+    );
+    const broken = trip("Alpha", "Beta");
+    broken.legs[0].startTime = "not a date";
+    expect(() =>
+      parseJourney({ ...withTrips, trips: [broken, trip("Beta", "Omega")] }),
+    ).toThrow(InvalidJourneyError);
+    const badStop = trip("Alpha", "Beta");
+    badStop.legs[0].from = { name: "", lat: 0, lon: 0, tz: "Europe/Paris" };
+    expect(() =>
+      parseJourney({ ...withTrips, trips: [badStop, trip("Beta", "Omega")] }),
+    ).toThrow(InvalidJourneyError);
+  });
+});
