@@ -12,7 +12,11 @@
   "map": {
     "label": "Reiskaart",
     "transfer": "Overstap",
-    "nightHere": "Hier overnachten"
+    "nightHere": "Hier overnachten",
+    "pickTitle": "Dichtstbijzijnde station bij dit punt",
+    "departHere": "Hier vertrekken",
+    "arriveHere": "Hier aankomen",
+    "stopHere": "Hier een nacht stoppen"
   },
   "route": {
     "label": "Reis",
@@ -60,8 +64,9 @@
     "badLink": "Deze reislink is onleesbaar.",
     "welcome": "Kies je vertrek- en aankomststation en start de zoekopdracht. Tik dan op ‘Hier stoppen’ bij een overstapstation om daar te overnachten of een paar uur door te brengen.",
     "locating": "Je locatie wordt gezocht…",
+    "findingStation": "Dichtstbijzijnde station wordt gezocht…",
     "locationDenied": "Je locatie is niet beschikbaar: sta locatietoegang toe in de browser of typ een station.",
-    "noStationNearby": "Geen treinstation binnen ongeveer 5 km van je locatie."
+    "noStationNearby": "Geen treinstation binnen ongeveer 5 km."
   },
   "errors": {
     "geocode": "Stations zoeken niet beschikbaar ({{status}})",

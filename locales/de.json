@@ -12,7 +12,11 @@
   "map": {
     "label": "Reisekarte",
     "transfer": "Umstieg",
-    "nightHere": "Hier übernachten"
+    "nightHere": "Hier übernachten",
+    "pickTitle": "Nächster Bahnhof zu diesem Punkt",
+    "departHere": "Von hier abfahren",
+    "arriveHere": "Hier ankommen",
+    "stopHere": "Hier eine Nacht Halt machen"
   },
   "route": {
     "label": "Reise",
@@ -60,8 +64,9 @@
     "badLink": "Dieser Reiselink ist nicht lesbar.",
     "welcome": "Wählen Sie Abfahrts- und Ankunftsbahnhof und starten Sie die Suche. Tippen Sie dann bei einem Umsteigebahnhof auf „Hier halten“, um dort zu übernachten oder einige Stunden zu verbringen.",
     "locating": "Ihr Standort wird ermittelt…",
+    "findingStation": "Nächster Bahnhof wird gesucht…",
     "locationDenied": "Ihr Standort ist nicht verfügbar: Erlauben Sie den Standortzugriff im Browser oder geben Sie einen Bahnhof ein.",
-    "noStationNearby": "Kein Bahnhof im Umkreis von etwa 5 km um Ihren Standort."
+    "noStationNearby": "Kein Bahnhof im Umkreis von etwa 5 km."
   },
   "errors": {
     "geocode": "Bahnhofssuche nicht verfügbar ({{status}})",

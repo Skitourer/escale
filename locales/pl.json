@@ -12,7 +12,11 @@
   "map": {
     "label": "Mapa podróży",
     "transfer": "Przesiadka",
-    "nightHere": "Zanocuj tutaj"
+    "nightHere": "Zanocuj tutaj",
+    "pickTitle": "Najbliższa stacja od tego punktu",
+    "departHere": "Wyjazd stąd",
+    "arriveHere": "Przyjazd tutaj",
+    "stopHere": "Nocny postój tutaj"
   },
   "route": {
     "label": "Podróż",
@@ -62,8 +66,9 @@
     "badLink": "Nie można odczytać linku do podróży.",
     "welcome": "Wybierz stację początkową i docelową, uruchom wyszukiwanie, a potem dotknij „Postój tutaj” przy stacji przesiadkowej, aby tam przenocować lub spędzić kilka godzin.",
     "locating": "Ustalanie Twojej lokalizacji…",
+    "findingStation": "Szukanie najbliższej stacji…",
     "locationDenied": "Twoja lokalizacja jest niedostępna: zezwól przeglądarce na dostęp do lokalizacji albo wpisz stację.",
-    "noStationNearby": "Brak stacji kolejowej w promieniu około 5 km od Twojej lokalizacji."
+    "noStationNearby": "Brak stacji kolejowej w promieniu około 5 km."
   },
   "errors": {
     "geocode": "Wyszukiwanie stacji niedostępne ({{status}})",

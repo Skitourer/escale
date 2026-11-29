@@ -177,3 +177,33 @@ test("a refused location gives a clear message", async ({ page }) => {
     "Votre position n'est pas disponible",
   );
 });
+
+test("a point picked on the map gives its nearest station", async ({
+  page,
+}) => {
+  /** @type {string[]} */
+  const mapSearches = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/map/stops")) mapSearches.push(request.url());
+  });
+  await page.goto("/");
+  const map = page.locator("#map");
+
+  await map.click({ position: { x: 120, y: 120 } });
+  // Nothing is asked before a choice: a stray tap costs no request.
+  await expect(
+    page.getByRole("button", { name: "Partir d'ici" }),
+  ).toBeVisible();
+  expect(mapSearches).toEqual([]);
+  await page.getByRole("button", { name: "Partir d'ici" }).click();
+  await expect(page.getByLabel("Gare de départ")).toHaveValue(
+    "Testville North",
+  );
+  // The closed popup fades out before the map can be tapped again.
+  await expect(page.locator(".map-pick")).toHaveCount(0);
+
+  await map.click({ position: { x: 160, y: 140 } });
+  await page.getByRole("button", { name: "Faire étape ici une nuit" }).click();
+  await expect(page.getByLabel("Ville étape")).toHaveValue("Testville North");
+  expect(mapSearches).toHaveLength(2);
+});

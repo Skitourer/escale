@@ -12,7 +12,11 @@
   "map": {
     "label": "Carte du voyage",
     "transfer": "Correspondance",
-    "nightHere": "Passer la nuit ici"
+    "nightHere": "Passer la nuit ici",
+    "pickTitle": "Gare la plus proche de ce point",
+    "departHere": "Partir d'ici",
+    "arriveHere": "Arriver ici",
+    "stopHere": "Faire étape ici une nuit"
   },
   "route": {
     "label": "Voyage",
@@ -61,8 +65,9 @@
     "badLink": "Le lien de voyage est illisible.",
     "welcome": "Choisissez vos gares de départ et d'arrivée et lancez la recherche, puis touchez « Étape ici » sur une gare de correspondance pour y dormir ou y passer quelques heures.",
     "locating": "Recherche de votre position…",
+    "findingStation": "Recherche de la gare la plus proche…",
     "locationDenied": "Votre position n'est pas disponible : autorisez la localisation dans le navigateur, ou tapez une gare.",
-    "noStationNearby": "Aucune gare à moins de 5 km environ de votre position."
+    "noStationNearby": "Aucune gare à moins de 5 km environ."
   },
   "errors": {
     "geocode": "Recherche de gare indisponible ({{status}})",
