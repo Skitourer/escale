@@ -86,6 +86,7 @@
   },
   "results": {
     "segment": "Teilstrecke {{number}}",
+    "tickets": "Tickets bei {{operator}}",
     "from": "{{day}} ab {{time}}",
     "loading": "Züge werden gesucht…",
     "longWait": "{{duration}} Wartezeit in {{station}}",

@@ -87,6 +87,7 @@
   },
   "results": {
     "segment": "Tronçon {{number}}",
+    "tickets": "Billets chez {{operator}}",
     "from": "{{day}} dès {{time}}",
     "loading": "Recherche des trains…",
     "transfers_one": "{{count}} corresp.",

@@ -85,6 +85,7 @@
   },
   "results": {
     "segment": "第 {{number}} 段",
+    "tickets": "在 {{operator}} 购票",
     "from": "{{day}} {{time}} 起",
     "loading": "正在搜索火车…",
     "longWait": "在 {{station}} 需等待 {{duration}}",

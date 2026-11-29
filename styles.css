@@ -941,3 +941,8 @@ footer a {
   color: var(--muted);
   font-size: 12px;
 }
+/* The operator's name links to its ticket office: discreet, like the rest of the line. */
+a.tickets {
+  color: inherit;
+  text-decoration: underline dotted;
+}

@@ -167,6 +167,20 @@ describe("parseJourney with saved trains", () => {
     expect(parsed.trips?.[0]).not.toHaveProperty("extra");
   });
 
+  it("keeps https ticket links only", () => {
+    const linked = trip("Alpha", "Beta");
+    Object.assign(linked.legs[0], {
+      agencyUrl: "https://www.sncf.com/",
+      agencyFareUrl: "javascript:alert(1)",
+    });
+    const [first] = /** @type {import("../../src/types.js").Itinerary[]} */ (
+      parseJourney({ ...withTrips, trips: [linked, trip("Beta", "Omega")] })
+        .trips
+    );
+    expect(first.legs[0].agencyUrl).toBe("https://www.sncf.com/");
+    expect(first.legs[0]).not.toHaveProperty("agencyFareUrl");
+  });
+
   it("rejects trains that do not fit the journey or are malformed", () => {
     expect(() => parseJourney({ ...valid, trips: [trip("A", "B")] })).toThrow(
       InvalidJourneyError,

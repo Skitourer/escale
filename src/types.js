@@ -55,6 +55,8 @@
  * @property {string} [tripShortName]
  * @property {string} [tripId]
  * @property {string} [agencyName]
+ * @property {string} [agencyUrl] Operator's website.
+ * @property {string} [agencyFareUrl] Operator's fare or ticket page, when the feed has one.
  * @property {string} [reservation]
  * @property {boolean} [realTime]
  * @property {StopPoint[]} [intermediateStops]

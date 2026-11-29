@@ -34,6 +34,7 @@ import {
 import { createCoverageMap, createJourneyMap } from "./map.js";
 import { calendarEvents, toIcs } from "./calendar.js";
 import { countryNames } from "./coverage.js";
+import { ticketUrl } from "./tickets.js";
 import { indexByNative, nameCountry, translatedName } from "./station-names.js";
 import { japaneseTrainName } from "./japanese.js";
 import { latinName, transliteratedName } from "./transliterate.js";
@@ -907,6 +908,19 @@ function showOfflineCopy() {
   return true;
 }
 
+/**
+ * The operator's name, linked to where its tickets are sold when known.
+ * @param {Leg} leg
+ * @param {string} operator
+ */
+function operatorHtml(leg, operator) {
+  const name = `<bdi>${escapeHtml(operator)}</bdi>`;
+  const url = ticketUrl(leg);
+  if (!url) return name;
+  const title = escapeHtml(i18n.t("results.tickets", { operator }));
+  return `<a class="tickets" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="${title}">${name} ↗</a>`;
+}
+
 /* ---------- Results ---------- */
 
 /**
@@ -1116,7 +1130,7 @@ function legList(itinerary, segmentIndex) {
     item.className = "leg";
     const details = [
       `<bdi>${escapeHtml(legLabel(leg, i18n))}</bdi>`,
-      leg.agencyName ? `<bdi>${escapeHtml(leg.agencyName)}</bdi>` : "",
+      leg.agencyName ? operatorHtml(leg, leg.agencyName) : "",
       leg.reservation === "COMPULSORY"
         ? escapeHtml(i18n.t("results.reservationRequired"))
         : "",

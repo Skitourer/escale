@@ -88,6 +88,7 @@
   },
   "results": {
     "segment": "Відрізок {{number}}",
+    "tickets": "Квитки: {{operator}}",
     "from": "{{day}} з {{time}}",
     "loading": "Пошук потягів…",
     "longWait": "Очікування {{duration}} у {{station}}",

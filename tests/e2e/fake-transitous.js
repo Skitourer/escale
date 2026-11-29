@@ -34,6 +34,7 @@ function itinerary(departureMs, fromId, toId, variant) {
     {
       mode: "HIGHSPEED_RAIL",
       displayName: `Fast ${100 + variant}`,
+      agencyName: "SNCF VOYAGEURS",
       tripId: `fast-${fromId}-${start}`,
       startTime: new Date(start).toISOString(),
       endTime: new Date(start + 3 * HOUR).toISOString(),

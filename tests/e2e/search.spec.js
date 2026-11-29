@@ -331,3 +331,16 @@ test("a saved journey shows its trains when timetables are out of reach", async 
   await expect(page.locator(".seg .it").first()).toContainText("Fast");
   await expect(page.locator("#frise")).toBeVisible();
 });
+
+test("the operator's name links to its ticket office", async ({ page }) => {
+  await page.goto("/");
+  await chooseJourney(page);
+  await page.getByRole("button", { name: "Chercher les trains" }).click();
+  const link = page
+    .locator(".seg .it.sel")
+    .first()
+    .getByRole("link", { name: /SNCF VOYAGEURS/ });
+  await expect(link).toHaveAttribute("href", "https://www.sncf-connect.com/");
+  await expect(link).toHaveAttribute("target", "_blank");
+  await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+});

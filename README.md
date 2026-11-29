@@ -38,6 +38,7 @@ Chinese.
   break, or just passing through.
 - Search chained segment by segment: choosing another train re-plans the rest.
 - Warning on long waits at a station (over 90 minutes).
+- Each operator's name links to where its tickets are sold.
 - Map of the actual train routes, coloured by train type, with an optional layer of
   railway lines (OpenRailwayMap).
 - Day-by-day journey timeline.
@@ -109,7 +110,6 @@ Without installing anything: `python3 -m http.server 8000`.
 ## Ideas
 
 - Several options per stopover (e.g. "night in Munich or Berlin, whichever is faster").
-- Direct links to each operator's ticket office.
 - Favourite stations and preferences (night trains, couchettes).
 
 ## Licence
