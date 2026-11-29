@@ -94,6 +94,7 @@
     "from": "{{day}} ابتداءً من {{time}}",
     "loading": "جارٍ البحث عن القطارات…",
     "longWait": "انتظار {{duration}} في {{station}}",
+    "nightWait": "ليلة على الرصيف في {{station}} (انتظار {{duration}})",
     "stopoverHere": "توقف هنا",
     "stopover": "توقف",
     "addStopoverTitle": "إضافة {{name}} كمحطة توقف",

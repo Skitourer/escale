@@ -344,3 +344,24 @@ test("the operator's name links to its ticket office", async ({ page }) => {
   await expect(link).toHaveAttribute("target", "_blank");
   await expect(link).toHaveAttribute("rel", "noopener noreferrer");
 });
+
+test("a night on the platform suggests a night in town instead", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByLabel("Gare de départ").fill("Nightville");
+  await page
+    .getByRole("listbox")
+    .getByRole("option", { name: /Nightville/ })
+    .click();
+  await page.getByLabel("Gare d'arrivée").fill("Omega");
+  await page
+    .getByRole("listbox")
+    .getByRole("option", { name: /Omega Terminus/ })
+    .click();
+  await page.getByRole("button", { name: "Chercher les trains" }).click();
+  const wait = page.locator(".seg .it .wait").first();
+  await expect(wait).toContainText("Nuit sur le quai à Gamma Junction");
+  await wait.getByRole("button", { name: "Passer la nuit ici" }).click();
+  await expect(page.getByLabel("Ville étape")).toHaveValue("Gamma Junction");
+});

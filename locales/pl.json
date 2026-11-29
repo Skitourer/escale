@@ -92,6 +92,7 @@
     "from": "{{day}} od {{time}}",
     "loading": "Wyszukiwanie pociągów…",
     "longWait": "{{duration}} oczekiwania w {{station}}",
+    "nightWait": "Noc na peronie w {{station}} ({{duration}} oczekiwania)",
     "stopoverHere": "Postój tutaj",
     "stopover": "Postój",
     "addStopoverTitle": "Dodaj {{name}} jako postój",

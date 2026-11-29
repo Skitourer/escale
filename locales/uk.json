@@ -92,6 +92,7 @@
     "from": "{{day}} з {{time}}",
     "loading": "Пошук потягів…",
     "longWait": "Очікування {{duration}} у {{station}}",
+    "nightWait": "Ніч на пероні у {{station}} ({{duration}} очікування)",
     "stopoverHere": "Зупинка тут",
     "stopover": "Зупинка",
     "addStopoverTitle": "Додати {{name}} як зупинку",

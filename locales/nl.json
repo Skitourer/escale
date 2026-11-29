@@ -90,6 +90,7 @@
     "from": "{{day}} vanaf {{time}}",
     "loading": "Treinen zoeken…",
     "longWait": "{{duration}} wachten in {{station}}",
+    "nightWait": "Nacht op het perron in {{station}} ({{duration}} wachten)",
     "stopoverHere": "Hier stoppen",
     "stopover": "Stop",
     "addStopoverTitle": "{{name}} als tussenstop toevoegen",

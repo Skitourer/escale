@@ -92,6 +92,7 @@
     "from": "{{day}} od {{time}}",
     "loading": "Hledám vlaky…",
     "longWait": "Čekání {{duration}} v {{station}}",
+    "nightWait": "Noc na nástupišti v {{station}} ({{duration}} čekání)",
     "stopoverHere": "Zastavit zde",
     "stopover": "Zastávka",
     "addStopoverTitle": "Přidat {{name}} jako zastávku",

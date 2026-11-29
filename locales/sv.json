@@ -90,6 +90,7 @@
     "from": "{{day}} från {{time}}",
     "loading": "Söker tåg…",
     "longWait": "{{duration}} väntan i {{station}}",
+    "nightWait": "Natt på perrongen i {{station}} ({{duration}} väntan)",
     "stopoverHere": "Stanna här",
     "stopover": "Uppehåll",
     "addStopoverTitle": "Lägg till {{name}} som uppehåll",

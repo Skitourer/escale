@@ -91,6 +91,7 @@
     "from": "{{day}} de la {{time}}",
     "loading": "Se caută trenuri…",
     "longWait": "Așteptare de {{duration}} în {{station}}",
+    "nightWait": "Noapte pe peron în {{station}} ({{duration}} de așteptare)",
     "stopoverHere": "Oprire aici",
     "stopover": "Oprire",
     "addStopoverTitle": "Adaugă {{name}} ca oprire",

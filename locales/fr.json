@@ -94,6 +94,7 @@
     "transfers_many": "{{count}} corresp.",
     "transfers_other": "{{count}} corresp.",
     "longWait": "Attente de {{duration}} à {{station}}",
+    "nightWait": "Nuit sur le quai à {{station}} ({{duration}} d'attente)",
     "stopoverHere": "Étape ici",
     "stopover": "Étape",
     "addStopoverTitle": "Ajouter {{name}} comme étape",

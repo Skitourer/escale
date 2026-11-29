@@ -91,6 +91,7 @@
     "from": "{{day}} dalle {{time}}",
     "loading": "Ricerca dei treni…",
     "longWait": "Attesa di {{duration}} a {{station}}",
+    "nightWait": "Notte sul binario a {{station}} ({{duration}} di attesa)",
     "stopoverHere": "Tappa qui",
     "stopover": "Tappa",
     "addStopoverTitle": "Aggiungi {{name}} come tappa",
