@@ -100,6 +100,11 @@ Without installing anything: `python3 -m http.server 8000`.
   the data changed.
 - `npm run coverage` refreshes the covered countries from Transitous' feed definitions.
 
+## Stability
+
+Since version 1.0, share links, saved journeys and the preferences kept on the device
+keep working across updates; a change that would break them means a version 2.
+
 ## Limits
 
 - No prices or booking: no open source provides them.

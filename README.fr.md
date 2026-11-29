@@ -105,6 +105,12 @@ Sans rien installer : `python3 -m http.server 8000`.
 - `npm run coverage` met à jour les pays couverts à partir des définitions de sources de
   Transitous.
 
+## Stabilité
+
+Depuis la version 1.0, les liens de partage, les voyages enregistrés et les préférences
+gardées sur l'appareil continuent de fonctionner d'une mise à jour à l'autre ; un
+changement qui les casserait signifierait une version 2.
+
 ## Limites
 
 - Pas de prix ni de réservation : aucune source ouverte ne les fournit.
