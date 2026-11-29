@@ -16,7 +16,9 @@
     "pickTitle": "أقرب محطة إلى هذه النقطة",
     "departHere": "الانطلاق من هنا",
     "arriveHere": "الوصول إلى هنا",
-    "stopHere": "التوقف هنا ليلة"
+    "stopHere": "التوقف هنا ليلة",
+    "railways": "السكك الحديدية",
+    "railwaysTitle": "إظهار خطوط السكك الحديدية أو إخفاؤها (OpenRailwayMap)"
   },
   "route": {
     "label": "الرحلة",
@@ -188,7 +190,7 @@
     "title": "حول Escale",
     "transitous": "يوجد Escale بفضل <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">Transitous</a>. يقوم Transitous بالعمل الأساسي: فهو يجمع الجداول الزمنية المفتوحة لمشغّلي النقل في أوروبا وخارجها، ويحسب كل رحلة باستخدام محرّك MOTIS. وما Escale إلا واجهة بسيطة لواجهته البرمجية.",
     "thanks": "شكر جزيل لمجتمع Transitous ولكل من ينشر بيانات نقل مفتوحة. للمساعدة، ساهم في البيانات أو ادعم المشروع على <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">transitous.org</a>.",
-    "map": "الخريطة © المساهمون في <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>، معروضة باستخدام <a href=\"https://leafletjs.com/\" target=\"_blank\" rel=\"noopener\">Leaflet</a>.",
+    "map": "الخريطة © المساهمون في <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>، معروضة باستخدام <a href=\"https://leafletjs.com/\" target=\"_blank\" rel=\"noopener\">Leaflet</a>. خطوط السكك الحديدية: <a href=\"https://www.openrailwaymap.org/\" target=\"_blank\" rel=\"noopener\">OpenRailwayMap</a>.",
     "code": "من إعداد <a href=\"https://github.com/Skitourer\" target=\"_blank\" rel=\"noopener\">Skitourer</a>. برنامج حر بترخيص MIT: <a href=\"https://github.com/Skitourer/escale\" target=\"_blank\" rel=\"noopener\">الشيفرة المصدرية</a>.",
     "translations": "كتب ذكاء اصطناعي الترجمات غير الفرنسية، وتحتاج إلى مراجعة من متحدثين أصليين: التصحيحات مرحّب بها.",
     "close": "إغلاق"

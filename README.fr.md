@@ -39,7 +39,8 @@ chinois.
   24 h, ou simple passage.
 - Recherche enchaînée tronçon par tronçon : choisir un autre train recalcule la suite.
 - Alerte sur les longues attentes en gare (plus de 90 min).
-- Carte du parcours réel des trains, couleur par type de train.
+- Carte du parcours réel des trains, couleur par type de train, avec une couche
+  facultative des voies ferrées (OpenRailwayMap).
 - Frise du voyage jour par jour.
 - Voyages enregistrés sur l'appareil et partage par lien.
 - Noms des gares et des trains japonais dans la langue de l'appli, avec l'original :
@@ -100,7 +101,8 @@ Sans rien installer : `python3 -m http.server 8000`.
 - Ni compte, ni pistage, ni statistiques ; les voyages enregistrés restent sur l'appareil.
 - Les recherches vont directement du navigateur à l'API Transitous ; la page charge aussi
   les tuiles de la carte depuis OpenStreetMap, Leaflet depuis cdnjs et les polices depuis
-  Google Fonts.
+  Google Fonts, et, quand la couche « Voies ferrées » est active, les tuiles ferroviaires
+  depuis OpenRailwayMap.
 - Votre position n'est lue que lorsque vous touchez la cible, envoyée une seule fois à
   Transitous sous la forme d'un carré d'environ 10 km pour trouver la gare la plus proche,
   et jamais conservée.

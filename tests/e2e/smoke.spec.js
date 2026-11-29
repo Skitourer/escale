@@ -65,3 +65,27 @@ test("the covered countries box shows the map and the list", async ({
     "Liste mise à jour le",
   );
 });
+
+test("the railway lines layer is off by default, toggles and is remembered", async ({
+  page,
+}) => {
+  /** @type {string[]} */
+  const railwayTiles = [];
+  page.on("request", (request) => {
+    if (request.url().includes("openrailwaymap"))
+      railwayTiles.push(request.url());
+  });
+  await page.goto("/");
+  const toggle = page.getByRole("button", { name: "Voies ferrées" });
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  expect(railwayTiles).toEqual([]);
+
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(() => railwayTiles.length).toBeGreaterThan(0);
+
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "Voies ferrées" }),
+  ).toHaveAttribute("aria-pressed", "true");
+});

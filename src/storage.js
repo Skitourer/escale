@@ -73,3 +73,24 @@ export function writeModulePreference(modules) {
     // Not saved: the modules still apply to this visit.
   }
 }
+
+const RAILWAYS_ITEM = "escale.railways";
+
+/** Whether the railway lines layer is shown on the map (off by default). */
+export function readRailwayPreference() {
+  try {
+    return localStorage.getItem(RAILWAYS_ITEM) === "shown";
+  } catch {
+    // Storage unavailable: the layer starts hidden.
+    return false;
+  }
+}
+
+/** @param {boolean} shown */
+export function writeRailwayPreference(shown) {
+  try {
+    localStorage.setItem(RAILWAYS_ITEM, shown ? "shown" : "hidden");
+  } catch {
+    // Not saved: the choice still applies to this visit.
+  }
+}

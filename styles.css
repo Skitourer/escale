@@ -817,9 +817,25 @@ footer a {
 .leaflet-container {
   font-family: var(--f-body);
 }
-.dark-tiles .leaflet-tile-pane {
+.dark-tiles .base-tiles {
   filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.88)
     saturate(0.6);
+}
+.railway-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border: 2px solid rgb(0 0 0 / 20%);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 12px var(--f-body);
+  cursor: pointer;
+}
+.railway-toggle[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 .map-pin {
   width: 26px;
