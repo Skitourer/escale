@@ -251,7 +251,8 @@ approved. An approval covers the proposed action only.
 
 ## Project specifics
 
-**Overview.** Escale plans train journeys across Europe with user-chosen stopovers (a
+**Overview.** Escale plans train journeys worldwide (wherever Transitous has data; the
+map opens on Europe for now) with user-chosen stopovers (a
 night in Frankfurt, a 4 h break in Munich). Mobile-first PWA, no backend: the browser
 calls the open [Transitous](https://transitous.org/api/) API (MOTIS 2) directly. Principle:
 simple by default, options added as independent modules (bike, accessibility, night

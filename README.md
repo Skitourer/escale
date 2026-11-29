@@ -4,12 +4,13 @@
 
 [Français](README.fr.md)
 
-**Plan a train journey across Europe, simply, and stop wherever you like.**
+**Plan a train journey, simply, and stop wherever you like.**
 
-Escale finds trains between two European cities and lets you add stopovers: a night in
+Escale finds trains between two cities and lets you add stopovers: a night in
 Frankfurt, a 4-hour break in Munich. For travellers who prefer the train to the plane and
 find multi-country trips hard to plan. Simple by default, with options to turn on when a
-journey needs them.
+journey needs them. It works wherever Transitous has timetables, around the world; the
+map opens on Europe, where coverage is best for now.
 
 👉 **[Open the app](https://skitourer.github.io/escale/)**
 
@@ -19,8 +20,8 @@ journey needs them.
 </p>
 
 An installable web app (PWA) with no server: it calls the open
-[Transitous](https://transitous.org) API directly (MOTIS routing over the GTFS/NeTEx data
-of European operators). Available in 15 languages: English, French, German, Spanish,
+[Transitous](https://transitous.org) API directly (MOTIS routing over the open GTFS/NeTEx data
+of transport operators). Available in 15 languages: English, French, German, Spanish,
 Italian, Polish, Dutch, Portuguese, Romanian, Czech, Swedish, Greek, Ukrainian, Arabic and
 Chinese.
 
