@@ -55,7 +55,7 @@ test("every language shows translated texts, never translation keys", async ({
     elements.map((element) => /** @type {HTMLOptionElement} */ (element).value),
   );
   const translationKey =
-    /\b(app|route|stay|departure|options|actions|status|errors|results|timeline|share|saved|duration|mode|map|language|common|suggest|coverage|about|trainTypes|modules).[a-zA-Z]/;
+    /\b(app|route|stay|departure|options|actions|status|errors|results|timeline|share|saved|duration|mode|map|language|common|suggest|coverage|about|trainTypes|modules)\.[a-zA-Z]/;
   for (const code of codes) {
     await page.locator("#language").selectOption(code);
     await expect(page.locator("html")).toHaveAttribute("lang", code);
