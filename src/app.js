@@ -283,7 +283,9 @@ function stationField(index) {
         suggestions = [...found.cities.map(citySuggestion), ...others];
         active = -1;
         show();
-        const [city] = found.cities;
+        // A city found by its stations' names comes first ("Paris"); otherwise a town
+        // found by its own name, in the user's language ("Rome").
+        const city = found.cities[0] ?? found.town;
         if (city) {
           // The name search lists few stations of a city (only Paris Est and Nord for
           // "Paris"), the rest were namesakes far away: list the city's own instead.
@@ -292,13 +294,24 @@ function stationField(index) {
             console.warn("City stations unavailable for suggestions", error);
             return null;
           });
-          // Skipped when the list was closed or a newer query was typed meanwhile.
-          if (!stations || request.signal.aborted || !list) return;
-          const complete = withStations(city, stations);
+          // Skipped when a newer query was typed, a suggestion chosen or the field left.
+          if (
+            !stations ||
+            stations.length === 0 ||
+            request.signal.aborted ||
+            input.value.trim() !== query ||
+            document.activeElement !== input
+          )
+            return;
+          const cityEntry =
+            stations.length >= 2
+              ? [citySuggestion(withStations(city, stations))]
+              : [];
           suggestions = [
-            ...found.cities.map((other) =>
-              citySuggestion(other === city ? complete : other),
-            ),
+            ...cityEntry,
+            ...found.cities
+              .filter((other) => other !== city)
+              .map(citySuggestion),
             ...stations.map((station) => cityStationSuggestion(station, city)),
             ...others.filter((other) => !isCityStation(other.place, stations)),
           ].slice(0, MAX_SUGGESTIONS);

@@ -28,8 +28,9 @@ test("station suggestions ask Transitous for rail stops only", async ({
   page,
 }) => {
   await page.goto("/");
-  const geocodeRequest = page.waitForRequest((request) =>
-    request.url().includes("/geocode"),
+  const geocodeRequest = page.waitForRequest(
+    (request) =>
+      request.url().includes("/geocode") && request.url().includes("type=STOP"),
   );
   await page.getByLabel("Gare de départ").fill("Alpha");
   const geocodeUrl = new URL((await geocodeRequest).url());
@@ -128,4 +129,20 @@ test("a city with several stations can be chosen as 'all stations'", async ({
   await expect(page.locator(".seg .it .stations").first()).toContainText(
     "Station testville-",
   );
+});
+
+test("a town found by its usual name is offered with its stations", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByLabel("Gare de départ").fill("Rome");
+  const suggestions = page.getByRole("listbox");
+  await expect(suggestions.getByRole("option").first()).toContainText(
+    "Rome (toutes gares)",
+  );
+  await expect(suggestions.getByRole("option").nth(1)).toContainText(
+    "Testville North",
+  );
+  await suggestions.getByRole("option").first().click();
+  await expect(page.locator(".city-stations")).toContainText("4 gares");
 });
