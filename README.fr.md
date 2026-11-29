@@ -43,7 +43,8 @@ chinois.
 - Le nom de chaque opérateur mène à sa billetterie.
 - Carte du parcours réel des trains, couleur par type de train, avec une couche
   facultative des voies ferrées (OpenRailwayMap).
-- Frise du voyage jour par jour.
+- Frise du voyage jour par jour, avec les émissions du voyage comparées à l'avion et à la
+  voiture (ordre de grandeur, facteurs ADEME Impact CO2).
 - Voyages enregistrés sur l'appareil avec leurs trains, consultables hors ligne ; partagés
   par lien ou ajoutés à n'importe quel agenda (fichier .ics : chaque train, nuit et
   pause).
@@ -85,7 +86,8 @@ Sans rien installer : `python3 -m http.server 8000`.
   [options de voyage](docs/adr/0005-travel-modules.fr.md),
   [toutes gares](docs/adr/0006-all-stations.fr.md),
   [carte des pays couverts](docs/adr/0007-coverage-map.fr.md),
-  [noms de gares](docs/adr/0008-station-names.fr.md).
+  [noms de gares](docs/adr/0008-station-names.fr.md),
+  [comparaison carbone](docs/adr/0009-carbon.fr.md).
 - Publication : GitHub Pages depuis `main` (Settings → Pages → Deploy from branch →
   `main` / racine). L'appli s'installe ensuite depuis le navigateur du téléphone
   (« Ajouter à l'écran d'accueil »).

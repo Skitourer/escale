@@ -120,6 +120,8 @@
     "save": "Zapisz tę podróż",
     "share": "Kopiuj link",
     "calendar": "Dodaj do kalendarza",
+    "carbon": "<b>≈ {{train}} kg CO₂e</b> pociągiem · samolot ≈ {{plane}} kg · samochód ≈ {{car}} kg",
+    "carbonSource": "Rząd wielkości dla jednej osoby, współczynniki ADEME Impact CO2 (Francja): gdzie indziej mniej dokładne.",
     "trains_one": "<b>{{count}}</b> pociąg",
     "trains_few": "<b>{{count}}</b> pociągi",
     "trains_many": "<b>{{count}}</b> pociągów",

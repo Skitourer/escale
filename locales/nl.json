@@ -114,6 +114,8 @@
     "save": "Deze reis opslaan",
     "share": "Link kopiëren",
     "calendar": "Toevoegen aan agenda",
+    "carbon": "<b>≈ {{train}} kg CO₂e</b> met de trein · vliegtuig ≈ {{plane}} kg · auto ≈ {{car}} kg",
+    "carbonSource": "Ordegrootte voor één persoon, factoren van ADEME Impact CO2 (Frankrijk): elders minder nauwkeurig.",
     "trains_one": "<b>{{count}}</b> trein",
     "trains_other": "<b>{{count}}</b> treinen",
     "nights_one": "<b>{{count}}</b> overnachting onderweg",

@@ -117,6 +117,8 @@
     "save": "Salvează această călătorie",
     "share": "Copiază linkul",
     "calendar": "Adaugă în calendar",
+    "carbon": "<b>≈ {{train}} kg CO₂e</b> cu trenul · avion ≈ {{plane}} kg · mașină ≈ {{car}} kg",
+    "carbonSource": "Ordin de mărime pentru o persoană, factori ADEME Impact CO2 (Franța): mai aproximativ în altă parte.",
     "trains_one": "<b>{{count}}</b> tren",
     "trains_few": "<b>{{count}}</b> trenuri",
     "trains_other": "<b>{{count}}</b> de trenuri",

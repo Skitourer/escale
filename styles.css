@@ -950,3 +950,8 @@ a.tickets {
   color: inherit;
   text-decoration: underline dotted;
 }
+/* Emissions: one muted line under the timeline summary. */
+.carbon {
+  font-size: 13px;
+  color: var(--muted);
+}

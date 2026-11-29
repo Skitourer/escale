@@ -114,6 +114,8 @@
     "save": "Reise speichern",
     "share": "Link kopieren",
     "calendar": "Zum Kalender hinzufügen",
+    "carbon": "<b>≈ {{train}} kg CO₂e</b> mit dem Zug · Flugzeug ≈ {{plane}} kg · Auto ≈ {{car}} kg",
+    "carbonSource": "Größenordnung für eine Person, Faktoren von ADEME Impact CO2 (Frankreich): anderswo ungenauer.",
     "trains_one": "<b>{{count}}</b> Zug",
     "trains_other": "<b>{{count}}</b> Züge",
     "nights_one": "<b>{{count}}</b> Übernachtung unterwegs",

@@ -122,7 +122,9 @@
     "breakAt": "à <b>{{place}}</b> · {{duration}}",
     "save": "Enregistrer ce voyage",
     "share": "Copier le lien",
-    "calendar": "Ajouter à l'agenda"
+    "calendar": "Ajouter à l'agenda",
+    "carbon": "<b>≈ {{train}} kg CO₂e</b> en train · avion ≈ {{plane}} kg · voiture ≈ {{car}} kg",
+    "carbonSource": "Ordre de grandeur pour une personne, facteurs ADEME Impact CO2 (France) : plus approximatif ailleurs."
   },
   "share": {
     "copied": "Lien copié",

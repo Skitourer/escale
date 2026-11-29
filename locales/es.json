@@ -117,6 +117,8 @@
     "save": "Guardar este viaje",
     "share": "Copiar el enlace",
     "calendar": "Añadir al calendario",
+    "carbon": "<b>≈ {{train}} kg CO₂e</b> en tren · avión ≈ {{plane}} kg · coche ≈ {{car}} kg",
+    "carbonSource": "Orden de magnitud para una persona, factores de ADEME Impact CO2 (Francia): menos preciso en otros países.",
     "trains_one": "<b>{{count}}</b> tren",
     "trains_many": "<b>{{count}}</b> trenes",
     "trains_other": "<b>{{count}}</b> trenes",
