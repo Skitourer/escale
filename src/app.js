@@ -32,6 +32,7 @@ import {
 } from "./locale.js";
 import { createCoverageMap, createJourneyMap } from "./map.js";
 import { countryNames } from "./coverage.js";
+import { indexByNative, nameCountry, translatedName } from "./station-names.js";
 import { parseJourney } from "./journey.js";
 import {
   isCityStation,
@@ -201,13 +202,79 @@ function stationsOfCity(city) {
       lat: city.lat,
       lon: city.lon,
       language: i18n.language,
-    }).then((stops) => pickCityStations(stops, city.name));
+    })
+      .then((stops) => pickCityStations(stops, city.name))
+      .then(async (picked) => {
+        await localizeNames(picked);
+        return picked;
+      });
     // A failure is not cached: the next attempt asks again.
     stations.catch(() => cityStationsCache.delete(city.id));
     cityStationsCache.set(city.id, stations);
   }
   return stations;
 }
+
+/**
+ * Station name dictionaries (see src/station-names.js), by country and language, loaded
+ * on the first name that needs one.
+ * @type {Map<string, Promise<{ dictionary: import("./station-names.js").NameDictionary, index: Map<string, number[]> }>>}
+ */
+const nameDictionaries = new Map();
+
+/** @param {string} country */
+function nameDictionary(country) {
+  const key = `${country}.${i18n.language}`;
+  let loaded = nameDictionaries.get(key);
+  if (!loaded) {
+    loaded = Promise.all(
+      [`data/names/${country}.json`, `data/names/${key}.json`].map(
+        async (path) => {
+          const response = await fetch(path);
+          if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
+          return response.json();
+        },
+      ),
+    ).then(([common, labels]) => {
+      const dictionary = { common, labels };
+      return { dictionary, index: indexByNative(dictionary) };
+    });
+    // A failure is not cached: the next name asks again.
+    loaded.catch(() => nameDictionaries.delete(key));
+    nameDictionaries.set(key, loaded);
+  }
+  return loaded;
+}
+
+/**
+ * Shows station names in the app's language where the dictionary knows them ("Ōji
+ * (王子)"); names stay as they are otherwise, or when the dictionary cannot be loaded.
+ * @param {{ name: string, lat: number, lon: number }[]} named Changed in place.
+ */
+async function localizeNames(named) {
+  await Promise.all(
+    named.map(async (item) => {
+      const country = nameCountry(item.name, item);
+      if (!country) return;
+      try {
+        const { dictionary, index } = await nameDictionary(country);
+        item.name = translatedName(item.name, item, dictionary, index);
+      } catch (error) {
+        console.warn("Station names unavailable", error);
+      }
+    }),
+  );
+}
+
+/** @param {Itinerary[]} itineraries */
+const namedStopsOf = (itineraries) =>
+  itineraries.flatMap((itinerary) =>
+    itinerary.legs.flatMap((leg) => [
+      leg.from,
+      leg.to,
+      ...(leg.intermediateStops ?? []),
+    ]),
+  );
 
 const journeyMap = createJourneyMap(
   "map",
@@ -277,6 +344,7 @@ async function findNearestStation(point) {
   setStatus("status.findingStation", {}, false, true);
   const stops = await searchNearbyStops({ ...point, language: i18n.language });
   const station = nearestStation(stops, point);
+  if (station) await localizeNames([station]);
   if (station) setStatus(null);
   else setStatus("status.noStationNearby", {}, true);
   return station;
@@ -400,6 +468,7 @@ function stationField(index) {
           railOnly: inputById("trainOnly").checked,
           signal: pendingRequest.signal,
         });
+        await localizeNames(found.stations);
         const others = found.stations.map(matchSuggestion);
         suggestions = [...found.cities.map(citySuggestion), ...others];
         active = -1;
@@ -672,7 +741,9 @@ async function searchSegment(from, to, departureMs, options) {
   if (lists.length === 0) {
     throw /** @type {PromiseRejectedResult} */ (answers[0]).reason;
   }
-  return lists.length === 1 ? lists[0] : mergeItineraries(lists);
+  const itineraries = lists.length === 1 ? lists[0] : mergeItineraries(lists);
+  await localizeNames(namedStopsOf(itineraries));
+  return itineraries;
 }
 
 /** @param {number} start Index of the first segment to (re)compute. */

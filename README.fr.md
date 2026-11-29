@@ -42,6 +42,7 @@ chinois.
 - Carte du parcours réel des trains, couleur par type de train.
 - Frise du voyage jour par jour.
 - Voyages enregistrés sur l'appareil et partage par lien.
+- Noms des gares japonaises dans la langue de l'appli, avec l'original : « Ōji (王子) ».
 - Encart « Pays couverts » : une carte et la liste des pays où Transitous a des
   horaires.
 - Encart « À propos et crédits » : Escale n'est qu'une interface vers
@@ -73,11 +74,13 @@ Sans rien installer : `python3 -m http.server 8000`.
   [internationalisation](docs/adr/0004-internationalisation.fr.md),
   [options de voyage](docs/adr/0005-travel-modules.fr.md),
   [toutes gares](docs/adr/0006-all-stations.fr.md),
-  [carte des pays couverts](docs/adr/0007-coverage-map.fr.md).
+  [carte des pays couverts](docs/adr/0007-coverage-map.fr.md),
+  [noms de gares](docs/adr/0008-station-names.fr.md).
 - Publication : GitHub Pages depuis `main` (Settings → Pages → Deploy from branch →
   `main` / racine). L'appli s'installe ensuite depuis le navigateur du téléphone
   (« Ajouter à l'écran d'accueil »).
 - `npm run screenshot -- <langue>` régénère les captures avec des horaires fictifs.
+- `npm run station-names -- jp` met à jour les noms des gares japonaises depuis Wikidata.
 - `npm run coverage` met à jour les pays couverts à partir des définitions de sources de
   Transitous.
 

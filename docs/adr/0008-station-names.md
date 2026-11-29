@@ -1,0 +1,37 @@
+# ADR 0008: Station names in the app's language
+
+[Français](0008-station-names.fr.md) · Status: accepted · Date: 2026-11-29
+
+## Context
+
+Transitous gives station names as operators publish them: in Japan, often in Japanese
+only, whatever the `language` asked for. Travellers who do not read the script cannot
+follow their journey. The owner wants no third-party service at run time and no AI.
+
+## Decision
+
+- `npm run station-names -- <country>` (by hand) asks Wikidata (labels are CC0) for the
+  country's railway stations and writes `data/names/<country>.json` (native name,
+  position to 0.001°, Latin name from the French label, a plain romanisation) and one
+  `data/names/<country>.<language>.json` per app language, holding only the names that
+  differ from the Latin one.
+- When a name is in the country's script and inside its bounds, the app loads the
+  country file and the user's language file once (173 kB + a few kB compressed for
+  Japan), then shows "Ōji (王子)": the name in the user's language, else the Latin one,
+  with the original, useful to read signs on site.
+- A stop matches a station of the same native name within 800 m; otherwise the original
+  name stays. Files load on demand and are cached offline after first use.
+- Japan first; other countries reuse the mechanism once their data is checked.
+
+## Consequences
+
+- At Tokyo, 81 % of rail station names are found; small stops absent from Wikidata keep
+  their original name. Train and operator names are not translated.
+- Data files to refresh now and then; the query must stay under Wikidata's 60 s limit.
+
+## Rejected alternatives
+
+- Live lookups in OpenStreetMap or Wikidata: a third-party request per station shown.
+- Machine translation (online or in the browser): AI, and proper names come out wrong.
+- Transliteration alone: fine for alphabets, impossible for kanji without a large
+  dictionary.
