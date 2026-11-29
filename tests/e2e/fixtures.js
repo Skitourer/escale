@@ -51,3 +51,17 @@ export const test = base.extend({
 });
 
 export { expect } from "@playwright/test";
+
+/**
+ * Chooses Alpha Central → Omega Terminus from the suggestions: the app starts empty.
+ * @param {import("@playwright/test").Page} page
+ */
+export async function chooseJourney(page) {
+  for (const [label, text, name] of [
+    ["Gare de départ", "Alpha", "Alpha Central"],
+    ["Gare d'arrivée", "Omega", "Omega Terminus"],
+  ]) {
+    await page.getByLabel(label).fill(text);
+    await page.getByRole("listbox").getByRole("option", { name }).click();
+  }
+}

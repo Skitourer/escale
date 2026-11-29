@@ -117,6 +117,19 @@ export function geocodeResponse(url) {
       testvilleStop("Market", 0.3, ["SUBWAY"]),
     ];
   }
+  if (url.searchParams.get("text")?.startsWith("Omega")) {
+    return [
+      {
+        type: "STOP",
+        id: "omega",
+        name: "Omega Terminus",
+        lat: 52,
+        lon: 21,
+        tz: "Europe/Warsaw",
+        modes: ["LONG_DISTANCE"],
+      },
+    ];
+  }
   return [
     {
       type: "STOP",

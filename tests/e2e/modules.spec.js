@@ -1,4 +1,4 @@
-import { expect, test } from "./fixtures.js";
+import { chooseJourney, expect, test } from "./fixtures.js";
 
 /**
  * Records the plan requests sent to the (fake) Transitous API.
@@ -27,6 +27,7 @@ test("reduced mobility: wheelchair routing, 30 min transfers, warning, remembere
 }) => {
   const requests = recordPlanRequests(page);
   await page.goto("/");
+  await chooseJourney(page);
   await page.getByText("Options de recherche").click();
   await page.getByLabel("Mobilité réduite").check();
 
@@ -56,6 +57,7 @@ test("bike: every train shown and flagged, refused ones avoided by default", asy
 }) => {
   const requests = recordPlanRequests(page);
   await page.goto("/");
+  await chooseJourney(page);
   await page.getByText("Options de recherche").click();
   await page.getByLabel("Vélo").check();
   await expect(page.locator("#minTransfer")).toHaveValue("15");

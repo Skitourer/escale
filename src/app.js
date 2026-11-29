@@ -1256,35 +1256,10 @@ function start() {
       renderSavedJourneys();
       return;
     } catch {
-      // Unreadable or tampered link: show the example journey, but keep the error visible.
-      showExample();
+      // Unreadable or tampered link: start from an empty journey, with the error visible.
       setStatus("status.badLink", {}, true);
-      return;
     }
   }
-  showExample();
-  setStatus("status.example");
-}
-
-/** Example on first launch: Montpellier → Warsaw, the test case of the prototype. */
-function showExample() {
-  places = [
-    {
-      id: "es-RENFE-Larga-Distancia-y-AVE_87173",
-      name: "Montpellier Saint-Roch",
-      lat: 43.6048,
-      lon: 3.8805,
-      tz: "Europe/Paris",
-    },
-    {
-      id: "pl-PKP-Intercity_33605_parent",
-      name: "Warszawa Centralna",
-      lat: 52.2289,
-      lon: 21.0031,
-      tz: "Europe/Warsaw",
-    },
-  ];
-  stays = [];
   renderAll();
   renderSavedJourneys();
 }

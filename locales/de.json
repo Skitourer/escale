@@ -56,8 +56,7 @@
     "chooseDate": "Geben Sie ein Abfahrtsdatum an.",
     "noItinerary": "Keine Verbindung auf dieser Teilstrecke gefunden. Versuchen Sie eine andere Uhrzeit, einen Zwischenstopp oder lassen Sie Fernbusse zu.",
     "serviceDown": "Der Fahrplandienst antwortet nicht. Prüfen Sie die Verbindung und versuchen Sie es erneut.",
-    "badLink": "Dieser Reiselink ist nicht lesbar.",
-    "example": "Beispiel bereit: Montpellier → Warschau. Starten Sie die Suche und tippen Sie dann bei einem Umsteigebahnhof auf „Hier halten“, um dort zu übernachten."
+    "badLink": "Dieser Reiselink ist nicht lesbar."
   },
   "errors": {
     "geocode": "Bahnhofssuche nicht verfügbar ({{status}})",

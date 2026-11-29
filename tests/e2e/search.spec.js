@@ -1,9 +1,10 @@
-import { expect, test } from "./fixtures.js";
+import { chooseJourney, expect, test } from "./fixtures.js";
 
 test("search, add a night stopover at a transfer station, see the timeline", async ({
   page,
 }) => {
   await page.goto("/");
+  await chooseJourney(page);
   await page.getByRole("button", { name: "Chercher les trains" }).click();
 
   const firstSegment = page.locator(".seg").first();
@@ -44,6 +45,7 @@ test("station suggestions ask Transitous for rail stops only", async ({
 
 test("a shared link restores the journey", async ({ page }) => {
   await page.goto("/");
+  await chooseJourney(page);
   await page.getByRole("button", { name: "Chercher les trains" }).click();
   await expect(page.locator("#frise")).toBeVisible();
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
@@ -52,9 +54,7 @@ test("a shared link restores the journey", async ({ page }) => {
   expect(link).toContain("?v=");
 
   await page.goto(new URL(link).pathname + new URL(link).search);
-  await expect(page.getByLabel("Gare d'arrivée")).toHaveValue(
-    "Warszawa Centralna",
-  );
+  await expect(page.getByLabel("Gare d'arrivée")).toHaveValue("Omega Terminus");
   await expect(page.locator(".seg .it")).toHaveCount(2);
 });
 
@@ -115,6 +115,8 @@ test("a city with several stations can be chosen as 'all stations'", async ({
   await expect(page.locator(".city-stations")).not.toContainText("Market");
   expect(mapSearches).toBe(1);
 
+  await page.getByLabel("Gare d'arrivée").fill("Omega");
+  await suggestions.getByRole("option", { name: "Omega Terminus" }).click();
   await page.getByRole("button", { name: "Chercher les trains" }).click();
   await expect(page.locator("#frise")).toBeVisible();
   expect(origins.sort()).toEqual([

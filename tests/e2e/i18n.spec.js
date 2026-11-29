@@ -1,4 +1,4 @@
-import { expect, test } from "./fixtures.js";
+import { chooseJourney, expect, test } from "./fixtures.js";
 
 test.describe("browser in German", () => {
   test.use({ locale: "de-DE" });
@@ -9,9 +9,7 @@ test.describe("browser in German", () => {
     await expect(
       page.getByRole("button", { name: "Züge suchen" }),
     ).toBeVisible();
-    await expect(page.getByLabel("Abfahrtsbahnhof")).toHaveValue(
-      "Montpellier Saint-Roch",
-    );
+    await expect(page.getByLabel("Abfahrtsbahnhof")).toHaveValue("");
   });
 });
 
@@ -30,6 +28,7 @@ test("switching to Arabic turns the page right-to-left and is remembered", async
   page,
 }) => {
   await page.goto("/");
+  await chooseJourney(page);
   await page.getByLabel("Langue").selectOption("ar");
 
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");

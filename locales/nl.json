@@ -56,8 +56,7 @@
     "chooseDate": "Vul een vertrekdatum in.",
     "noItinerary": "Geen verbinding gevonden op dit deeltraject. Probeer een ander tijdstip, een extra tussenstop of sta bussen toe.",
     "serviceDown": "De dienstregelingsservice reageert niet. Controleer de verbinding en probeer het opnieuw.",
-    "badLink": "Deze reislink is onleesbaar.",
-    "example": "Voorbeeld klaar: Montpellier → Warschau. Start de zoekopdracht en tik dan op ‘Hier stoppen’ bij een overstapstation om daar te overnachten."
+    "badLink": "Deze reislink is onleesbaar."
   },
   "errors": {
     "geocode": "Stations zoeken niet beschikbaar ({{status}})",

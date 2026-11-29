@@ -57,8 +57,7 @@
     "chooseDate": "Indique uma data de partida.",
     "noItinerary": "Não foi encontrada nenhuma ligação neste troço. Experimente outra hora, uma paragem intermédia ou permita autocarros.",
     "serviceDown": "O serviço de horários não responde. Verifique a ligação à internet e tente novamente.",
-    "badLink": "O link da viagem não pode ser lido.",
-    "example": "Exemplo pronto: Montpellier → Varsóvia. Inicie a pesquisa e depois toque em «Parar aqui» numa estação de transbordo para lá dormir."
+    "badLink": "O link da viagem não pode ser lido."
   },
   "errors": {
     "geocode": "Pesquisa de estações indisponível ({{status}})",
