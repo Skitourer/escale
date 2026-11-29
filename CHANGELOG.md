@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.11.0](https://github.com/Skitourer/escale/compare/v0.10.0...v0.11.0) (2026-11-29)
+
+
+### Features
+
+* compare the journey's emissions with plane and car ([#68](https://github.com/Skitourer/escale/issues/68)) ([76a45c1](https://github.com/Skitourer/escale/commit/76a45c1acc83d01abbe7c29f9791a11efb03502b))
+* suggest a night in town instead of a night on the platform ([#66](https://github.com/Skitourer/escale/issues/66)) ([8d29875](https://github.com/Skitourer/escale/commit/8d2987548bb71a3b9f81287cede98e3f7ee54751))
+
+
+### Bug Fixes
+
+* sort station names by Wikidata item so monthly refreshes show real changes only ([#71](https://github.com/Skitourer/escale/issues/71)) ([6ccbd05](https://github.com/Skitourer/escale/commit/6ccbd05a57a7e52733fee170a80984cbeb7aa125))
+
 ## [0.10.0](https://github.com/Skitourer/escale/compare/v0.9.0...v0.10.0) (2026-11-29)
 
 
