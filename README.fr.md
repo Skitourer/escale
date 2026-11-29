@@ -82,6 +82,16 @@ Sans rien installer : `python3 -m http.server 8000`.
 - L'API Transitous est gratuite pour les projets open source non commerciaux, sur la base
   du meilleur effort ([conditions](https://transitous.org/api/)).
 
+## Vie privée
+
+- Ni compte, ni pistage, ni statistiques ; les voyages enregistrés restent sur l'appareil.
+- Les recherches vont directement du navigateur à l'API Transitous ; la page charge aussi
+  les tuiles de la carte depuis OpenStreetMap, Leaflet depuis cdnjs et les polices depuis
+  Google Fonts.
+- Votre position n'est lue que lorsque vous touchez la cible, envoyée une seule fois à
+  Transitous sous la forme d'un carré d'environ 10 km pour trouver la gare la plus proche,
+  et jamais conservée.
+
 ## Pistes
 
 - Plusieurs options par étape (ex. « nuit à Munich ou à Berlin, la plus rapide »).
