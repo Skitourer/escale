@@ -14,6 +14,8 @@ test("the journey form loads without script errors", async ({ page }) => {
   await expect(
     page.getByRole("button", { name: "Chercher les trains" }),
   ).toBeEnabled();
+  // The empty journey explains how to start and where stopovers come from.
+  await expect(page.locator("#status")).toContainText("Étape ici");
   expect(errors).toEqual([]);
 });
 

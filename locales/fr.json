@@ -57,7 +57,8 @@
     "chooseDate": "Indiquez une date de départ.",
     "noItinerary": "Aucun trajet trouvé sur ce tronçon. Essayez une autre heure, une étape intermédiaire ou d'autoriser les cars.",
     "serviceDown": "Le service d'horaires ne répond pas. Vérifiez la connexion et relancez.",
-    "badLink": "Le lien de voyage est illisible."
+    "badLink": "Le lien de voyage est illisible.",
+    "welcome": "Choisissez vos gares de départ et d'arrivée et lancez la recherche, puis touchez « Étape ici » sur une gare de correspondance pour y dormir."
   },
   "errors": {
     "geocode": "Recherche de gare indisponible ({{status}})",
