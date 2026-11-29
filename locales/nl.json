@@ -57,7 +57,7 @@
     "noItinerary": "Geen verbinding gevonden op dit deeltraject. Probeer een ander tijdstip, een extra tussenstop of sta bussen toe.",
     "serviceDown": "De dienstregelingsservice reageert niet. Controleer de verbinding en probeer het opnieuw.",
     "badLink": "Deze reislink is onleesbaar.",
-    "welcome": "Kies je vertrek- en aankomststation en start de zoekopdracht. Tik dan op ‘Hier stoppen’ bij een overstapstation om daar te overnachten."
+    "welcome": "Kies je vertrek- en aankomststation en start de zoekopdracht. Tik dan op ‘Hier stoppen’ bij een overstapstation om daar te overnachten of een paar uur door te brengen."
   },
   "errors": {
     "geocode": "Stations zoeken niet beschikbaar ({{status}})",

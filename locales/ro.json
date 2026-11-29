@@ -58,7 +58,7 @@
     "noItinerary": "Nu s-a găsit nicio legătură pe acest tronson. Încearcă altă oră, o oprire intermediară sau permite autocarele.",
     "serviceDown": "Serviciul de mersul trenurilor nu răspunde. Verifică conexiunea și încearcă din nou.",
     "badLink": "Linkul călătoriei nu poate fi citit.",
-    "welcome": "Alege gările de plecare și de sosire și pornește căutarea, apoi atinge „Oprire aici” la o gară de schimbare ca să înnoptezi acolo."
+    "welcome": "Alege gările de plecare și de sosire și pornește căutarea, apoi atinge „Oprire aici” la o gară de schimbare ca să înnoptezi sau să petreci câteva ore acolo."
   },
   "errors": {
     "geocode": "Căutarea gărilor nu este disponibilă ({{status}})",

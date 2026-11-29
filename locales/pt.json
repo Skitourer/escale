@@ -58,7 +58,7 @@
     "noItinerary": "Não foi encontrada nenhuma ligação neste troço. Experimente outra hora, uma paragem intermédia ou permita autocarros.",
     "serviceDown": "O serviço de horários não responde. Verifique a ligação à internet e tente novamente.",
     "badLink": "O link da viagem não pode ser lido.",
-    "welcome": "Escolha as estações de partida e de chegada e inicie a pesquisa; depois toque em «Parar aqui» numa estação de transbordo para lá dormir."
+    "welcome": "Escolha as estações de partida e de chegada e inicie a pesquisa; depois toque em «Parar aqui» numa estação de transbordo para lá dormir ou passar algumas horas."
   },
   "errors": {
     "geocode": "Pesquisa de estações indisponível ({{status}})",

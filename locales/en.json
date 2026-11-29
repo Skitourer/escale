@@ -57,7 +57,7 @@
     "noItinerary": "No connection found on this segment. Try another time, an intermediate stopover or allow coaches.",
     "serviceDown": "The timetable service is not responding. Check your connection and try again.",
     "badLink": "This journey link cannot be read.",
-    "welcome": "Choose your departure and arrival stations and start the search, then tap “Stop here” on a transfer station to spend the night there."
+    "welcome": "Choose your departure and arrival stations and start the search, then tap “Stop here” on a transfer station to spend the night or a few hours there."
   },
   "errors": {
     "geocode": "Station search unavailable ({{status}})",
