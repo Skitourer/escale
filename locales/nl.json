@@ -190,6 +190,13 @@
     "close": "Sluiten"
   },
   "footer": "Dienstregelingen van <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a>, op basis van de open data die vervoerders willen delen: ze kunnen dus onvolledig zijn, en bevatten geen prijzen of boekingen. Kaart © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Controleer je reis altijd bij de vervoerders voordat je boekt.",
+  "preferences": {
+    "avoidLabel": "Vervoerders vermijden",
+    "avoidPlaceholder": "Naam van de vervoerder, dan Enter",
+    "avoidSummary": "Zonder {{operators}}",
+    "remove": "{{operator}} niet meer vermijden",
+    "allAvoided": "Alle reizen gebruiken een vermeden vervoerder: ze worden allemaal getoond."
+  },
   "modules": {
     "title": "Reizen met",
     "edit": "Opties wijzigen",
@@ -204,6 +211,10 @@
       "label": "Beperkte mobiliteit",
       "notice": "Overstappen zonder trappen waar gegevens bestaan (in sommige landen onvolledig); minimale overstaptijd 30 min. Reserveer reisassistentie bij de vervoerder.",
       "unsuitable": "{{train}} staat aangegeven als niet rolstoeltoegankelijk"
+    },
+    "nightTrains": {
+      "label": "Bij voorkeur nachttreinen",
+      "notice": "Een nachttrein wordt standaard gekozen als hij hooguit 3 uur na de snelste reis aankomt."
     }
   }
 }

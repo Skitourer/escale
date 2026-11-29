@@ -996,3 +996,28 @@ a.tickets {
   font-size: 13px;
   color: var(--muted);
 }
+/* Avoided operators: a label, removable chips, a field with the operators seen. */
+.avoid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+.avoid-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.avoid-list:empty {
+  display: none;
+}
+.avoid-chip {
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 3px 10px;
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}

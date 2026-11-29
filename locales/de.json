@@ -190,6 +190,13 @@
     "close": "Schließen"
   },
   "footer": "Fahrpläne von <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a>, erstellt aus den offenen Daten, die die Verkehrsunternehmen freiwillig teilen: Sie können daher unvollständig sein und enthalten weder Preise noch Buchung. Karte © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Prüfen Sie Ihre Reise vor der Buchung immer bei den Verkehrsunternehmen.",
+  "preferences": {
+    "avoidLabel": "Verkehrsunternehmen meiden",
+    "avoidPlaceholder": "Name des Unternehmens, dann Enter",
+    "avoidSummary": "Ohne {{operators}}",
+    "remove": "{{operator}} nicht mehr meiden",
+    "allAvoided": "Alle Verbindungen nutzen ein gemiedenes Unternehmen: Sie werden alle angezeigt."
+  },
   "modules": {
     "title": "Unterwegs mit",
     "edit": "Optionen ändern",
@@ -204,6 +211,10 @@
       "label": "Eingeschränkte Mobilität",
       "notice": "Stufenfreie Umstiege, soweit Daten vorliegen (in manchen Ländern lückenhaft); Mindestumsteigezeit auf 30 Min. erhöht. Hilfe am Bahnhof beim Verkehrsunternehmen anmelden.",
       "unsuitable": "{{train}} ist als nicht rollstuhlgerecht gekennzeichnet"
+    },
+    "nightTrains": {
+      "label": "Nachtzüge bevorzugt",
+      "notice": "Ein Nachtzug wird standardmäßig gewählt, wenn er höchstens 3 Stunden nach der schnellsten Verbindung ankommt."
     }
   }
 }

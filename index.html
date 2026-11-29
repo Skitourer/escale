@@ -170,6 +170,24 @@
           <fieldset class="modules" id="modules">
             <legend data-i18n="modules.title">Voyager avec</legend>
           </fieldset>
+          <div class="avoid">
+            <label
+              class="label"
+              for="avoidInput"
+              data-i18n="preferences.avoidLabel"
+              >Éviter des opérateurs</label
+            >
+            <div class="avoid-list" id="avoidList"></div>
+            <input
+              type="text"
+              id="avoidInput"
+              list="operatorList"
+              autocomplete="off"
+              placeholder="Nom d'opérateur, puis Entrée"
+              data-i18n-placeholder="preferences.avoidPlaceholder"
+            />
+            <datalist id="operatorList"></datalist>
+          </div>
         </details>
       </section>
 

@@ -3,7 +3,7 @@
  * request parameters for Transitous and may flag legs that do not suit it. Pure module.
  */
 
-/** @typedef {"bike" | "wheelchair"} ModuleId */
+/** @typedef {"bike" | "wheelchair" | "nightTrains"} ModuleId */
 
 /**
  * @typedef {object} TravelModule
@@ -40,7 +40,41 @@ export const TRAVEL_MODULES = [
     minTransferMinutes: 30,
     isUnsuitable: (leg) => leg.wheelchairAccessible === "NOT_ACCESSIBLE",
   },
+  {
+    id: "nightTrains",
+    icon: "🌙",
+    // Changes only which itinerary is chosen by default (see preferNightTrain).
+    planParameters: {},
+  },
 ];
+
+/** A night train is preferred when it arrives at most this much after the best one. */
+const NIGHT_TRAIN_MARGIN = 3 * 60 * 60 * 1000;
+
+/**
+ * Default itinerary with the night trains preference: the earliest-arriving itinerary
+ * with a night train, if it arrives at most 3 hours after the current choice; else the
+ * current choice.
+ * @param {import("./types.js").Itinerary[]} itineraries
+ * @param {number} chosen Index chosen by the other rules.
+ */
+export function preferNightTrain(itineraries, chosen) {
+  const limit = Date.parse(itineraries[chosen].endTime) + NIGHT_TRAIN_MARGIN;
+  let best = chosen;
+  itineraries.forEach((itinerary, index) => {
+    const hasNightTrain = itinerary.legs.some(
+      (leg) => leg.mode === "NIGHT_RAIL",
+    );
+    const arrival = Date.parse(itinerary.endTime);
+    if (!hasNightTrain || arrival > limit) return;
+    const bestHasNight = itineraries[best].legs.some(
+      (leg) => leg.mode === "NIGHT_RAIL",
+    );
+    if (!bestHasNight || arrival < Date.parse(itineraries[best].endTime))
+      best = index;
+  });
+  return best;
+}
 
 /** @param {string} id */
 export function isModuleId(id) {

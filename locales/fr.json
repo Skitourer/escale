@@ -195,6 +195,13 @@
     "close": "Fermer"
   },
   "footer": "Horaires fournis par <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> à partir des données ouvertes que les opérateurs choisissent de partager : ils peuvent donc être incomplets, et n'incluent ni prix ni réservation. Carte © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Vérifiez toujours votre trajet auprès des opérateurs avant de réserver.",
+  "preferences": {
+    "avoidLabel": "Éviter des opérateurs",
+    "avoidPlaceholder": "Nom d'opérateur, puis Entrée",
+    "avoidSummary": "Sans {{operators}}",
+    "remove": "Ne plus éviter {{operator}}",
+    "allAvoided": "Tous les trajets passent par un opérateur évité : ils sont tous affichés."
+  },
   "modules": {
     "title": "Voyager avec",
     "edit": "Modifier les options",
@@ -209,6 +216,10 @@
       "label": "Mobilité réduite",
       "notice": "Correspondances sans marches quand les données existent (elles sont incomplètes dans certains pays) ; correspondance minimale portée à 30 min. Réservez l'assistance en gare auprès de l'opérateur.",
       "unsuitable": "{{train}} est signalé non accessible en fauteuil"
+    },
+    "nightTrains": {
+      "label": "Trains de nuit de préférence",
+      "notice": "Un train de nuit est choisi par défaut s'il arrive au plus 3 h après le trajet le plus rapide."
     }
   }
 }
