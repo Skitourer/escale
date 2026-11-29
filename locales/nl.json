@@ -85,7 +85,7 @@
     "segment": "Deeltraject {{number}}",
     "from": "{{day}} vanaf {{time}}",
     "loading": "Treinen zoeken…",
-    "longWait": "{{duration}} wachten in {{station}}: een tussenstop daar is misschien prettiger.",
+    "longWait": "{{duration}} wachten in {{station}}",
     "stopoverHere": "Hier stoppen",
     "stopover": "Stop",
     "addStopoverTitle": "{{name}} als tussenstop toevoegen",

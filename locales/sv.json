@@ -85,7 +85,7 @@
     "segment": "Delsträcka {{number}}",
     "from": "{{day}} från {{time}}",
     "loading": "Söker tåg…",
-    "longWait": "{{duration}} väntan i {{station}}: ett uppehåll där kanske vore bekvämare.",
+    "longWait": "{{duration}} väntan i {{station}}",
     "stopoverHere": "Stanna här",
     "stopover": "Uppehåll",
     "addStopoverTitle": "Lägg till {{name}} som uppehåll",

@@ -89,7 +89,7 @@
     "transfers_one": "{{count}} corresp.",
     "transfers_many": "{{count}} corresp.",
     "transfers_other": "{{count}} corresp.",
-    "longWait": "Attente de {{duration}} à {{station}} : une étape y serait peut-être plus confortable.",
+    "longWait": "Attente de {{duration}} à {{station}}",
     "stopoverHere": "Étape ici",
     "stopover": "Étape",
     "addStopoverTitle": "Ajouter {{name}} comme étape",
