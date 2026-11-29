@@ -133,7 +133,7 @@
     "transitous": "Το Escale υπάρχει χάρη στο <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">Transitous</a>. Το Transitous κάνει την ουσιαστική δουλειά: συγκεντρώνει τα ανοιχτά δρομολόγια των μεταφορέων της Ευρώπης και όχι μόνο, και υπολογίζει κάθε διαδρομή με τη μηχανή MOTIS. Το Escale είναι απλώς μια απλή διεπαφή για το API του.",
     "thanks": "Ένα τεράστιο ευχαριστώ στην κοινότητα του Transitous και σε όσους δημοσιεύουν ανοιχτά δεδομένα μεταφορών. Για να βοηθήσετε, συνεισφέρετε δεδομένα ή στηρίξτε το έργο στο <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">transitous.org</a>.",
     "map": "Χάρτης © συντελεστές του <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>, με προβολή μέσω <a href=\"https://leafletjs.com/\" target=\"_blank\" rel=\"noopener\">Leaflet</a>.",
-    "code": "Ελεύθερο λογισμικό με άδεια MIT: <a href=\"https://github.com/Skitourer/escale\" target=\"_blank\" rel=\"noopener\">πηγαίος κώδικας</a>. Αναπτύχθηκε με τη βοήθεια του Claude (Anthropic).",
+    "code": "Δημιουργία: <a href=\"https://github.com/Skitourer\" target=\"_blank\" rel=\"noopener\">Skitourer</a>. Ελεύθερο λογισμικό με άδεια MIT: <a href=\"https://github.com/Skitourer/escale\" target=\"_blank\" rel=\"noopener\">πηγαίος κώδικας</a>.",
     "translations": "Οι μεταφράσεις εκτός της γαλλικής γράφτηκαν από τεχνητή νοημοσύνη και χρειάζονται έλεγχο από φυσικούς ομιλητές: οι διορθώσεις είναι ευπρόσδεκτες.",
     "close": "Κλείσιμο"
   },

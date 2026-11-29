@@ -143,7 +143,7 @@
     "transitous": "Escale istnieje dzięki <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">Transitous</a>. Transitous wykonuje najważniejszą pracę: zbiera otwarte rozkłady jazdy przewoźników z Europy i nie tylko oraz wyznacza każdą podróż za pomocą silnika MOTIS. Escale to tylko prosty interfejs do jego API.",
     "thanks": "Ogromne podziękowania dla społeczności Transitous i wszystkich, którzy publikują otwarte dane transportowe. Aby pomóc, dodawaj dane lub wesprzyj projekt na <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">transitous.org</a>.",
     "map": "Mapa © współtwórcy <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>, wyświetlana za pomocą <a href=\"https://leafletjs.com/\" target=\"_blank\" rel=\"noopener\">Leaflet</a>.",
-    "code": "Wolne oprogramowanie na licencji MIT: <a href=\"https://github.com/Skitourer/escale\" target=\"_blank\" rel=\"noopener\">kod źródłowy</a>. Stworzone z pomocą Claude (Anthropic).",
+    "code": "Autor: <a href=\"https://github.com/Skitourer\" target=\"_blank\" rel=\"noopener\">Skitourer</a>. Wolne oprogramowanie na licencji MIT: <a href=\"https://github.com/Skitourer/escale\" target=\"_blank\" rel=\"noopener\">kod źródłowy</a>.",
     "translations": "Tłumaczenia inne niż francuskie napisała SI i wymagają sprawdzenia przez rodzimych użytkowników języka: poprawki są mile widziane.",
     "close": "Zamknij"
   },

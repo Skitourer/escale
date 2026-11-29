@@ -133,7 +133,7 @@
     "transitous": "Escale gibt es dank <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">Transitous</a>. Transitous leistet die eigentliche Arbeit: Es sammelt die offenen Fahrpläne von Verkehrsunternehmen in Europa und darüber hinaus und berechnet jede Verbindung mit der MOTIS-Engine. Escale ist nur eine einfache Oberfläche für seine API.",
     "thanks": "Ein großes Dankeschön an die Transitous-Community und an alle, die offene Verkehrsdaten veröffentlichen. Um zu helfen, steuern Sie Daten bei oder unterstützen Sie das Projekt auf <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">transitous.org</a>.",
     "map": "Karte © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>-Mitwirkende, dargestellt mit <a href=\"https://leafletjs.com/\" target=\"_blank\" rel=\"noopener\">Leaflet</a>.",
-    "code": "Freie Software unter MIT-Lizenz: <a href=\"https://github.com/Skitourer/escale\" target=\"_blank\" rel=\"noopener\">Quellcode</a>. Entwickelt mit Hilfe von Claude (Anthropic).",
+    "code": "Erstellt von <a href=\"https://github.com/Skitourer\" target=\"_blank\" rel=\"noopener\">Skitourer</a>. Freie Software unter MIT-Lizenz: <a href=\"https://github.com/Skitourer/escale\" target=\"_blank\" rel=\"noopener\">Quellcode</a>.",
     "translations": "Die Übersetzungen außer Französisch wurden von einer KI geschrieben und müssen von Muttersprachlern geprüft werden: Korrekturen sind willkommen.",
     "close": "Schließen"
   },
