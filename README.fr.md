@@ -27,7 +27,10 @@ chinois.
 ## Fonctions
 
 - Recherche de gares avec suggestions, dont « Paris (toutes gares) » pour les villes à
-  plusieurs grandes gares.
+  plusieurs grandes gares ; les villes se trouvent aussi par leur nom usuel (« Rome »
+  pour Roma).
+- Départ ou arrivée depuis **ma position** (la cible dans chaque champ) ou depuis **un
+  point touché sur la carte** : la gare la plus proche est choisie.
 - Étapes ajoutées **avant** la recherche (« Ajouter une étape ») ou **après** (« Étape
   ici » sur une gare de correspondance, un arrêt intermédiaire ou un point de la carte).
 - Pour chaque étape : nuit sur place (départ le lendemain à l'heure choisie), pause de 2 à
@@ -37,6 +40,8 @@ chinois.
 - Carte du parcours réel des trains, couleur par type de train.
 - Frise du voyage jour par jour.
 - Voyages enregistrés sur l'appareil et partage par lien.
+- Encart « À propos et crédits » : Escale n'est qu'une interface vers
+  [Transitous](https://transitous.org/), qui fait le vrai travail.
 - Options : train uniquement, correspondance minimale, nombre maximal de correspondances.
 - Voyager avec un **vélo** (chaque train indique s'il accepte les vélos) ou en **mobilité réduite**
   (correspondances sans marches, 30 min de correspondance, alerte sur les trains signalés
