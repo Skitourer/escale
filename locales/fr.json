@@ -149,6 +149,16 @@
     "FERRY": "Ferry",
     "WALK": "À pied"
   },
+  "trainTypes": {
+    "local": "Omnibus",
+    "rapid": "Rapide",
+    "sectionRapid": "Rapide partiel",
+    "specialRapid": "Rapide spécial",
+    "rapidExpress": "Express rapide",
+    "semiExpress": "Semi-express",
+    "express": "Express",
+    "limitedExpress": "Express limité"
+  },
   "coverage": {
     "open": "Pays couverts",
     "title": "Pays couverts",

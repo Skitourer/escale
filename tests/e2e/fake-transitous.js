@@ -75,6 +75,8 @@ export function planResponse(url) {
   const departureMs = Date.parse(url.searchParams.get("time") ?? "");
   const fromId = url.searchParams.get("fromPlace") ?? "from";
   const toId = url.searchParams.get("toPlace") ?? "to";
+  if (fromId === "oji")
+    return { itineraries: [japaneseItinerary(departureMs)] };
   return {
     itineraries: [0, 1].map((variant) =>
       itinerary(departureMs, fromId, toId, variant),
@@ -206,4 +208,40 @@ export function mapStopsResponse() {
     stop("Market", 0.3, ["SUBWAY"], 1),
     stop("Bus station", 0.6, ["BUS"], 5),
   ];
+}
+
+/**
+ * A Japanese train as Japanese feeds name it, from Ōji to Shinjuku.
+ * @param {number} departureMs
+ */
+function japaneseItinerary(departureMs) {
+  const tokyo = { tz: "Asia/Tokyo" };
+  const leg = {
+    mode: "REGIONAL_RAIL",
+    displayName: "特急あずさ5号",
+    tripId: `azusa-${departureMs}`,
+    startTime: new Date(departureMs).toISOString(),
+    endTime: new Date(departureMs + HOUR).toISOString(),
+    duration: 3600,
+    from: {
+      name: "王子",
+      stopId: "oji",
+      lat: 35.7531,
+      lon: 139.7378,
+      ...tokyo,
+    },
+    to: {
+      name: "新宿",
+      stopId: "shinjuku",
+      lat: 35.6896,
+      lon: 139.7006,
+      ...tokyo,
+    },
+  };
+  return {
+    startTime: leg.startTime,
+    endTime: leg.endTime,
+    transfers: 0,
+    legs: [leg],
+  };
 }

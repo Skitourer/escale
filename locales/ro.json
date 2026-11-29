@@ -149,6 +149,16 @@
     "FERRY": "Feribot",
     "WALK": "Pe jos"
   },
+  "trainTypes": {
+    "local": "Personal",
+    "rapid": "Rapid",
+    "sectionRapid": "Rapid parțial",
+    "specialRapid": "Rapid special",
+    "rapidExpress": "Expres rapid",
+    "semiExpress": "Semi-expres",
+    "express": "Expres",
+    "limitedExpress": "Expres limitat"
+  },
   "coverage": {
     "open": "Țări acoperite",
     "title": "Țări acoperite",

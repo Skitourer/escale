@@ -154,6 +154,16 @@
     "FERRY": "Prom",
     "WALK": "Pieszo"
   },
+  "trainTypes": {
+    "local": "Osobowy",
+    "rapid": "Przyspieszony",
+    "sectionRapid": "Częściowo przyspieszony",
+    "specialRapid": "Specjalny przyspieszony",
+    "rapidExpress": "Ekspres przyspieszony",
+    "semiExpress": "Półekspres",
+    "express": "Ekspres",
+    "limitedExpress": "Ekspres limitowany"
+  },
   "coverage": {
     "open": "Obsługiwane kraje",
     "title": "Obsługiwane kraje",

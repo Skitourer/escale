@@ -144,6 +144,16 @@
     "FERRY": "Veerboot",
     "WALK": "Lopen"
   },
+  "trainTypes": {
+    "local": "Stoptrein",
+    "rapid": "Sneltrein",
+    "sectionRapid": "Deels sneltrein",
+    "specialRapid": "Speciale sneltrein",
+    "rapidExpress": "Snelexpres",
+    "semiExpress": "Semi-expres",
+    "express": "Expres",
+    "limitedExpress": "Limited Express"
+  },
   "coverage": {
     "open": "Gedekte landen",
     "title": "Gedekte landen",

@@ -144,6 +144,16 @@
     "FERRY": "Ferry",
     "WALK": "Walk"
   },
+  "trainTypes": {
+    "local": "Local",
+    "rapid": "Rapid",
+    "sectionRapid": "Section Rapid",
+    "specialRapid": "Special Rapid",
+    "rapidExpress": "Rapid Express",
+    "semiExpress": "Semi Express",
+    "express": "Express",
+    "limitedExpress": "Limited Express"
+  },
   "coverage": {
     "open": "Covered countries",
     "title": "Covered countries",

@@ -144,6 +144,16 @@
     "FERRY": "Fähre",
     "WALK": "Zu Fuß"
   },
+  "trainTypes": {
+    "local": "Nahverkehrszug",
+    "rapid": "Eilzug",
+    "sectionRapid": "Teil-Eilzug",
+    "specialRapid": "Spezial-Eilzug",
+    "rapidExpress": "Eil-Express",
+    "semiExpress": "Semi-Express",
+    "express": "Express",
+    "limitedExpress": "Limited Express"
+  },
   "coverage": {
     "open": "Abgedeckte Länder",
     "title": "Abgedeckte Länder",

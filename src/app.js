@@ -22,6 +22,7 @@ import {
   longestWait,
   modeFamily,
   shortTrainName,
+  trainName,
   transitLegs,
 } from "./itinerary.js";
 import {
@@ -33,6 +34,7 @@ import {
 import { createCoverageMap, createJourneyMap } from "./map.js";
 import { countryNames } from "./coverage.js";
 import { indexByNative, nameCountry, translatedName } from "./station-names.js";
+import { japaneseTrainName } from "./japanese.js";
 import { parseJourney } from "./journey.js";
 import {
   isCityStation,
@@ -743,7 +745,23 @@ async function searchSegment(from, to, departureMs, options) {
   }
   const itineraries = lists.length === 1 ? lists[0] : mergeItineraries(lists);
   await localizeNames(namedStopsOf(itineraries));
+  localizeTrainNames(itineraries);
   return itineraries;
+}
+
+/**
+ * Japanese train names made readable in the app's language ("のぞみ243号" → "Nozomi
+ * (のぞみ) 243"); other names stay as they are.
+ * @param {Itinerary[]} itineraries Changed in place.
+ */
+function localizeTrainNames(itineraries) {
+  for (const leg of itineraries.flatMap(transitLegs)) {
+    const name = trainName(leg);
+    if (name && nameCountry(name, leg.from) === "jp")
+      leg.displayName = japaneseTrainName(name, (serviceType) =>
+        i18n.t(`trainTypes.${serviceType}`),
+      );
+  }
 }
 
 /** @param {number} start Index of the first segment to (re)compute. */
