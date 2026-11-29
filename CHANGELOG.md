@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.7.0](https://github.com/Skitourer/escale/compare/v0.6.0...v0.7.0) (2026-11-29)
+
+
+### Features
+
+* optional railway lines layer on the map, from OpenRailwayMap ([#56](https://github.com/Skitourer/escale/issues/56)) ([e050884](https://github.com/Skitourer/escale/commit/e0508848f870122b47bb4cada125c944f08fde0e))
+* spell Cyrillic, Greek, Georgian and Armenian names in Latin letters ([#53](https://github.com/Skitourer/escale/issues/53)) ([e5bef12](https://github.com/Skitourer/escale/commit/e5bef12d46ef3cc0653841c9446dabc394d9ce51))
+
+
+### Bug Fixes
+
+* keep one Earth on the map and hide the empty timeline ([#55](https://github.com/Skitourer/escale/issues/55)) ([a1333e3](https://github.com/Skitourer/escale/commit/a1333e3a303d16623569df30cc1b85967cce4358))
+
 ## [0.6.0](https://github.com/Skitourer/escale/compare/v0.5.1...v0.6.0) (2026-11-29)
 
 
