@@ -140,25 +140,26 @@ export function mapStopsResponse() {
    * @param {string} id
    * @param {number} importance
    * @param {string[]} modes
+   * @param {number} kilometresNorth Position: stations are about 1 km apart.
    * @param {string} [parentId]
    */
-  const stop = (id, importance, modes, parentId) => ({
+  const stop = (id, importance, modes, kilometresNorth, parentId) => ({
     name: `Testville ${id}`,
     stopId: `testville-${id}`,
     ...(parentId ? { parentId } : {}),
-    lat: 48 + importance,
+    lat: 48 + kilometresNorth / 111,
     lon: 2,
     tz: "Europe/Paris",
     importance,
     modes,
   });
   return [
-    stop("North", 0.9, ["LONG_DISTANCE"]),
-    stop("North platform 3", 0.2, ["LONG_DISTANCE"], "testville-North"),
-    stop("South", 0.7, ["HIGHSPEED_RAIL"]),
-    stop("East", 0.5, ["REGIONAL_RAIL"]),
-    stop("West", 0.4, ["REGIONAL_RAIL"]),
-    stop("Market", 0.3, ["SUBWAY"]),
-    stop("Bus station", 0.6, ["BUS"]),
+    stop("North", 0.9, ["LONG_DISTANCE"], 4),
+    stop("North platform 3", 0.2, ["LONG_DISTANCE"], 4, "testville-North"),
+    stop("South", 0.7, ["HIGHSPEED_RAIL"], 0),
+    stop("East", 0.5, ["REGIONAL_RAIL"], 2),
+    stop("West", 0.4, ["REGIONAL_RAIL"], 3),
+    stop("Market", 0.3, ["SUBWAY"], 1),
+    stop("Bus station", 0.6, ["BUS"], 5),
   ];
 }

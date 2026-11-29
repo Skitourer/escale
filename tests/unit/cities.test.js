@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   MAX_STATION_REQUESTS,
   cityGroups,
+  isCityStation,
   pickCityStations,
   stationPairs,
   stationsOf,
@@ -169,36 +170,115 @@ describe("stationPairs", () => {
 
 describe("pickCityStations", () => {
   /**
-   * @param {string} id
+   * Stop in the shape of a map/stops answer; ids start with their feed name.
+   * @param {string} stopId
+   * @param {string} name
+   * @param {[number, number]} position
    * @param {number} importance
    * @param {string[]} modes
-   * @param {string} [parentId]
    * @returns {import("../../src/types.js").MapStop}
    */
-  const stop = (id, importance, modes, parentId) => ({
-    name: id,
-    stopId: id,
-    ...(parentId ? { parentId } : {}),
-    lat: 48,
-    lon: 2,
+  const stop = (stopId, name, [lat, lon], importance, modes) => ({
+    stopId,
+    name,
+    lat,
+    lon,
     importance,
     modes,
   });
+  // Positions, names and modes simplified from the real answer for Paris.
+  /** @type {[number, number]} */
+  const saintLazare = [48.8763, 2.3253];
+  /** @type {[number, number]} */
+  const haussmann = [48.8754, 2.3276];
+  /** @type {[number, number]} */
+  const nord = [48.8809, 2.3553];
+  /** @type {[number, number]} */
+  const est = [48.8768, 2.3592];
+  /** @type {[number, number]} */
+  const nation = [48.8484, 2.3959];
 
-  it("keeps main-line stations, one per parent, most important first, at most 6", () => {
+  it("merges the same station listed by several feeds, under its readable name", () => {
+    const picked = pickCityStations(
+      [
+        stop("normandy_1", "Paris Saint-Lazare", saintLazare, 0.0095, [
+          "REGIONAL_RAIL",
+        ]),
+        stop("brittany_1", "Gare de Paris Saint-Lazare", saintLazare, 0.0095, [
+          "REGIONAL_RAIL",
+        ]),
+        stop("idfm_1", "Haussmann Saint-Lazare", haussmann, 0.0095, [
+          "REGIONAL_RAIL",
+        ]),
+        stop("idfm_2", "Gare Saint-Lazare", saintLazare, 0.0095, ["SUBWAY"]),
+      ],
+      "Paris",
+    );
+    expect(picked).toEqual([
+      {
+        id: "normandy_1",
+        name: "Paris Saint-Lazare",
+        lat: saintLazare[0],
+        lon: saintLazare[1],
+      },
+    ]);
+  });
+
+  it("keeps stations 470 m apart separate, and plans from a long-distance stop", () => {
+    const picked = pickCityStations(
+      [
+        stop("idfm_3", "Magenta", nord, 0.006, ["REGIONAL_RAIL"]),
+        stop("eurostar_1", "Paris-Nord", nord, 0.0057, ["HIGHSPEED_RAIL"]),
+        stop("sncf_2", "Paris Nord", nord, 0.0057, ["REGIONAL_RAIL"]),
+        stop("ter_2", "Paris Nord (FR)", nord, 0.0057, ["REGIONAL_RAIL"]),
+        stop("delfi_1", "PARIS EST", est, 0.0045, ["HIGHSPEED_RAIL"]),
+        stop("sncf_1", "Paris Est", est, 0.0045, ["REGIONAL_RAIL"]),
+      ],
+      "Paris",
+    );
+    expect(picked.map(({ id, name }) => ({ id, name }))).toEqual([
+      { id: "eurostar_1", name: "Paris Nord" },
+      { id: "delfi_1", name: "Paris Est" },
+    ]);
+  });
+
+  it("ranks hubs listed by many feeds above busy suburban stops, at most 6", () => {
+    const hub = stop("normandy_1", "Paris Saint-Lazare", saintLazare, 0.0095, [
+      "REGIONAL_RAIL",
+    ]);
     const stops = [
-      stop("north", 0.9, ["LONG_DISTANCE"]),
-      stop("north-platform", 0.95, ["LONG_DISTANCE"], "north"),
-      stop("metro", 0.99, ["SUBWAY"]),
+      stop("idfm_9", "Nation", nation, 0.02, ["REGIONAL_RAIL"]),
+      hub,
+      { ...hub, stopId: "brittany_1" },
+      stop("idfm_8", "Metro only", est, 0.5, ["SUBWAY"]),
       ...Array.from({ length: 7 }, (_, index) =>
-        stop(`small${index}`, index / 100, ["REGIONAL_RAIL"]),
+        stop(
+          `small${index}_1`,
+          `Small ${index}`,
+          [48 + index / 10, 2],
+          index / 1000,
+          ["REGIONAL_RAIL"],
+        ),
       ),
     ];
-    const picked = pickCityStations(stops);
+    const picked = pickCityStations(stops, "Paris");
     expect(picked).toHaveLength(MAX_STATION_REQUESTS);
-    expect(picked[0].id).toBe("north-platform");
-    expect(picked.map((station) => station.id)).not.toContain("metro");
-    expect(picked.map((station) => station.id)).not.toContain("north");
+    expect(picked.map((station) => station.name).slice(0, 2)).toEqual([
+      "Paris Saint-Lazare",
+      "Nation",
+    ]);
+    expect(picked.map((station) => station.name)).not.toContain("Metro only");
+  });
+});
+
+describe("isCityStation", () => {
+  const stations = [
+    { id: "north", name: "Paris-Nord", lat: 48.8809, lon: 2.3553 },
+  ];
+
+  it("recognises the same station from another feed, not a namesake elsewhere", () => {
+    expect(isCityStation({ lat: 48.881, lon: 2.3555 }, stations)).toBe(true);
+    expect(isCityStation({ lat: 27.6, lon: 76.6 }, stations)).toBe(false);
   });
 });
 

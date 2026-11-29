@@ -2,6 +2,7 @@
 
 import {
   ApiError,
+  MAX_SUGGESTIONS,
   searchCityStations,
   searchItineraries,
   searchStations,
@@ -30,7 +31,12 @@ import {
 } from "./locale.js";
 import { createJourneyMap } from "./map.js";
 import { parseJourney } from "./journey.js";
-import { pickCityStations, stationPairs, withStations } from "./cities.js";
+import {
+  isCityStation,
+  pickCityStations,
+  stationPairs,
+  withStations,
+} from "./cities.js";
 import { decodeJourney, encodeJourney } from "./share.js";
 import {
   TRAVEL_MODULES,
@@ -56,6 +62,8 @@ import {
 } from "./time.js";
 
 /** @typedef {import("./types.js").Place} Place */
+/** @typedef {import("./types.js").Station} Station */
+/** @typedef {import("./types.js").GeocodeMatch} GeocodeMatch */
 /** @typedef {import("./types.js").Stay} Stay */
 /** @typedef {import("./types.js").StopPoint} StopPoint */
 /** @typedef {import("./types.js").Itinerary} Itinerary */
@@ -122,6 +130,69 @@ const placeLabel = (place) =>
     ? i18n.t("route.allStations", { city: place.name })
     : place.name;
 
+/** @typedef {{ place: Place, label: string, detail: string }} Suggestion */
+
+/** @param {Place} city "All stations" place. @returns {Suggestion} */
+const citySuggestion = (city) => ({
+  place: city,
+  label: placeLabel(city),
+  detail: city.country ?? "",
+});
+
+/**
+ * @param {Station} station One of the city's stations.
+ * @param {Place} city
+ * @returns {Suggestion}
+ */
+const cityStationSuggestion = (station, city) => ({
+  place: { ...station, ...(city.country ? { country: city.country } : {}) },
+  label: station.name,
+  detail: [city.name, city.country].filter(Boolean).join(" · "),
+});
+
+/** @param {GeocodeMatch} match @returns {Suggestion} */
+function matchSuggestion(match) {
+  const area =
+    (match.areas || []).find((candidate) => candidate.default)?.name || "";
+  return {
+    place: {
+      id: match.id,
+      name: match.name,
+      lat: match.lat,
+      lon: match.lon,
+      tz: match.tz,
+      country: match.country,
+    },
+    label: match.name,
+    detail: [area !== match.name ? area : "", match.country]
+      .filter(Boolean)
+      .join(" · "),
+  };
+}
+
+/**
+ * Main-line stations of each city, fetched once: the map search is large (several
+ * hundred kB for Paris), so typing and choosing the city share one request.
+ * @type {Map<string, Promise<Station[]>>}
+ */
+const cityStationsCache = new Map();
+
+/** @param {Place} city */
+function stationsOfCity(city) {
+  let stations = cityStationsCache.get(city.id);
+  if (!stations) {
+    stations = searchCityStations({
+      lat: city.lat,
+      lon: city.lon,
+      language: i18n.language,
+    }).then((stops) => pickCityStations(stops, city.name));
+    // A failure is not cached: the next attempt asks again.
+    stations.catch(() => cityStationsCache.delete(city.id));
+    cityStationsCache.set(city.id, stations);
+  }
+  return stations;
+}
+
 const journeyMap = createJourneyMap("map", stopoverButton, () => i18n);
 
 /* ---------- Station input ---------- */
@@ -152,7 +223,7 @@ function stationField(index) {
   let typingTimer;
   /** @type {HTMLUListElement | null} */
   let list = null;
-  /** @type {{ place: Place, label: string, detail: string }[]} */
+  /** @type {Suggestion[]} */
   let suggestions = [];
   let active = -1;
 
@@ -208,35 +279,32 @@ function stationField(index) {
           railOnly: inputById("trainOnly").checked,
           signal: pendingRequest.signal,
         });
-        suggestions = [
-          ...found.cities.map((city) => ({
-            place: city,
-            label: placeLabel(city),
-            // The full station list is only known once chosen (map search).
-            detail: city.country ?? "",
-          })),
-          ...found.stations.map((match) => {
-            const area =
-              (match.areas || []).find((candidate) => candidate.default)
-                ?.name || "";
-            return {
-              place: {
-                id: match.id,
-                name: match.name,
-                lat: match.lat,
-                lon: match.lon,
-                tz: match.tz,
-                country: match.country,
-              },
-              label: match.name,
-              detail: [area !== match.name ? area : "", match.country]
-                .filter(Boolean)
-                .join(" · "),
-            };
-          }),
-        ];
+        const others = found.stations.map(matchSuggestion);
+        suggestions = [...found.cities.map(citySuggestion), ...others];
         active = -1;
         show();
+        const [city] = found.cities;
+        if (city) {
+          // The name search lists few stations of a city (only Paris Est and Nord for
+          // "Paris"), the rest were namesakes far away: list the city's own instead.
+          const request = pendingRequest;
+          const stations = await stationsOfCity(city).catch((error) => {
+            console.warn("City stations unavailable for suggestions", error);
+            return null;
+          });
+          // Skipped when the list was closed or a newer query was typed meanwhile.
+          if (!stations || request.signal.aborted || !list) return;
+          const complete = withStations(city, stations);
+          suggestions = [
+            ...found.cities.map((other) =>
+              citySuggestion(other === city ? complete : other),
+            ),
+            ...stations.map((station) => cityStationSuggestion(station, city)),
+            ...others.filter((other) => !isCityStation(other.place, stations)),
+          ].slice(0, MAX_SUGGESTIONS);
+          active = Math.min(active, suggestions.length - 1);
+          show();
+        }
       } catch (error) {
         if (error instanceof DOMException && error.name === "AbortError")
           return;
@@ -280,13 +348,9 @@ function stationField(index) {
  */
 async function completeCityStations(index, city) {
   try {
-    const stops = await searchCityStations({
-      lat: city.lat,
-      lon: city.lon,
-      language: i18n.language,
-    });
+    const stations = await stationsOfCity(city);
     if (places[index] !== city) return;
-    places[index] = withStations(city, pickCityStations(stops));
+    places[index] = withStations(city, stations);
     invalidateFrom(Math.max(0, index - 1));
     renderRoute();
     renderMap();

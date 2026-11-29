@@ -13,7 +13,7 @@ const MAP_STOPS_PATH = "/v1/map/stops";
  * stations of Paris or Berlin without reaching the next towns' main stations.
  */
 const CITY_BOX = { lat: 0.09, lon: 0.13 };
-const MAX_SUGGESTIONS = 8;
+export const MAX_SUGGESTIONS = 8;
 /** 36 hours: long enough for two night trains in one segment. */
 const MAX_TRAVEL_MINUTES = 2160;
 /** Rail and the urban modes needed to cross a city between two stations. */
