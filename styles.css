@@ -1021,3 +1021,32 @@ a.tickets {
   font-size: 13px;
   cursor: pointer;
 }
+/* A stopover with several possible cities: the others under the field, removable. */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.choice-chip {
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 3px 10px;
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+/* Under the segment reaching it: which city was kept and how the others compare. */
+.choice-note {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-size: 13px;
+}
+.choice-note p {
+  margin: 4px 0;
+}

@@ -34,7 +34,11 @@
     "stationCount_other": "{{count}} вокзалу",
     "locate": "Використати моє місцезнаходження",
     "favoriteAdd": "Додати до обраного",
-    "favoriteRemove": "Вилучити з обраного"
+    "favoriteRemove": "Вилучити з обраного",
+    "addChoice": "＋ інше місто",
+    "choicesOr": "або",
+    "removeChoice": "Вилучити {{name}}",
+    "choicePlaceholder": "Інше можливе місто"
   },
   "stay": {
     "label": "Тип зупинки",
@@ -93,6 +97,11 @@
   "results": {
     "segment": "Відрізок {{number}}",
     "tickets": "Квитки: {{operator}}",
+    "choiceKept": "Обрана зупинка: <b>{{place}}</b>, найраніше в наступній точці",
+    "choiceLater": "{{place}}: прибуття на {{duration}} пізніше",
+    "choiceEarlier": "{{place}}: прибуття на {{duration}} раніше",
+    "choiceSame": "{{place}}: той самий час прибуття",
+    "chooseChoice": "Обрати {{place}}",
     "from": "{{day}} з {{time}}",
     "loading": "Пошук потягів…",
     "longWait": "Очікування {{duration}} у {{station}}",

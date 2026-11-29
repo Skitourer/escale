@@ -31,7 +31,11 @@
     "stationCount_other": "{{count}} 个车站",
     "locate": "使用我的位置",
     "favoriteAdd": "添加到收藏",
-    "favoriteRemove": "从收藏中移除"
+    "favoriteRemove": "从收藏中移除",
+    "addChoice": "＋ 其他城市",
+    "choicesOr": "或",
+    "removeChoice": "移除 {{name}}",
+    "choicePlaceholder": "其他可选城市"
   },
   "stay": {
     "label": "停留方式",
@@ -90,6 +94,11 @@
   "results": {
     "segment": "第 {{number}} 段",
     "tickets": "在 {{operator}} 购票",
+    "choiceKept": "选定的停留地：<b>{{place}}</b>，最早到达下一站",
+    "choiceLater": "{{place}}：晚到 {{duration}}",
+    "choiceEarlier": "{{place}}：早到 {{duration}}",
+    "choiceSame": "{{place}}：到达时间相同",
+    "chooseChoice": "选择 {{place}}",
     "from": "{{day}} {{time}} 起",
     "loading": "正在搜索火车…",
     "longWait": "在 {{station}} 需等待 {{duration}}",

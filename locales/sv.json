@@ -32,7 +32,11 @@
     "stationCount_other": "{{count}} stationer",
     "locate": "Använd min plats",
     "favoriteAdd": "Lägg till i favoriter",
-    "favoriteRemove": "Ta bort från favoriter"
+    "favoriteRemove": "Ta bort från favoriter",
+    "addChoice": "＋ annan stad",
+    "choicesOr": "eller",
+    "removeChoice": "Ta bort {{name}}",
+    "choicePlaceholder": "Annan möjlig stad"
   },
   "stay": {
     "label": "Typ av uppehåll",
@@ -91,6 +95,11 @@
   "results": {
     "segment": "Delsträcka {{number}}",
     "tickets": "Biljetter hos {{operator}}",
+    "choiceKept": "Valt uppehåll: <b>{{place}}</b>, tidigast vid nästa punkt",
+    "choiceLater": "{{place}}: ankomst {{duration}} senare",
+    "choiceEarlier": "{{place}}: ankomst {{duration}} tidigare",
+    "choiceSame": "{{place}}: samma ankomsttid",
+    "chooseChoice": "Välj {{place}}",
     "from": "{{day}} från {{time}}",
     "loading": "Söker tåg…",
     "longWait": "{{duration}} väntan i {{station}}",

@@ -36,7 +36,11 @@
     "stationCount_other": "{{count}} محطة",
     "locate": "استخدام موقعي",
     "favoriteAdd": "إضافة إلى المفضلة",
-    "favoriteRemove": "إزالة من المفضلة"
+    "favoriteRemove": "إزالة من المفضلة",
+    "addChoice": "＋ مدينة أخرى",
+    "choicesOr": "أو",
+    "removeChoice": "إزالة {{name}}",
+    "choicePlaceholder": "مدينة ممكنة أخرى"
   },
   "stay": {
     "label": "نوع التوقف",
@@ -95,6 +99,11 @@
   "results": {
     "segment": "المقطع {{number}}",
     "tickets": "التذاكر لدى {{operator}}",
+    "choiceKept": "التوقف المختار: <b>{{place}}</b>، الأبكر في النقطة التالية",
+    "choiceLater": "{{place}}: الوصول بعد {{duration}}",
+    "choiceEarlier": "{{place}}: الوصول قبل {{duration}}",
+    "choiceSame": "{{place}}: الوقت نفسه للوصول",
+    "chooseChoice": "اختيار {{place}}",
     "from": "{{day}} ابتداءً من {{time}}",
     "loading": "جارٍ البحث عن القطارات…",
     "longWait": "انتظار {{duration}} في {{station}}",

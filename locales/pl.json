@@ -34,7 +34,11 @@
     "stationCount_other": "{{count}} dworca",
     "locate": "Użyj mojej lokalizacji",
     "favoriteAdd": "Dodaj do ulubionych",
-    "favoriteRemove": "Usuń z ulubionych"
+    "favoriteRemove": "Usuń z ulubionych",
+    "addChoice": "＋ inne miasto",
+    "choicesOr": "lub",
+    "removeChoice": "Usuń {{name}}",
+    "choicePlaceholder": "Inne możliwe miasto"
   },
   "stay": {
     "label": "Rodzaj postoju",
@@ -93,6 +97,11 @@
   "results": {
     "segment": "Odcinek {{number}}",
     "tickets": "Bilety: {{operator}}",
+    "choiceKept": "Wybrany postój: <b>{{place}}</b>, najwcześniej w kolejnym punkcie",
+    "choiceLater": "{{place}}: przyjazd {{duration}} później",
+    "choiceEarlier": "{{place}}: przyjazd {{duration}} wcześniej",
+    "choiceSame": "{{place}}: ta sama godzina przyjazdu",
+    "chooseChoice": "Wybierz {{place}}",
     "from": "{{day}} od {{time}}",
     "loading": "Wyszukiwanie pociągów…",
     "longWait": "{{duration}} oczekiwania w {{station}}",

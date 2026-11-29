@@ -392,3 +392,45 @@ test("favourite and recent stations are offered in an empty field", async ({
   await options.nth(1).click();
   await expect(page.getByLabel("Gare de départ")).toHaveValue("Omega Terminus");
 });
+
+test("a stopover with two possible cities keeps the better one, the other a tap away", async ({
+  page,
+}) => {
+  /** @type {string[]} */
+  const searches = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/plan")) searches.push(request.url());
+  });
+  await page.goto("/");
+  await chooseJourney(page);
+  await page.getByRole("button", { name: /Ajouter une étape/ }).click();
+  await page.getByLabel("Ville étape").fill("Testville");
+  await page
+    .getByRole("listbox")
+    .getByRole("option", { name: /^Testville South/ })
+    .first()
+    .click();
+  await page.getByRole("button", { name: "＋ autre ville" }).click();
+  await page.getByLabel("Autre ville possible").fill("Testville");
+  await page
+    .getByRole("listbox")
+    .getByRole("option", { name: /^Testville North/ })
+    .first()
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Retirer Testville North" }),
+  ).toBeVisible();
+
+  await page.getByRole("button", { name: "Chercher les trains" }).click();
+  const note = page.locator(".choice-note");
+  await expect(note).toContainText("Étape retenue");
+  // Both cities searched to the destination: 2 cities × 2 segments.
+  expect(searches).toHaveLength(4);
+
+  const other = note.getByRole("button", { name: /^Choisir Testville/ });
+  const otherName = (await other.textContent())?.replace("Choisir ", "") ?? "";
+  await other.click();
+  await expect(page.getByLabel("Ville étape")).toHaveValue(otherName);
+  // Switching uses the answers already there.
+  expect(searches).toHaveLength(4);
+});

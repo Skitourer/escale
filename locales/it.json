@@ -33,7 +33,11 @@
     "stationCount_other": "{{count}} stazioni",
     "locate": "Usa la mia posizione",
     "favoriteAdd": "Aggiungi ai preferiti",
-    "favoriteRemove": "Rimuovi dai preferiti"
+    "favoriteRemove": "Rimuovi dai preferiti",
+    "addChoice": "＋ altra città",
+    "choicesOr": "o",
+    "removeChoice": "Rimuovi {{name}}",
+    "choicePlaceholder": "Altra città possibile"
   },
   "stay": {
     "label": "Tipo di sosta",
@@ -92,6 +96,11 @@
   "results": {
     "segment": "Tratta {{number}}",
     "tickets": "Biglietti di {{operator}}",
+    "choiceKept": "Tappa scelta: <b>{{place}}</b>, la prima ad arrivare al punto successivo",
+    "choiceLater": "{{place}}: arrivo {{duration}} più tardi",
+    "choiceEarlier": "{{place}}: arrivo {{duration}} prima",
+    "choiceSame": "{{place}}: stesso orario di arrivo",
+    "chooseChoice": "Scegli {{place}}",
     "from": "{{day}} dalle {{time}}",
     "loading": "Ricerca dei treni…",
     "longWait": "Attesa di {{duration}} a {{station}}",

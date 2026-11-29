@@ -25,6 +25,8 @@ const FORMAT_VERSION = 1;
 const MAX_PLACES = 12;
 /** Same cap as MAX_STATION_REQUESTS in cities.js. */
 const MAX_CITY_STATIONS = 6;
+/** Same cap as MAX_CHOICES in choices.js. */
+const MAX_CHOICES = 3;
 const MAX_TEXT_LENGTH = 300;
 const MAX_TRANSFER_MINUTES = 120;
 const MAX_TRANSFERS = 10;
@@ -123,6 +125,18 @@ export function parsePlace(value) {
       const { id, name, lat, lon, tz } =
         /** @type {import("./types.js").Place} */ (parsePlace(station));
       return { id, name, lat, lon, ...(tz ? { tz } : {}) };
+    });
+  }
+  if (place.choices !== undefined) {
+    check(
+      Array.isArray(place.choices) &&
+        place.choices.length >= 2 &&
+        place.choices.length <= MAX_CHOICES,
+      "invalid stopover choices",
+    );
+    parsed.choices = place.choices.map((choice) => {
+      check(isRecord(choice) && choice.choices === undefined, "nested choices");
+      return /** @type {import("./types.js").Place} */ (parsePlace(choice));
     });
   }
   return parsed;
