@@ -24,6 +24,7 @@ it("caches every module, translation and asset of the app", () => {
     "icons/mark.svg",
     ...filesIn("src"),
     ...filesIn("locales"),
+    ...filesIn("data"),
   ];
   expect([...shell].sort()).toEqual(expected.sort());
 });

@@ -145,6 +145,15 @@
     "FERRY": "Traghetto",
     "WALK": "A piedi"
   },
+  "coverage": {
+    "open": "Paesi coperti",
+    "title": "Paesi coperti",
+    "intro": "I paesi colorati hanno orari in Transitous. La copertura non è sempre completa: alcuni paesi condividono solo una parte dei loro operatori, a volte solo il trasporto urbano.",
+    "more": "Il dettaglio per regione e fonte di dati è su <a href=\"https://transitous.org/sources/\" target=\"_blank\" rel=\"noopener\">transitous.org</a>.",
+    "updated": "Elenco aggiornato il {{date}}.",
+    "unavailable": "Impossibile caricare l'elenco dei paesi.",
+    "close": "Chiudi"
+  },
   "about": {
     "open": "Informazioni e crediti",
     "title": "Informazioni su Escale",

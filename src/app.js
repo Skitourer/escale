@@ -30,7 +30,8 @@ import {
   saveLanguage,
   translatePage,
 } from "./locale.js";
-import { createJourneyMap } from "./map.js";
+import { createCoverageMap, createJourneyMap } from "./map.js";
+import { countryNames } from "./coverage.js";
 import { parseJourney } from "./journey.js";
 import {
   isCityStation,
@@ -1370,6 +1371,7 @@ function start() {
   translatePage(i18n);
   setUpLanguagePicker();
   setUpAboutBox();
+  setUpCoverageBox();
   inputById("minTransfer").value = String(
     suggestedMinTransfer({
       current: 0,
@@ -1408,6 +1410,48 @@ function setUpAboutBox() {
   byId("openAbout").addEventListener("click", () => dialog.showModal());
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
+  });
+}
+
+/**
+ * "Covered countries" box: a map and the list, built on first opening from two local data
+ * files (see `npm run coverage`).
+ */
+function setUpCoverageBox() {
+  const dialog = /** @type {HTMLDialogElement} */ (byId("coverage"));
+  /** @type {Promise<void> | null} */
+  let built = null;
+  byId("openCoverage").addEventListener("click", () => {
+    dialog.showModal();
+    built ??= buildCoverageBox().catch((error) => {
+      built = null;
+      byId("coverageList").textContent = i18n.t("coverage.unavailable");
+      console.warn("Coverage data unavailable", error);
+    });
+  });
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+}
+
+async function buildCoverageBox() {
+  const [coverage, outlines] = await Promise.all(
+    ["data/coverage.json", "data/countries.json"].map(async (path) => {
+      const response = await fetch(path);
+      if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
+      return response.json();
+    }),
+  );
+  /** @type {string[]} */
+  const codes = coverage.countries;
+  createCoverageMap(byId("coverageMap"), outlines, new Set(codes));
+  byId("coverageList").textContent = countryNames(codes, i18n.language)
+    .map((country) => country.name)
+    .join(", ");
+  byId("coverageUpdated").textContent = i18n.t("coverage.updated", {
+    date: new Intl.DateTimeFormat(i18n.language, { dateStyle: "long" }).format(
+      new Date(coverage.generated),
+    ),
   });
 }
 

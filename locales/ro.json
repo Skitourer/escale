@@ -145,6 +145,15 @@
     "FERRY": "Feribot",
     "WALK": "Pe jos"
   },
+  "coverage": {
+    "open": "Țări acoperite",
+    "title": "Țări acoperite",
+    "intro": "Țările colorate au orare în Transitous. Acoperirea nu este mereu completă: unele țări partajează doar o parte dintre operatori, uneori doar transportul urban.",
+    "more": "Detalii pe regiuni și surse de date pe <a href=\"https://transitous.org/sources/\" target=\"_blank\" rel=\"noopener\">transitous.org</a>.",
+    "updated": "Listă actualizată la {{date}}.",
+    "unavailable": "Lista țărilor nu a putut fi încărcată.",
+    "close": "Închide"
+  },
   "about": {
     "open": "Despre și mulțumiri",
     "title": "Despre Escale",

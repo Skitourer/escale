@@ -743,6 +743,20 @@ footer a {
   color: var(--muted);
   font-size: 13px;
 }
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.coverage-map {
+  height: 240px;
+  border-radius: 8px;
+  /* The sea: the map has no tiles, only country outlines. */
+  background: var(--surface-2);
+}
+.coverage-list {
+  font-size: 13px;
+}
 .empty {
   color: var(--muted);
   font-size: 14px;

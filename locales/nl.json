@@ -140,6 +140,15 @@
     "FERRY": "Veerboot",
     "WALK": "Lopen"
   },
+  "coverage": {
+    "open": "Gedekte landen",
+    "title": "Gedekte landen",
+    "intro": "Gekleurde landen hebben dienstregelingen in Transitous. De dekking is niet altijd volledig: sommige landen delen maar een deel van hun vervoerders, soms alleen stadsvervoer.",
+    "more": "Details per regio en databron op <a href=\"https://transitous.org/sources/\" target=\"_blank\" rel=\"noopener\">transitous.org</a>.",
+    "updated": "Lijst bijgewerkt op {{date}}.",
+    "unavailable": "De landenlijst kon niet worden geladen.",
+    "close": "Sluiten"
+  },
   "about": {
     "open": "Over en dankwoord",
     "title": "Over Escale",

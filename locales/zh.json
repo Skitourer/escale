@@ -135,6 +135,15 @@
     "FERRY": "渡轮",
     "WALK": "步行"
   },
+  "coverage": {
+    "open": "覆盖的国家",
+    "title": "覆盖的国家",
+    "intro": "着色的国家在 Transitous 中有时刻表。覆盖并不总是完整：有些国家只共享部分运营商的数据，有时只有城市交通。",
+    "more": "按地区和数据来源的详细信息见 <a href=\"https://transitous.org/sources/\" target=\"_blank\" rel=\"noopener\">transitous.org</a>。",
+    "updated": "列表更新于 {{date}}。",
+    "unavailable": "无法加载国家列表。",
+    "close": "关闭"
+  },
   "about": {
     "open": "关于与致谢",
     "title": "关于 Escale",
