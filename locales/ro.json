@@ -87,6 +87,7 @@
   },
   "results": {
     "segment": "Tronsonul {{number}}",
+    "tickets": "Bilete la {{operator}}",
     "from": "{{day}} de la {{time}}",
     "loading": "Se caută trenuri…",
     "longWait": "Așteptare de {{duration}} în {{station}}",

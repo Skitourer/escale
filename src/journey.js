@@ -194,6 +194,16 @@ const isDateTime = (value) =>
   value.length <= 40 &&
   Number.isFinite(Date.parse(value));
 
+/** @param {unknown} value */
+function isHttpsUrl(value) {
+  if (!isText(value)) return false;
+  try {
+    return new URL(/** @type {string} */ (value)).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
 /**
  * @param {unknown} value
  * @returns {import("./types.js").StopPoint}
@@ -268,6 +278,11 @@ function parseLeg(value) {
     if (leg[key] === undefined) continue;
     check(isText(leg[key]), `invalid ${key}`);
     parsed[key] = /** @type {string} */ (leg[key]);
+  }
+  // Ticket links: kept when they are plain https addresses, dropped otherwise, so that
+  // an odd address in a feed never loses a saved journey.
+  for (const key of /** @type {const} */ (["agencyUrl", "agencyFareUrl"])) {
+    if (isHttpsUrl(leg[key])) parsed[key] = /** @type {string} */ (leg[key]);
   }
   for (const key of /** @type {const} */ (["realTime", "bikesAllowed"])) {
     if (leg[key] === undefined) continue;

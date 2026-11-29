@@ -86,6 +86,7 @@
   },
   "results": {
     "segment": "Τμήμα {{number}}",
+    "tickets": "Εισιτήρια: {{operator}}",
     "from": "{{day}} από τις {{time}}",
     "loading": "Αναζήτηση τρένων…",
     "longWait": "Αναμονή {{duration}} στο {{station}}",

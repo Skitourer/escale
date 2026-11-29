@@ -87,6 +87,7 @@
   },
   "results": {
     "segment": "Troço {{number}}",
+    "tickets": "Bilhetes da {{operator}}",
     "from": "{{day}} a partir das {{time}}",
     "loading": "A procurar comboios…",
     "longWait": "Espera de {{duration}} em {{station}}",

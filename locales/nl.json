@@ -86,6 +86,7 @@
   },
   "results": {
     "segment": "Deeltraject {{number}}",
+    "tickets": "Tickets bij {{operator}}",
     "from": "{{day}} vanaf {{time}}",
     "loading": "Treinen zoeken…",
     "longWait": "{{duration}} wachten in {{station}}",

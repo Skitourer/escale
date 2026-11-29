@@ -86,6 +86,7 @@
   },
   "results": {
     "segment": "Delsträcka {{number}}",
+    "tickets": "Biljetter hos {{operator}}",
     "from": "{{day}} från {{time}}",
     "loading": "Söker tåg…",
     "longWait": "{{duration}} väntan i {{station}}",

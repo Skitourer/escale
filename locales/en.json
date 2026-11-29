@@ -86,6 +86,7 @@
   },
   "results": {
     "segment": "Segment {{number}}",
+    "tickets": "Tickets from {{operator}}",
     "from": "{{day}} from {{time}}",
     "loading": "Searching for trains…",
     "transfers_one": "{{count}} transfer",

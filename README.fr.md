@@ -39,6 +39,7 @@ chinois.
   24 h, ou simple passage.
 - Recherche enchaînée tronçon par tronçon : choisir un autre train recalcule la suite.
 - Alerte sur les longues attentes en gare (plus de 90 min).
+- Le nom de chaque opérateur mène à sa billetterie.
 - Carte du parcours réel des trains, couleur par type de train, avec une couche
   facultative des voies ferrées (OpenRailwayMap).
 - Frise du voyage jour par jour.
@@ -115,7 +116,6 @@ Sans rien installer : `python3 -m http.server 8000`.
 ## Pistes
 
 - Plusieurs options par étape (ex. « nuit à Munich ou à Berlin, la plus rapide »).
-- Liens directs vers la billetterie de chaque opérateur.
 - Gares favorites et préférences (trains de nuit, couchettes).
 
 ## Licence

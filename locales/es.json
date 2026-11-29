@@ -87,6 +87,7 @@
   },
   "results": {
     "segment": "Tramo {{number}}",
+    "tickets": "Billetes de {{operator}}",
     "from": "{{day}} desde las {{time}}",
     "loading": "Buscando trenes…",
     "longWait": "Espera de {{duration}} en {{station}}",

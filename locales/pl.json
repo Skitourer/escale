@@ -88,6 +88,7 @@
   },
   "results": {
     "segment": "Odcinek {{number}}",
+    "tickets": "Bilety: {{operator}}",
     "from": "{{day}} od {{time}}",
     "loading": "Wyszukiwanie pociągów…",
     "longWait": "{{duration}} oczekiwania w {{station}}",

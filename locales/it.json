@@ -87,6 +87,7 @@
   },
   "results": {
     "segment": "Tratta {{number}}",
+    "tickets": "Biglietti di {{operator}}",
     "from": "{{day}} dalle {{time}}",
     "loading": "Ricerca dei treni…",
     "longWait": "Attesa di {{duration}} a {{station}}",
