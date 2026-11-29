@@ -33,7 +33,9 @@ test("station suggestions ask Transitous for rail stops only", async ({
   await page.getByLabel("Gare de départ").fill("Alpha");
   const geocodeUrl = new URL((await geocodeRequest).url());
   expect(geocodeUrl.searchParams.get("type")).toBe("STOP");
-  expect(geocodeUrl.searchParams.get("mode")).toBe("RAIL");
+  expect(geocodeUrl.searchParams.get("mode")).toBe(
+    "HIGHSPEED_RAIL,LONG_DISTANCE,NIGHT_RAIL,REGIONAL_RAIL,SUBURBAN",
+  );
   const suggestions = page.getByRole("listbox");
   await expect(suggestions.getByRole("option")).toHaveCount(1);
   await suggestions.getByRole("option", { name: /Alpha Central/ }).click();

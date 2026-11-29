@@ -20,7 +20,7 @@ describe("request URLs", () => {
       text: "Alpha",
       language: "de",
       type: "STOP",
-      mode: "RAIL",
+      mode: "HIGHSPEED_RAIL,LONG_DISTANCE,NIGHT_RAIL,REGIONAL_RAIL,SUBURBAN",
       place: "50.1,9.7",
     });
   });
@@ -78,6 +78,31 @@ describe("travel modules in the plan request", () => {
     });
     expect(url.searchParams.has("requireBikeTransport")).toBe(false);
     expect(url.searchParams.get("pedestrianProfile")).toBe("WHEELCHAIR");
+  });
+});
+
+describe("rankStations duplicates", () => {
+  it("lists a stop returned several times once", () => {
+    /** @type {GeocodeMatch[]} */
+    const matches = [
+      {
+        type: "STOP",
+        id: "east",
+        name: "East",
+        lat: 0,
+        lon: 0,
+        modes: ["HIGHSPEED_RAIL"],
+      },
+      {
+        type: "STOP",
+        id: "east",
+        name: "East",
+        lat: 0,
+        lon: 0,
+        modes: ["HIGHSPEED_RAIL"],
+      },
+    ];
+    expect(rankStations(matches)).toHaveLength(1);
   });
 });
 

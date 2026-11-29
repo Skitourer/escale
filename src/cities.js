@@ -26,12 +26,27 @@ function isMainLineStation(match) {
 }
 
 /**
- * City areas the typed text matched, e.g. "Paris" for Paris Gare de Lyon.
- * @param {GeocodeMatch} match
+ * Lower case without accents, to compare what the user typed with city names.
+ * @param {string} text
  */
-function matchedCity(match) {
-  const city = (match.areas ?? []).find((area) => area.default);
-  return city?.matched ? city.name : null;
+function simplify(text) {
+  return text
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase()
+    .trim();
+}
+
+/**
+ * City of a station (its default area, e.g. "Paris" for Paris Gare de Lyon) when it
+ * starts with the typed text. Transitous' own `matched` flag is false even then, as seen
+ * in a real answer for "Paris".
+ * @param {GeocodeMatch} match
+ * @param {string} query
+ */
+function matchedCity(match, query) {
+  const city = (match.areas ?? []).find((area) => area.default)?.name;
+  return city && simplify(city).startsWith(simplify(query)) ? city : null;
 }
 
 /** @param {GeocodeMatch} match */
@@ -41,16 +56,19 @@ const importanceOf = (match) => match.importance ?? 0;
  * One "all stations" place per city with at least two main-line stations among the
  * matches, most important stations first, at most MAX_STATION_REQUESTS of them.
  * @param {GeocodeMatch[]} matches
+ * @param {string} query Text typed by the user.
  * @returns {Place[]}
  */
-export function cityGroups(matches) {
+export function cityGroups(matches, query) {
   /** @type {Map<string, GeocodeMatch[]>} */
   const groups = new Map();
   for (const match of matches) {
-    const city = matchedCity(match);
+    const city = matchedCity(match, query);
     if (match.type !== "STOP" || !city || !isMainLineStation(match)) continue;
     const key = `${match.country ?? ""}|${city}`;
-    groups.set(key, [...(groups.get(key) ?? []), match]);
+    const group = groups.get(key) ?? [];
+    if (!group.some((other) => other.id === match.id))
+      groups.set(key, [...group, match]);
   }
   return [...groups.values()]
     .filter((stations) => stations.length >= 2)
@@ -59,7 +77,7 @@ export function cityGroups(matches) {
         .sort((a, b) => importanceOf(b) - importanceOf(a))
         .slice(0, MAX_STATION_REQUESTS);
       const first = ranked[0];
-      const city = /** @type {string} */ (matchedCity(first));
+      const city = /** @type {string} */ (matchedCity(first, query));
       /** @type {Place} */
       const place = {
         id: `city:${first.country ?? ""}:${city}`,

@@ -9,7 +9,7 @@ import {
 /** @typedef {import("../../src/types.js").GeocodeMatch} GeocodeMatch */
 
 /**
- * Fictitious station of a fictitious city.
+ * Station of a fictitious city. Transitous sets `matched: false` even for the typed city.
  * @param {string} id
  * @param {Partial<GeocodeMatch>} fields
  * @returns {GeocodeMatch}
@@ -23,17 +23,20 @@ const station = (id, fields = {}) => ({
   tz: "Europe/Paris",
   country: "FR",
   modes: ["LONG_DISTANCE"],
-  areas: [{ name: "Testville", default: true, matched: true }],
+  areas: [{ name: "Testville", default: true, matched: false }],
   importance: 0.5,
   ...fields,
 });
 
 describe("cityGroups", () => {
-  it("groups the main-line stations of the matched city, most important first", () => {
-    const [city] = cityGroups([
-      station("north", { importance: 0.4, lat: 49 }),
-      station("south", { importance: 0.9, lat: 47 }),
-    ]);
+  it("groups the main-line stations of the typed city, most important first", () => {
+    const [city] = cityGroups(
+      [
+        station("north", { importance: 0.4, lat: 49 }),
+        station("south", { importance: 0.9, lat: 47 }),
+      ],
+      "Testville",
+    );
     expect(city).toMatchObject({
       id: "city:FR:Testville",
       name: "Testville",
@@ -44,33 +47,91 @@ describe("cityGroups", () => {
   });
 
   it("needs at least two main-line stations", () => {
-    expect(cityGroups([station("only")])).toEqual([]);
+    expect(cityGroups([station("only")], "Testville")).toEqual([]);
     expect(
-      cityGroups([station("a"), station("metro", { modes: ["SUBWAY"] })]),
+      cityGroups(
+        [station("a"), station("metro", { modes: ["SUBWAY"] })],
+        "Testville",
+      ),
     ).toEqual([]);
   });
 
-  it("ignores cities the typed text did not match", () => {
-    const elsewhere = {
-      areas: [{ name: "Testville", default: true, matched: false }],
+  it("only offers a city whose name starts with the typed text", () => {
+    expect(cityGroups([station("a"), station("b")], "Other")).toEqual([]);
+    expect(cityGroups([station("a"), station("b")], "testv")).toHaveLength(1);
+  });
+
+  it("ignores accents and case", () => {
+    const zurich = {
+      areas: [{ name: "Zürich", default: true, matched: false }],
     };
     expect(
-      cityGroups([station("a", elsewhere), station("b", elsewhere)]),
-    ).toEqual([]);
+      cityGroups([station("a", zurich), station("b", zurich)], "zurich"),
+    ).toHaveLength(1);
   });
 
   it("keeps cities of different countries apart and caps the stations", () => {
     const many = Array.from({ length: 8 }, (_, index) =>
       station(`s${index}`, { importance: index / 10 }),
     );
-    const groups = cityGroups([
-      ...many,
-      station("x", { country: "CA" }),
-      station("y", { country: "CA" }),
-    ]);
+    const groups = cityGroups(
+      [
+        ...many,
+        station("x", { country: "CA" }),
+        station("y", { country: "CA" }),
+      ],
+      "Testville",
+    );
     expect(groups).toHaveLength(2);
     expect(groups[0].stations).toHaveLength(MAX_STATION_REQUESTS);
     expect(groups[0].stations?.[0].id).toBe("s7");
+  });
+
+  it("groups the real answer for 'Paris': a duplicate once, metro abroad left out", () => {
+    /**
+     * @param {string} id
+     * @param {string} name
+     * @param {string[]} modes
+     * @param {string} city
+     * @param {string} country
+     */
+    const real = (id, name, modes, city, country) =>
+      station(id, {
+        name,
+        modes,
+        country,
+        areas: [{ name: city, default: true, matched: false }],
+      });
+    const answer = [
+      real(
+        "de-DELFI_000008700011",
+        "Paris-Est",
+        ["HIGHSPEED_RAIL", "BUS"],
+        "Paris",
+        "FR",
+      ),
+      real(
+        "paris_nord",
+        "Paris Nord",
+        ["HIGHSPEED_RAIL", "LONG_DISTANCE"],
+        "Paris",
+        "FR",
+      ),
+      real("br-sao-paulo_18861", "Paraíso", ["SUBWAY"], "São Paulo", "BR"),
+      real(
+        "de-DELFI_000008700011",
+        "Paris Est",
+        ["HIGHSPEED_RAIL", "BUS"],
+        "Paris",
+        "FR",
+      ),
+    ];
+    const groups = cityGroups(answer, "Paris");
+    expect(groups).toHaveLength(1);
+    expect(groups[0].stations?.map((entry) => entry.id).sort()).toEqual([
+      "de-DELFI_000008700011",
+      "paris_nord",
+    ]);
   });
 });
 

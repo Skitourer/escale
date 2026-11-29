@@ -99,7 +99,8 @@ function testvilleStop(id, importance, modes = ["LONG_DISTANCE"]) {
     country: "FR",
     modes,
     importance,
-    areas: [{ name: "Testville", default: true, matched: true }],
+    // Like the real API: `matched` is false even for the typed city.
+    areas: [{ name: "Testville", default: true, matched: false }],
   };
 }
 

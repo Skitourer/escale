@@ -26,6 +26,13 @@ export class ApiError extends Error {
   }
 }
 
+/**
+ * Trains only: "RAIL" also includes metro, which brought "Paraíso" (São Paulo metro) and
+ * "Parilly" (Lyon metro) for "Paris" and pushed main stations out of the 10 results.
+ */
+const TRAIN_STOP_MODES =
+  "HIGHSPEED_RAIL,LONG_DISTANCE,NIGHT_RAIL,REGIONAL_RAIL,SUBURBAN";
+
 /** Rough centre of Europe: ranks European stations above namesakes elsewhere (Paris, Brazil). */
 const EUROPE_BIAS = "50.1,9.7";
 
@@ -39,8 +46,7 @@ export function geocodeUrl({ text, language, railOnly }) {
   url.searchParams.set("text", text);
   url.searchParams.set("language", language);
   url.searchParams.set("type", "STOP");
-  // RAIL covers high speed, long distance, night, regional, suburban trains and metro.
-  if (railOnly) url.searchParams.set("mode", "RAIL");
+  if (railOnly) url.searchParams.set("mode", TRAIN_STOP_MODES);
   url.searchParams.set("place", EUROPE_BIAS);
   return url;
 }
@@ -77,8 +83,14 @@ export function rankStations(matches) {
     (match.modes || []).some((mode) =>
       /RAIL|LONG_DISTANCE|SUBURBAN/.test(mode),
     );
+  const seen = new Set();
   return matches
-    .filter((match) => match.type === "STOP")
+    .filter((match) => {
+      // The geocoder can return the same stop several times (Paris Est three times).
+      if (match.type !== "STOP" || seen.has(match.id)) return false;
+      seen.add(match.id);
+      return true;
+    })
     .sort(
       (a, b) =>
         Number(servesRail(b)) - Number(servesRail(a)) ||
@@ -95,7 +107,10 @@ export async function searchStations({ signal, ...request }) {
   if (!response.ok) throw new ApiError("geocode", response.status);
   /** @type {import("./types.js").GeocodeMatch[]} */
   const matches = await response.json();
-  return { cities: cityGroups(matches), stations: rankStations(matches) };
+  return {
+    cities: cityGroups(matches, request.text),
+    stations: rankStations(matches),
+  };
 }
 
 /**
