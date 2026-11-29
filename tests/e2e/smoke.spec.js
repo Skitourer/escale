@@ -89,3 +89,20 @@ test("the railway lines layer is off by default, toggles and is remembered", asy
     page.getByRole("button", { name: "Voies ferrées" }),
   ).toHaveAttribute("aria-pressed", "true");
 });
+
+test("fonts come from the app itself, never from Google", async ({ page }) => {
+  /** @type {string[]} */
+  const fontRequests = [];
+  page.on("request", (request) => {
+    if (/\.woff2|fonts\.g/.test(request.url()))
+      fontRequests.push(request.url());
+  });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => document.fonts.check('16px "Inter"'))).toBe(
+    true,
+  );
+  expect(fontRequests.length).toBeGreaterThan(0);
+  expect(fontRequests.every((url) => url.includes("/fonts/"))).toBe(true);
+  expect(fontRequests.some((url) => url.includes("google"))).toBe(false);
+});

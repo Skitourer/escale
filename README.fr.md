@@ -111,9 +111,9 @@ Sans rien installer : `python3 -m http.server 8000`.
 
 - Ni compte, ni pistage, ni statistiques ; les voyages enregistrés restent sur l'appareil.
 - Les recherches vont directement du navigateur à l'API Transitous ; la page charge aussi
-  les tuiles de la carte depuis OpenStreetMap, Leaflet depuis cdnjs et les polices depuis
-  Google Fonts, et, quand la couche « Voies ferrées » est active, les tuiles ferroviaires
-  depuis OpenRailwayMap.
+  les tuiles de la carte depuis OpenStreetMap, Leaflet depuis cdnjs et, quand la couche
+  « Voies ferrées » est active, les tuiles ferroviaires depuis OpenRailwayMap. Les
+  polices sont servies par l'appli elle-même.
 - Votre position n'est lue que lorsque vous touchez la cible, envoyée une seule fois à
   Transitous sous la forme d'un carré d'environ 10 km pour trouver la gare la plus proche,
   et jamais conservée.
