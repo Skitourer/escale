@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0](https://github.com/Skitourer/escale/compare/v0.12.0...v1.0.0) (2026-11-29)
+
+
+### Documentation
+
+* promise stable links, saved journeys and preferences from 1.0 ([#91](https://github.com/Skitourer/escale/issues/91)) ([fb62cb8](https://github.com/Skitourer/escale/commit/fb62cb83a0511e44caba1d21ea1bf14f843bddb2))
+
 ## [0.12.0](https://github.com/Skitourer/escale/compare/v0.11.0...v0.12.0) (2026-11-29)
 
 
