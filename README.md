@@ -27,7 +27,10 @@ Chinese.
 ## Features
 
 - Station search with suggestions, including "Paris (all stations)" for cities with
-  several main-line stations.
+  several main-line stations; cities are also found by their usual name ("Rome" for
+  Roma).
+- Departure or arrival from **my location** (the crosshair in each field) or from **a
+  point tapped on the map**: the nearest station is chosen.
 - Stopovers added **before** searching ("Add a stopover") or **after** ("Stop here" on a
   transfer station, an intermediate stop or a point on the map).
 - For each stopover: a night there (leave the next day at a chosen time), a 2 to 24-hour
@@ -37,6 +40,8 @@ Chinese.
 - Map of the actual train routes, coloured by train type.
 - Day-by-day journey timeline.
 - Journeys saved on the device and shared by link.
+- "About and credits" box: Escale is only an interface to
+  [Transitous](https://transitous.org/), which does the real work.
 - Options: trains only, minimum transfer time, maximum number of transfers.
 - Travel with a **bike** (each train says whether it takes bikes) or with **reduced mobility**
   (step-free transfers, 30-minute connections, warning on trains flagged not accessible).
