@@ -33,6 +33,7 @@ import {
 } from "./locale.js";
 import { createCoverageMap, createJourneyMap } from "./map.js";
 import { calendarEvents, toIcs } from "./calendar.js";
+import { VERSION } from "./version.js";
 import { journeyCarbon } from "./carbon.js";
 import { countryNames } from "./coverage.js";
 import { ticketUrl } from "./tickets.js";
@@ -2089,6 +2090,7 @@ function start() {
   setUpLanguagePicker();
   setUpAboutBox();
   setUpCoverageBox();
+  byId("version").textContent = `v${VERSION}`;
   renderAvoided();
   inputById("minTransfer").value = String(
     suggestedMinTransfer({

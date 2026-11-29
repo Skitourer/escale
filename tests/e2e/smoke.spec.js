@@ -106,3 +106,8 @@ test("fonts come from the app itself, never from Google", async ({ page }) => {
   expect(fontRequests.every((url) => url.includes("/fonts/"))).toBe(true);
   expect(fontRequests.some((url) => url.includes("google"))).toBe(false);
 });
+
+test("the version is shown discreetly in the page", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#version")).toHaveText(/^v\d+\.\d+\.\d+$/);
+});

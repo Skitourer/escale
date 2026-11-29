@@ -1050,3 +1050,9 @@ a.tickets {
 .choice-note p {
   margin: 4px 0;
 }
+/* The version, after the footer links: small and muted, for bug reports. */
+.version {
+  margin-inline-start: auto;
+  font-size: 12px;
+  color: var(--muted);
+}
