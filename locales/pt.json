@@ -54,7 +54,11 @@
   "actions": {
     "search": "Procurar comboios",
     "swap": "⇅ Inverter",
-    "swapTitle": "Inverter a viagem"
+    "swapTitle": "Inverter a viagem",
+    "newJourney": "Nova viagem",
+    "clear": "Apagar a viagem",
+    "cleared": "Viagem apagada",
+    "undo": "Anular"
   },
   "suggest": {
     "city": "Cidade",

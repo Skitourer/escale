@@ -54,7 +54,11 @@
   "actions": {
     "search": "Caută trenuri",
     "swap": "⇅ Inversează",
-    "swapTitle": "Inversează călătoria"
+    "swapTitle": "Inversează călătoria",
+    "newJourney": "Călătorie nouă",
+    "clear": "Șterge călătoria",
+    "cleared": "Călătorie ștearsă",
+    "undo": "Anulează"
   },
   "suggest": {
     "city": "Oraș",

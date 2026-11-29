@@ -53,7 +53,11 @@
   "actions": {
     "search": "Sök tåg",
     "swap": "⇅ Vänd",
-    "swapTitle": "Vänd resan"
+    "swapTitle": "Vänd resan",
+    "newJourney": "Ny resa",
+    "clear": "Rensa resan",
+    "cleared": "Resan rensad",
+    "undo": "Ångra"
   },
   "suggest": {
     "city": "Stad",

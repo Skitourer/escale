@@ -52,7 +52,11 @@
   "actions": {
     "search": "搜索火车",
     "swap": "⇅ 反向",
-    "swapTitle": "反转行程"
+    "swapTitle": "反转行程",
+    "newJourney": "新行程",
+    "clear": "清除行程",
+    "cleared": "行程已清除",
+    "undo": "撤销"
   },
   "suggest": {
     "city": "城市",

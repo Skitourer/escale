@@ -50,13 +50,20 @@
     <main id="panel">
       <header class="brand">
         <h1>
-          <img
-            class="mark"
-            src="icons/mark.svg"
-            alt=""
-            width="26"
-            height="33"
-          /><span class="wordmark">Esc<span>a</span>le</span>
+          <a
+            href="./"
+            id="home"
+            class="home"
+            title="Nouveau voyage"
+            data-i18n-title="actions.newJourney"
+            ><img
+              class="mark"
+              src="icons/mark.svg"
+              alt=""
+              width="26"
+              height="33"
+            /><span class="wordmark">Esc<span>a</span>le</span></a
+          >
         </h1>
         <small data-i18n-html="app.tagline"
           >Trains en Europe<br />avec étapes choisies</small
@@ -92,14 +99,25 @@
         data-i18n-aria-label="route.label"
       >
         <div class="route" id="route"></div>
-        <button
-          class="btn small add-stop"
-          id="addStop"
-          type="button"
-          data-i18n="route.add"
-        >
-          ＋ Ajouter une étape
-        </button>
+        <div class="route-actions">
+          <button
+            class="btn small add-stop"
+            id="addStop"
+            type="button"
+            data-i18n="route.add"
+          >
+            ＋ Ajouter une étape
+          </button>
+          <button
+            class="link-button clear-journey"
+            id="clearJourney"
+            type="button"
+            hidden
+            data-i18n="actions.clear"
+          >
+            Effacer le voyage
+          </button>
+        </div>
       </section>
 
       <section
