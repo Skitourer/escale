@@ -91,6 +91,8 @@ Without installing anything: `python3 -m http.server 8000`.
   timetables.
 - `npm run station-names -- <jp|cn|kr|tw>` refreshes a country's station names from
   Wikidata.
+- The `Refresh data` workflow runs both commands monthly and opens a pull request when
+  the data changed.
 - `npm run coverage` refreshes the covered countries from Transitous' feed definitions.
 
 ## Limits

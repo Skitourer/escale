@@ -1,0 +1,64 @@
+name: Refresh data
+
+# Once a month, regenerates the covered countries (Transitous feed definitions) and the
+# station name dictionaries (Wikidata), and opens a pull request when they changed.
+on:
+  schedule:
+    # The 3rd of each month at 04:17 UTC: off the hour, when the sources are quiet.
+    - cron: "17 4 3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    # Uses the release bot GitHub App: its pull requests run the CI, unlike GITHUB_TOKEN's.
+    if: vars.RELEASE_APP_CLIENT_ID != ''
+    runs-on: ubuntu-latest
+    steps:
+      - id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run coverage
+      # One country failing (a Wikidata timeout) must not stop the others.
+      - name: Station names
+        run: |
+          for country in jp cn kr tw; do
+            npm run station-names -- "$country" ||
+              echo "::warning::Station names not refreshed for $country"
+          done
+      - run: npx prettier --write data
+      - name: Open a pull request if the data changed
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          if [ -z "$(git status --porcelain data)" ]; then
+            echo "Data unchanged."
+            exit 0
+          fi
+          branch="chore/refresh-data-$(date -u +%Y-%m)"
+          git config user.name "escale-release-bot[bot]"
+          git config user.email "362586600+escale-release-bot[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add data
+          git commit -m "chore: refresh covered countries and station names"
+          git push --force -u origin "$branch"
+          gh pr view "$branch" > /dev/null 2>&1 || gh pr create \
+            --base main \
+            --title "chore: refresh covered countries and station names" \
+            --body "Monthly refresh by the \`Refresh data\` workflow: \`npm run coverage\` (Transitous feed definitions) and \`npm run station-names\` (Wikidata). Check the counts in the diff before merging."

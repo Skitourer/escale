@@ -20,6 +20,9 @@ with a dedicated bot identity.
 - `release-please.yml` uses a token from a dedicated GitHub App, so release PRs trigger
   CI and the default token never needs write access. The job is skipped until the app
   exists.
+- `refresh-data.yml` (added 2026-11-29) reuses that app once a month to regenerate
+  `data/` (`npm run coverage`, `npm run station-names`) and open a pull request when it
+  changed; a country failing does not stop the others.
 
 ## Consequences
 
