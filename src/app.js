@@ -1258,10 +1258,14 @@ function start() {
     } catch {
       // Unreadable or tampered link: start from an empty journey, with the error visible.
       setStatus("status.badLink", {}, true);
+      renderAll();
+      renderSavedJourneys();
+      return;
     }
   }
   renderAll();
   renderSavedJourneys();
+  setStatus("status.welcome");
 }
 
 start();

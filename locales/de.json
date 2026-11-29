@@ -56,7 +56,8 @@
     "chooseDate": "Geben Sie ein Abfahrtsdatum an.",
     "noItinerary": "Keine Verbindung auf dieser Teilstrecke gefunden. Versuchen Sie eine andere Uhrzeit, einen Zwischenstopp oder lassen Sie Fernbusse zu.",
     "serviceDown": "Der Fahrplandienst antwortet nicht. Prüfen Sie die Verbindung und versuchen Sie es erneut.",
-    "badLink": "Dieser Reiselink ist nicht lesbar."
+    "badLink": "Dieser Reiselink ist nicht lesbar.",
+    "welcome": "Wählen Sie Abfahrts- und Ankunftsbahnhof und starten Sie die Suche. Tippen Sie dann bei einem Umsteigebahnhof auf „Hier halten“, um dort zu übernachten oder einige Stunden zu verbringen."
   },
   "errors": {
     "geocode": "Bahnhofssuche nicht verfügbar ({{status}})",
