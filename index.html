@@ -61,12 +61,29 @@
         <small data-i18n-html="app.tagline"
           >Trains en Europe<br />avec étapes choisies</small
         >
-        <select
-          id="language"
-          class="language"
-          aria-label="Langue"
-          data-i18n-aria-label="language.label"
-        ></select>
+        <label class="language-picker">
+          <!-- Globe: the usual sign for "language", recognisable whatever the language shown. -->
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path
+              d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"
+            />
+          </svg>
+          <select
+            id="language"
+            class="language"
+            aria-label="Langue"
+            data-i18n-aria-label="language.label"
+          ></select>
+        </label>
       </header>
 
       <section

@@ -132,9 +132,17 @@ header.brand {
 .wordmark span {
   color: var(--accent);
 }
+.language-picker {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  align-self: center;
+  order: 1;
+  margin-inline-start: auto;
+  color: var(--muted);
+}
 .language {
   flex: none;
-  align-self: center;
   width: auto;
   padding: 3px 6px;
   font-size: 12px;
@@ -142,8 +150,6 @@ header.brand {
   background: transparent;
   border: 1px solid var(--line);
   border-radius: 6px;
-  order: 1;
-  margin-inline-start: auto;
 }
 .brand small {
   flex: 1 1 100%;
