@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.5.0](https://github.com/Skitourer/escale/compare/v0.4.0...v0.5.0) (2026-11-29)
+
+
+### Features
+
+* covered countries box with a map and the list ([#45](https://github.com/Skitourer/escale/issues/45)) ([c97a6cc](https://github.com/Skitourer/escale/commit/c97a6cc7405251cb2d055a752a1ee338bf41fbbb))
+* globe icon next to the language picker ([#42](https://github.com/Skitourer/escale/issues/42)) ([1048cb0](https://github.com/Skitourer/escale/commit/1048cb077bf57746ab7eaac7e5a9a8ecab994ab7))
+* start a new journey from the logo or a discreet clear link, with undo ([#46](https://github.com/Skitourer/escale/issues/46)) ([05801fb](https://github.com/Skitourer/escale/commit/05801fbf8e2bb6cc3a90f4ad9cb6bb3a99451cf1))
+* tell cities from stations in the suggestions, with an icon ([#41](https://github.com/Skitourer/escale/issues/41)) ([da70d6c](https://github.com/Skitourer/escale/commit/da70d6c514e8d42ffe0bcef4e47d1b0eb6efcd55))
+
 ## [0.4.0](https://github.com/Skitourer/escale/compare/v0.3.0...v0.4.0) (2026-11-29)
 
 
