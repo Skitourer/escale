@@ -24,7 +24,8 @@
     "allStations": "{{city}} (toutes gares)",
     "stationCount_one": "{{count}} gare",
     "stationCount_many": "{{count}} gares",
-    "stationCount_other": "{{count}} gares"
+    "stationCount_other": "{{count}} gares",
+    "locate": "Utiliser ma position"
   },
   "stay": {
     "label": "Type d'arrêt",
@@ -58,7 +59,10 @@
     "noItinerary": "Aucun trajet trouvé sur ce tronçon. Essayez une autre heure, une étape intermédiaire ou d'autoriser les cars.",
     "serviceDown": "Le service d'horaires ne répond pas. Vérifiez la connexion et relancez.",
     "badLink": "Le lien de voyage est illisible.",
-    "welcome": "Choisissez vos gares de départ et d'arrivée et lancez la recherche, puis touchez « Étape ici » sur une gare de correspondance pour y dormir ou y passer quelques heures."
+    "welcome": "Choisissez vos gares de départ et d'arrivée et lancez la recherche, puis touchez « Étape ici » sur une gare de correspondance pour y dormir ou y passer quelques heures.",
+    "locating": "Recherche de votre position…",
+    "locationDenied": "Votre position n'est pas disponible : autorisez la localisation dans le navigateur, ou tapez une gare.",
+    "noStationNearby": "Aucune gare à moins de 5 km environ de votre position."
   },
   "errors": {
     "geocode": "Recherche de gare indisponible ({{status}})",

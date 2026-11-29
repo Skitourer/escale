@@ -298,22 +298,48 @@ function plannedStop(cluster) {
  * @returns {Station[]}
  */
 export function pickCityStations(stops, cityName) {
-  const mainLine = stops.filter((stop) =>
-    (stop.modes ?? []).some((mode) => MAIN_LINE_MODES.has(mode)),
-  );
-  return clusterStops(mainLine)
+  return clusterStops(stops.filter(isMainLineStop))
     .sort(compareClusters)
     .slice(0, MAX_STATION_REQUESTS)
-    .map((cluster) => {
-      const { stopId, lat, lon, tz } = plannedStop(cluster);
-      return {
-        id: stopId,
-        name: stationName(cluster, cityName),
-        lat,
-        lon,
-        ...(tz ? { tz } : {}),
-      };
-    });
+    .map((cluster) => toStation(cluster, cityName));
+}
+
+/** @param {MapStop} stop */
+const isMainLineStop = (stop) =>
+  (stop.modes ?? []).some((mode) => MAIN_LINE_MODES.has(mode));
+
+/**
+ * @param {MapStop[]} cluster Stops of one station.
+ * @param {string} cityName
+ * @returns {Station}
+ */
+function toStation(cluster, cityName) {
+  const { stopId, lat, lon, tz } = plannedStop(cluster);
+  return {
+    id: stopId,
+    name: stationName(cluster, cityName),
+    lat,
+    lon,
+    ...(tz ? { tz } : {}),
+  };
+}
+
+/**
+ * The main-line station closest to a point (the traveller's position, a tap on the
+ * map), or null when none is among the stops.
+ * @param {MapStop[]} stops Stops around the point.
+ * @param {{ lat: number, lon: number }} point
+ * @returns {Station | null}
+ */
+export function nearestStation(stops, point) {
+  /** @param {MapStop[]} cluster */
+  const distance = (cluster) =>
+    Math.min(...cluster.map((stop) => metresBetween(stop, point)));
+  const [nearest] = clusterStops(stops.filter(isMainLineStop)).sort(
+    (a, b) => distance(a) - distance(b),
+  );
+  // No city to name the station after: any name will do, the readable rules still apply.
+  return nearest ? toStation(nearest, "") : null;
 }
 
 /**

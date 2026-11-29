@@ -5,6 +5,7 @@ import {
   MAX_SUGGESTIONS,
   searchCityStations,
   searchItineraries,
+  searchNearbyStops,
   searchStations,
 } from "./api.js";
 import { byId, escapeHtml, inputById, toast } from "./dom.js";
@@ -33,6 +34,7 @@ import { createJourneyMap } from "./map.js";
 import { parseJourney } from "./journey.js";
 import {
   isCityStation,
+  nearestStation,
   pickCityStations,
   stationPairs,
   withStations,
@@ -197,6 +199,62 @@ const journeyMap = createJourneyMap("map", stopoverButton, () => i18n);
 
 /* ---------- Station input ---------- */
 
+/** The usual "my location" crosshair. */
+const LOCATE_ICON =
+  '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>';
+
+/** Position requests give up after this long (indoors, GPS can take a while). */
+const POSITION_TIMEOUT_MS = 15000;
+
+/** @returns {Promise<GeolocationPosition>} */
+function currentPosition() {
+  return new Promise((resolve, reject) =>
+    navigator.geolocation.getCurrentPosition(resolve, reject, {
+      timeout: POSITION_TIMEOUT_MS,
+      // A position from the last minutes is precise enough to find a station.
+      maximumAge: 5 * 60 * 1000,
+    }),
+  );
+}
+
+/**
+ * Fills a station field with the main-line station nearest to the traveller. The
+ * position is only used for one map search, never stored.
+ * @param {number} index
+ */
+async function fillWithNearestStation(index) {
+  if (!("geolocation" in navigator)) {
+    setStatus("status.locationDenied", {}, true);
+    return;
+  }
+  setStatus("status.locating", {}, false, true);
+  try {
+    const { coords } = await currentPosition();
+    const point = { lat: coords.latitude, lon: coords.longitude };
+    const stops = await searchNearbyStops({
+      ...point,
+      language: i18n.language,
+    });
+    const station = nearestStation(stops, point);
+    if (!station) {
+      setStatus("status.noStationNearby", {}, true);
+      return;
+    }
+    places[index] = station;
+    setStatus(null);
+    invalidateFrom(Math.max(0, index - 1));
+    renderRoute();
+    renderMap();
+  } catch (error) {
+    if (error instanceof GeolocationPositionError) {
+      setStatus("status.locationDenied", {}, true);
+      return;
+    }
+    const { key, params } = describeError(error);
+    setStatus(key, params, true);
+  }
+}
+
 /** @param {number} index */
 function stationField(index) {
   const wrapper = document.createElement("div");
@@ -213,7 +271,11 @@ function stationField(index) {
           : "route.stopover",
     ),
   );
-  wrapper.innerHTML = `<input type="text" id="pt-${index}" autocomplete="off" spellcheck="false" dir="auto" placeholder="${placeholder}" aria-label="${placeholder}" value="${escapeHtml(place ? placeLabel(place) : "")}">`;
+  const locateLabel = escapeHtml(i18n.t("route.locate"));
+  wrapper.innerHTML = `<div class="input-row"><input type="text" id="pt-${index}" autocomplete="off" spellcheck="false" dir="auto" placeholder="${placeholder}" aria-label="${placeholder}" value="${escapeHtml(place ? placeLabel(place) : "")}"><button type="button" class="locate" aria-label="${locateLabel}" title="${locateLabel}">${LOCATE_ICON}</button></div>`;
+  /** @type {HTMLButtonElement} */ (
+    wrapper.querySelector(".locate")
+  ).addEventListener("click", () => fillWithNearestStation(index));
   const input = /** @type {HTMLInputElement} */ (
     wrapper.querySelector("input")
   );

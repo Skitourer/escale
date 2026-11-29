@@ -25,7 +25,8 @@
     "stationCount_one": "{{count}} dworzec",
     "stationCount_few": "{{count}} dworce",
     "stationCount_many": "{{count}} dworców",
-    "stationCount_other": "{{count}} dworca"
+    "stationCount_other": "{{count}} dworca",
+    "locate": "Użyj mojej lokalizacji"
   },
   "stay": {
     "label": "Rodzaj postoju",
@@ -59,7 +60,10 @@
     "noItinerary": "Nie znaleziono połączenia na tym odcinku. Spróbuj innej godziny, dodatkowego postoju albo zezwól na autokary.",
     "serviceDown": "Serwis rozkładów jazdy nie odpowiada. Sprawdź połączenie i spróbuj ponownie.",
     "badLink": "Nie można odczytać linku do podróży.",
-    "welcome": "Wybierz stację początkową i docelową, uruchom wyszukiwanie, a potem dotknij „Postój tutaj” przy stacji przesiadkowej, aby tam przenocować lub spędzić kilka godzin."
+    "welcome": "Wybierz stację początkową i docelową, uruchom wyszukiwanie, a potem dotknij „Postój tutaj” przy stacji przesiadkowej, aby tam przenocować lub spędzić kilka godzin.",
+    "locating": "Ustalanie Twojej lokalizacji…",
+    "locationDenied": "Twoja lokalizacja jest niedostępna: zezwól przeglądarce na dostęp do lokalizacji albo wpisz stację.",
+    "noStationNearby": "Brak stacji kolejowej w promieniu około 5 km od Twojej lokalizacji."
   },
   "errors": {
     "geocode": "Wyszukiwanie stacji niedostępne ({{status}})",

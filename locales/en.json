@@ -23,7 +23,8 @@
     "add": "＋ Add a stopover",
     "allStations": "{{city}} (all stations)",
     "stationCount_one": "{{count}} station",
-    "stationCount_other": "{{count}} stations"
+    "stationCount_other": "{{count}} stations",
+    "locate": "Use my location"
   },
   "stay": {
     "label": "Kind of stop",
@@ -57,7 +58,10 @@
     "noItinerary": "No connection found on this segment. Try another time, an intermediate stopover or allow coaches.",
     "serviceDown": "The timetable service is not responding. Check your connection and try again.",
     "badLink": "This journey link cannot be read.",
-    "welcome": "Choose your departure and arrival stations and start the search, then tap “Stop here” on a transfer station to spend the night or a few hours there."
+    "welcome": "Choose your departure and arrival stations and start the search, then tap “Stop here” on a transfer station to spend the night or a few hours there.",
+    "locating": "Looking for your location…",
+    "locationDenied": "Your location is not available: allow location access in the browser, or type a station.",
+    "noStationNearby": "No train station within about 5 km of your location."
   },
   "errors": {
     "geocode": "Station search unavailable ({{status}})",
