@@ -412,6 +412,34 @@ html[dir="rtl"] .input-row input {
   align-self: flex-start;
   margin-inline-start: 30px;
 }
+.route-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+/* Discreet: muted, at the end of the journey card, only when there is something to clear. */
+.link-button.clear-journey {
+  align-self: center;
+  color: var(--muted);
+}
+.home {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+.toast button {
+  margin-inline-start: 8px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
 details.opts summary {
   cursor: pointer;
   color: var(--muted);

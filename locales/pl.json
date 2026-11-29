@@ -55,7 +55,11 @@
   "actions": {
     "search": "Szukaj pociągów",
     "swap": "⇅ Odwróć",
-    "swapTitle": "Odwróć podróż"
+    "swapTitle": "Odwróć podróż",
+    "newJourney": "Nowa podróż",
+    "clear": "Wyczyść podróż",
+    "cleared": "Podróż wyczyszczona",
+    "undo": "Cofnij"
   },
   "suggest": {
     "city": "Miasto",

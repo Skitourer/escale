@@ -55,7 +55,11 @@
   "actions": {
     "search": "Hledat vlaky",
     "swap": "⇅ Obrátit",
-    "swapTitle": "Obrátit cestu"
+    "swapTitle": "Obrátit cestu",
+    "newJourney": "Nová cesta",
+    "clear": "Vymazat cestu",
+    "cleared": "Cesta vymazána",
+    "undo": "Zpět"
   },
   "suggest": {
     "city": "Město",

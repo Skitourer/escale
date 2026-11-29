@@ -44,8 +44,9 @@ let toastTimer;
 /**
  * Shows a short message at the bottom of the screen.
  * @param {string} message
+ * @param {{ label: string, run: () => void }} [action] A button, e.g. to undo.
  */
-export function toast(message) {
+export function toast(message, action) {
   let element = document.querySelector(".toast");
   if (!element) {
     element = document.createElement("div");
@@ -54,7 +55,22 @@ export function toast(message) {
     document.body.appendChild(element);
   }
   element.textContent = message;
+  if (action) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = action.label;
+    const shown = element;
+    button.addEventListener("click", () => {
+      shown.remove();
+      action.run();
+    });
+    element.append(" ", button);
+  }
   clearTimeout(toastTimer);
   const shown = element;
-  toastTimer = setTimeout(() => shown.remove(), TOAST_DURATION_MS);
+  // Longer with an action, to leave time to use it.
+  toastTimer = setTimeout(
+    () => shown.remove(),
+    action ? 2 * TOAST_DURATION_MS : TOAST_DURATION_MS,
+  );
 }

@@ -53,7 +53,11 @@
   "actions": {
     "search": "Treinen zoeken",
     "swap": "⇅ Omdraaien",
-    "swapTitle": "Reis omdraaien"
+    "swapTitle": "Reis omdraaien",
+    "newJourney": "Nieuwe reis",
+    "clear": "Reis wissen",
+    "cleared": "Reis gewist",
+    "undo": "Ongedaan maken"
   },
   "suggest": {
     "city": "Stad",

@@ -54,7 +54,11 @@
   "actions": {
     "search": "Chercher les trains",
     "swap": "⇅ Inverser",
-    "swapTitle": "Inverser le voyage"
+    "swapTitle": "Inverser le voyage",
+    "newJourney": "Nouveau voyage",
+    "clear": "Effacer le voyage",
+    "cleared": "Voyage effacé",
+    "undo": "Annuler"
   },
   "suggest": {
     "city": "Ville",

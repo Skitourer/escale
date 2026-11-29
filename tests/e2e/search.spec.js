@@ -210,3 +210,27 @@ test("a point picked on the map gives its nearest station", async ({
   await expect(page.getByLabel("Ville étape")).toHaveValue("Testville North");
   expect(mapSearches).toHaveLength(2);
 });
+
+test("the logo and the clear link start a new journey, which can be undone", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const clear = page.getByRole("button", { name: "Effacer le voyage" });
+  await expect(clear).toBeHidden();
+  await chooseJourney(page);
+  await page.getByRole("button", { name: "Chercher les trains" }).click();
+  await expect(page.locator(".seg .it").first()).toBeVisible();
+
+  await clear.click();
+  await expect(page.getByLabel("Gare de départ")).toHaveValue("");
+  await expect(page.locator(".seg")).toHaveCount(0);
+  await expect(clear).toBeHidden();
+
+  await page.getByRole("button", { name: "Annuler" }).click();
+  await expect(page.getByLabel("Gare de départ")).toHaveValue("Alpha Central");
+  await expect(page.locator(".seg .it").first()).toBeVisible();
+
+  await page.getByRole("link", { name: "Escale" }).click();
+  await expect(page.getByLabel("Gare d'arrivée")).toHaveValue("");
+  await expect(page).toHaveURL(/\/$/);
+});

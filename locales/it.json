@@ -54,7 +54,11 @@
   "actions": {
     "search": "Cerca treni",
     "swap": "⇅ Inverti",
-    "swapTitle": "Inverti il viaggio"
+    "swapTitle": "Inverti il viaggio",
+    "newJourney": "Nuovo viaggio",
+    "clear": "Cancella il viaggio",
+    "cleared": "Viaggio cancellato",
+    "undo": "Annulla"
   },
   "suggest": {
     "city": "Città",

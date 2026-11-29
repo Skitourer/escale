@@ -1137,7 +1137,9 @@ function renderTimeline() {
   byId("share").addEventListener("click", shareJourney);
 }
 
+/** Redraws the map; called after every change of places, so it also updates the clear link. */
 function renderMap() {
+  byId("clearJourney").hidden = journeyIsEmpty();
   journeyMap.render(segments, places);
 }
 
@@ -1194,6 +1196,32 @@ function restore(journey, searchNow) {
   segments = [];
   renderAll();
   if (searchNow && places.every(Boolean)) searchFrom(0);
+}
+
+/** Whether the journey has anything the traveller entered. */
+const journeyIsEmpty = () =>
+  places.every((place) => !place) && places.length === 2;
+
+/**
+ * Starts a new journey: stations, stopovers and results are cleared (date, time and
+ * options stay). A toast offers to undo, since a tap on the logo is easy to make.
+ */
+function resetJourney() {
+  if (journeyIsEmpty()) return;
+  const previous = snapshot();
+  const hadResults = segments.length > 0;
+  searchRun++; // Answers of a search still running are ignored.
+  places = [null, null];
+  stays = [];
+  segments = [];
+  renderAll();
+  setStatus("status.welcome");
+  // A shared link would bring the old journey back on reload.
+  history.replaceState(null, "", location.pathname);
+  toast(i18n.t("actions.cleared"), {
+    label: i18n.t("actions.undo"),
+    run: () => restore(previous, hadResults),
+  });
 }
 
 function saveJourney() {
@@ -1352,6 +1380,12 @@ byId("activeModules").addEventListener("click", () => {
   );
   options.open = true;
   byId("modules").scrollIntoView({ behavior: "smooth", block: "center" });
+});
+byId("clearJourney").addEventListener("click", resetJourney);
+byId("home").addEventListener("click", (event) => {
+  // The link reloads the app without JavaScript; with it, no reload is needed.
+  event.preventDefault();
+  resetJourney();
 });
 byId("swap").addEventListener("click", () => {
   places.reverse();
