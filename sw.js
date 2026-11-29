@@ -4,7 +4,7 @@
 const worker = /** @type {ServiceWorkerGlobalScope} */ (
   /** @type {unknown} */ (self)
 );
-const CACHE = "escale-v6";
+const CACHE = "escale-v7";
 const SHELL = [
   "./",
   "./index.html",
@@ -71,7 +71,9 @@ worker.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
   // Network first, cache as a fallback.
   e.respondWith(
-    fetch(e.request)
+    // Revalidate with the server: GitHub Pages lets browsers reuse files for 10 minutes,
+    // which kept serving the previous version right after a deployment.
+    fetch(e.request, { cache: "no-cache" })
       .then((r) => {
         const copy = r.clone();
         caches.open(CACHE).then((c) => c.put(e.request, copy));
