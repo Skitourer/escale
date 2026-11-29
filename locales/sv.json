@@ -56,8 +56,7 @@
     "chooseDate": "Ange ett avresedatum.",
     "noItinerary": "Ingen förbindelse hittades på den här delsträckan. Prova en annan tid, ett extra uppehåll eller tillåt bussar.",
     "serviceDown": "Tidtabellstjänsten svarar inte. Kontrollera anslutningen och försök igen.",
-    "badLink": "Reselänken går inte att läsa.",
-    "example": "Exempel klart: Montpellier → Warszawa. Starta sökningen och tryck sedan på ”Stanna här” vid en bytesstation för att övernatta där."
+    "badLink": "Reselänken går inte att läsa."
   },
   "errors": {
     "geocode": "Stationssökning är inte tillgänglig ({{status}})",

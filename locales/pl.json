@@ -58,8 +58,7 @@
     "chooseDate": "Podaj datę odjazdu.",
     "noItinerary": "Nie znaleziono połączenia na tym odcinku. Spróbuj innej godziny, dodatkowego postoju albo zezwól na autokary.",
     "serviceDown": "Serwis rozkładów jazdy nie odpowiada. Sprawdź połączenie i spróbuj ponownie.",
-    "badLink": "Nie można odczytać linku do podróży.",
-    "example": "Przykład gotowy: Montpellier → Warszawa. Uruchom wyszukiwanie, a potem dotknij „Postój tutaj” przy stacji przesiadkowej, aby tam przenocować."
+    "badLink": "Nie można odczytać linku do podróży."
   },
   "errors": {
     "geocode": "Wyszukiwanie stacji niedostępne ({{status}})",

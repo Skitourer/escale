@@ -58,8 +58,7 @@
     "chooseDate": "Zadejte datum odjezdu.",
     "noItinerary": "Na tomto úseku nebylo nalezeno žádné spojení. Zkuste jiný čas, zastávku po cestě nebo povolte autobusy.",
     "serviceDown": "Služba jízdních řádů neodpovídá. Zkontrolujte připojení a zkuste to znovu.",
-    "badLink": "Odkaz na cestu nelze přečíst.",
-    "example": "Příklad připraven: Montpellier → Varšava. Spusťte hledání a pak na přestupní stanici klepněte na „Zastavit zde“, abyste tam přespali."
+    "badLink": "Odkaz na cestu nelze přečíst."
   },
   "errors": {
     "geocode": "Hledání stanic není k dispozici ({{status}})",

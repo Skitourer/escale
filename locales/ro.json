@@ -57,8 +57,7 @@
     "chooseDate": "Indică o dată de plecare.",
     "noItinerary": "Nu s-a găsit nicio legătură pe acest tronson. Încearcă altă oră, o oprire intermediară sau permite autocarele.",
     "serviceDown": "Serviciul de mersul trenurilor nu răspunde. Verifică conexiunea și încearcă din nou.",
-    "badLink": "Linkul călătoriei nu poate fi citit.",
-    "example": "Exemplu pregătit: Montpellier → Varșovia. Pornește căutarea, apoi atinge „Oprire aici” la o gară de schimbare ca să înnoptezi acolo."
+    "badLink": "Linkul călătoriei nu poate fi citit."
   },
   "errors": {
     "geocode": "Căutarea gărilor nu este disponibilă ({{status}})",
