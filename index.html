@@ -204,7 +204,27 @@
           >OpenStreetMap</a
         >. Vérifiez toujours un trajet auprès des opérateurs avant de réserver.
       </footer>
+      <button
+        class="link-button"
+        id="openAbout"
+        type="button"
+        data-i18n="about.open"
+      >
+        À propos et crédits
+      </button>
     </main>
+
+    <dialog id="about" class="about" aria-labelledby="aboutTitle">
+      <h2 id="aboutTitle" data-i18n="about.title">À propos d'Escale</h2>
+      <p class="about-thanks" data-i18n-html="about.transitous"></p>
+      <p data-i18n-html="about.thanks"></p>
+      <p data-i18n-html="about.map"></p>
+      <p data-i18n-html="about.code"></p>
+      <p class="about-note" data-i18n="about.translations"></p>
+      <form method="dialog">
+        <button class="btn primary" data-i18n="about.close">Fermer</button>
+      </form>
+    </dialog>
 
     <script
       src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"

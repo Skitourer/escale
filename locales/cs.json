@@ -137,6 +137,16 @@
     "FERRY": "Trajekt",
     "WALK": "Pěšky"
   },
+  "about": {
+    "open": "O aplikaci a poděkování",
+    "title": "O aplikaci Escale",
+    "transitous": "Escale existuje díky <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">Transitous</a>. Transitous odvádí tu podstatnou práci: shromažďuje otevřené jízdní řády dopravců z Evropy i odjinud a každé spojení počítá pomocí enginu MOTIS. Escale je jen jednoduché rozhraní k jeho API.",
+    "thanks": "Velké díky komunitě Transitous a všem, kdo zveřejňují otevřená dopravní data. Chcete-li pomoci, přispějte daty nebo podpořte projekt na <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">transitous.org</a>.",
+    "map": "Mapa © přispěvatelé <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>, zobrazená pomocí <a href=\"https://leafletjs.com/\" target=\"_blank\" rel=\"noopener\">Leaflet</a>.",
+    "code": "Vytvořil <a href=\"https://github.com/Skitourer\" target=\"_blank\" rel=\"noopener\">Skitourer</a>. Svobodný software pod licencí MIT: <a href=\"https://github.com/Skitourer/escale\" target=\"_blank\" rel=\"noopener\">zdrojový kód</a>.",
+    "translations": "Překlady kromě francouzštiny napsala AI a musí je zkontrolovat rodilí mluvčí: opravy jsou vítány.",
+    "close": "Zavřít"
+  },
   "footer": "Jízdní řády: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (otevřená data, bez cen a rezervací). Mapa © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Před rezervací si spojení vždy ověřte u dopravců.",
   "modules": {
     "title": "Cestuji s",

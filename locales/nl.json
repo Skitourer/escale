@@ -127,6 +127,16 @@
     "FERRY": "Veerboot",
     "WALK": "Lopen"
   },
+  "about": {
+    "open": "Over en dankwoord",
+    "title": "Over Escale",
+    "transitous": "Escale bestaat dankzij <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">Transitous</a>. Transitous doet het eigenlijke werk: het verzamelt de open dienstregelingen van vervoerders in Europa en daarbuiten, en berekent elke reis met de MOTIS-engine. Escale is slechts een eenvoudige interface voor zijn API.",
+    "thanks": "Heel veel dank aan de Transitous-gemeenschap en aan iedereen die open vervoersdata publiceert. Wil je helpen, draag dan data bij of steun het project op <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">transitous.org</a>.",
+    "map": "Kaart © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>-bijdragers, weergegeven met <a href=\"https://leafletjs.com/\" target=\"_blank\" rel=\"noopener\">Leaflet</a>.",
+    "code": "Gemaakt door <a href=\"https://github.com/Skitourer\" target=\"_blank\" rel=\"noopener\">Skitourer</a>. Vrije software onder MIT-licentie: <a href=\"https://github.com/Skitourer/escale\" target=\"_blank\" rel=\"noopener\">broncode</a>.",
+    "translations": "De vertalingen behalve het Frans zijn door een AI geschreven en moeten door moedertaalsprekers worden nagekeken: correcties zijn welkom.",
+    "close": "Sluiten"
+  },
   "footer": "Dienstregelingen: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (open data, zonder prijzen of boekingen). Kaart © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Controleer een verbinding altijd bij de vervoerders voordat je boekt.",
   "modules": {
     "title": "Reizen met",

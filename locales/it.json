@@ -132,6 +132,16 @@
     "FERRY": "Traghetto",
     "WALK": "A piedi"
   },
+  "about": {
+    "open": "Informazioni e crediti",
+    "title": "Informazioni su Escale",
+    "transitous": "Escale esiste grazie a <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">Transitous</a>. Transitous fa il lavoro essenziale: raccoglie gli orari aperti degli operatori di trasporto in Europa e oltre, e calcola ogni viaggio con il motore MOTIS. Escale è solo un'interfaccia semplice per la sua API.",
+    "thanks": "Un enorme grazie alla comunità di Transitous e a tutte le persone che pubblicano dati di trasporto aperti. Per aiutare, contribuisci ai dati o sostieni il progetto su <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">transitous.org</a>.",
+    "map": "Mappa © contributori di <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>, mostrata con <a href=\"https://leafletjs.com/\" target=\"_blank\" rel=\"noopener\">Leaflet</a>.",
+    "code": "Realizzato da <a href=\"https://github.com/Skitourer\" target=\"_blank\" rel=\"noopener\">Skitourer</a>. Software libero con licenza MIT: <a href=\"https://github.com/Skitourer/escale\" target=\"_blank\" rel=\"noopener\">codice sorgente</a>.",
+    "translations": "Le traduzioni diverse dal francese sono state scritte da un'IA e vanno riviste da madrelingua: le correzioni sono benvenute.",
+    "close": "Chiudi"
+  },
   "footer": "Orari: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (dati aperti, senza prezzi né prenotazioni). Mappa © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Verifica sempre un collegamento con gli operatori prima di prenotare.",
   "modules": {
     "title": "Viaggiare con",
