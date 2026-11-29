@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.0](https://github.com/Skitourer/escale/compare/v0.5.1...v0.6.0) (2026-11-29)
+
+
+### Features
+
+* Japanese station names in the app's language, from Wikidata ([#50](https://github.com/Skitourer/escale/issues/50)) ([2a03d57](https://github.com/Skitourer/escale/commit/2a03d57e1023dc77dca80eea5b7658f6fadd9f0a))
+* Japanese train names readable in the app's language ([#52](https://github.com/Skitourer/escale/issues/52)) ([ca6c8cf](https://github.com/Skitourer/escale/commit/ca6c8cfa186972b2562b738a00729f47071a0fec))
+
 ## [0.5.1](https://github.com/Skitourer/escale/compare/v0.5.0...v0.5.1) (2026-11-29)
 
 
