@@ -32,6 +32,7 @@ import {
   translatePage,
 } from "./locale.js";
 import { createCoverageMap, createJourneyMap } from "./map.js";
+import { calendarEvents, toIcs } from "./calendar.js";
 import { countryNames } from "./coverage.js";
 import { indexByNative, nameCountry, translatedName } from "./station-names.js";
 import { japaneseTrainName } from "./japanese.js";
@@ -1240,11 +1241,39 @@ function renderTimeline() {
       .join("");
     html += `<div class="day"><h3>${escapeHtml(formatDay(date, i18n.language))}</h3><ol>${items}</ol></div>`;
   }
-  html += `<div class="actions"><button class="btn small" type="button" id="save">${i18n.html("timeline.save")}</button><button class="btn small" type="button" id="share">${i18n.html("timeline.share")}</button></div>`;
+  html += `<div class="actions"><button class="btn small" type="button" id="save">${i18n.html("timeline.save")}</button><button class="btn small" type="button" id="share">${i18n.html("timeline.share")}</button><button class="btn small" type="button" id="calendar">${i18n.html("timeline.calendar")}</button></div>`;
   box.innerHTML = html;
   box.hidden = false;
   byId("save").addEventListener("click", saveJourney);
   byId("share").addEventListener("click", shareJourney);
+  byId("calendar").addEventListener("click", () => downloadCalendar(chosen));
+}
+
+/**
+ * Downloads the journey as an .ics file: phones and computers open it with their
+ * calendar app. Nothing leaves the device.
+ * @param {Itinerary[]} chosen Selected itinerary of each segment.
+ */
+function downloadCalendar(chosen) {
+  const events = calendarEvents(
+    chosen,
+    /** @type {Place[]} */ (places),
+    stays,
+    {
+      train: (leg) => legLabel(leg, i18n),
+      night: (place) => i18n.t("calendar.nightAt", { place }),
+      pause: (place) => i18n.t("calendar.breakAt", { place }),
+    },
+  );
+  const file = new Blob([toIcs(events, Date.now())], {
+    type: "text/calendar;charset=utf-8",
+  });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = `escale-${chosen[0].startTime.slice(0, 10)}.ics`;
+  link.click();
+  // Revoked after the click has started the download.
+  setTimeout(() => URL.revokeObjectURL(link.href), 0);
 }
 
 /** Redraws the map; called after every change of places, so it also updates the clear link. */

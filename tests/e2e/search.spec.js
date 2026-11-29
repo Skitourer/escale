@@ -271,3 +271,21 @@ test("a Cyrillic station is spelled in Latin letters, with its original name", a
     "Kyiv-Pasazhyrskyi (Київ-Пасажирський)",
   );
 });
+
+test("the journey can be added to a calendar as an .ics file", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await chooseJourney(page);
+  await page.getByRole("button", { name: "Chercher les trains" }).click();
+  await expect(page.locator("#frise")).toBeVisible();
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Ajouter à l'agenda" }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toMatch(/^escale-\d{4}-\d{2}-\d{2}\.ics$/);
+  const stream = await file.createReadStream();
+  let ics = "";
+  for await (const chunk of stream) ics += chunk;
+  expect(ics).toContain("BEGIN:VEVENT");
+  expect(ics).toContain("SUMMARY:Fast 100 · Station alpha → Gamma Junction");
+});

@@ -116,6 +116,7 @@
     "breakAt": "v <b>{{place}}</b> · {{duration}}",
     "save": "Uložit tuto cestu",
     "share": "Kopírovat odkaz",
+    "calendar": "Přidat do kalendáře",
     "trains_one": "<b>{{count}}</b> vlak",
     "trains_few": "<b>{{count}}</b> vlaky",
     "trains_many": "<b>{{count}}</b> vlaku",
@@ -165,6 +166,10 @@
     "semiExpress": "Poloexpres",
     "express": "Expres",
     "limitedExpress": "Limitovaný expres"
+  },
+  "calendar": {
+    "nightAt": "Noc: {{place}}",
+    "breakAt": "Přestávka: {{place}}"
   },
   "coverage": {
     "open": "Pokryté země",

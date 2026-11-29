@@ -110,6 +110,7 @@
     "breakAt": "i <b>{{place}}</b> · {{duration}}",
     "save": "Spara den här resan",
     "share": "Kopiera länken",
+    "calendar": "Lägg till i kalendern",
     "trains_one": "<b>{{count}}</b> tåg",
     "trains_other": "<b>{{count}}</b> tåg",
     "nights_one": "<b>{{count}}</b> övernattning längs vägen",
@@ -155,6 +156,10 @@
     "semiExpress": "Halvexpress",
     "express": "Express",
     "limitedExpress": "Limited Express"
+  },
+  "calendar": {
+    "nightAt": "Natt i {{place}}",
+    "breakAt": "Paus i {{place}}"
   },
   "coverage": {
     "open": "Täckta länder",

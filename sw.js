@@ -4,7 +4,7 @@
 const worker = /** @type {ServiceWorkerGlobalScope} */ (
   /** @type {unknown} */ (self)
 );
-const CACHE = "escale-v12";
+const CACHE = "escale-v13";
 const SHELL = [
   "./",
   "./index.html",
@@ -15,6 +15,7 @@ const SHELL = [
   "./icons/mark.svg",
   "./src/api.js",
   "./src/app.js",
+  "./src/calendar.js",
   "./src/cities.js",
   "./src/coverage.js",
   "./src/dom.js",

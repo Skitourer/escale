@@ -113,6 +113,7 @@
     "breakAt": "în <b>{{place}}</b> · {{duration}}",
     "save": "Salvează această călătorie",
     "share": "Copiază linkul",
+    "calendar": "Adaugă în calendar",
     "trains_one": "<b>{{count}}</b> tren",
     "trains_few": "<b>{{count}}</b> trenuri",
     "trains_other": "<b>{{count}}</b> de trenuri",
@@ -160,6 +161,10 @@
     "semiExpress": "Semi-expres",
     "express": "Expres",
     "limitedExpress": "Expres limitat"
+  },
+  "calendar": {
+    "nightAt": "Noapte în {{place}}",
+    "breakAt": "Pauză în {{place}}"
   },
   "coverage": {
     "open": "Țări acoperite",

@@ -118,7 +118,8 @@
     "nightAt": "à <b>{{place}}</b> · {{duration}} sur place",
     "breakAt": "à <b>{{place}}</b> · {{duration}}",
     "save": "Enregistrer ce voyage",
-    "share": "Copier le lien"
+    "share": "Copier le lien",
+    "calendar": "Ajouter à l'agenda"
   },
   "share": {
     "copied": "Lien copié",
@@ -160,6 +161,10 @@
     "semiExpress": "Semi-express",
     "express": "Express",
     "limitedExpress": "Express limité"
+  },
+  "calendar": {
+    "nightAt": "Nuit à {{place}}",
+    "breakAt": "Pause à {{place}}"
   },
   "coverage": {
     "open": "Pays couverts",

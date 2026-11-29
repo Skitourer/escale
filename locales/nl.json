@@ -110,6 +110,7 @@
     "breakAt": "in <b>{{place}}</b> · {{duration}}",
     "save": "Deze reis opslaan",
     "share": "Link kopiëren",
+    "calendar": "Toevoegen aan agenda",
     "trains_one": "<b>{{count}}</b> trein",
     "trains_other": "<b>{{count}}</b> treinen",
     "nights_one": "<b>{{count}}</b> overnachting onderweg",
@@ -155,6 +156,10 @@
     "semiExpress": "Semi-expres",
     "express": "Expres",
     "limitedExpress": "Limited Express"
+  },
+  "calendar": {
+    "nightAt": "Nacht in {{place}}",
+    "breakAt": "Pauze in {{place}}"
   },
   "coverage": {
     "open": "Gedekte landen",

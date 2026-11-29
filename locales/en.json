@@ -113,7 +113,8 @@
     "nightAt": "in <b>{{place}}</b> · {{duration}} there",
     "breakAt": "in <b>{{place}}</b> · {{duration}}",
     "save": "Save this journey",
-    "share": "Copy the link"
+    "share": "Copy the link",
+    "calendar": "Add to calendar"
   },
   "share": {
     "copied": "Link copied",
@@ -155,6 +156,10 @@
     "semiExpress": "Semi Express",
     "express": "Express",
     "limitedExpress": "Limited Express"
+  },
+  "calendar": {
+    "nightAt": "Night in {{place}}",
+    "breakAt": "Break in {{place}}"
   },
   "coverage": {
     "open": "Covered countries",
