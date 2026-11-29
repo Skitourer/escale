@@ -140,6 +140,15 @@
     "FERRY": "Ferry",
     "WALK": "Walk"
   },
+  "coverage": {
+    "open": "Covered countries",
+    "title": "Covered countries",
+    "intro": "Coloured countries have timetables in Transitous. Coverage is not always complete: some countries share only part of their operators, sometimes only city transport.",
+    "more": "Details by region and data source on <a href=\"https://transitous.org/sources/\" target=\"_blank\" rel=\"noopener\">transitous.org</a>.",
+    "updated": "List updated on {{date}}.",
+    "unavailable": "The list of countries could not be loaded.",
+    "close": "Close"
+  },
   "about": {
     "open": "About and credits",
     "title": "About Escale",

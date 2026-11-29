@@ -172,3 +172,34 @@ export function createJourneyMap(
 
   return { render, applyTheme };
 }
+
+/** Europe, where Escale is meant for; the rest of the world is a pan away. */
+const EUROPE_BOUNDS = /** @type {[[number, number], [number, number]]} */ ([
+  [35, -11],
+  [71, 40],
+]);
+
+/**
+ * Overview map of the countries Transitous covers: outlines only, no tiles, so that
+ * opening it costs no request beyond the two data files.
+ * @param {HTMLElement} element
+ * @param {GeoJSON.FeatureCollection} outlines Country outlines, `properties.code` set.
+ * @param {Set<string>} covered Codes of covered countries.
+ */
+export function createCoverageMap(element, outlines, covered) {
+  const map = L.map(element, { attributionControl: true });
+  map.attributionControl.setPrefix(false);
+  L.geoJSON(outlines, {
+    attribution: "Natural Earth",
+    style: (feature) => ({
+      color: cssVariable("--surface"),
+      weight: 0.6,
+      fillOpacity: 1,
+      fillColor: covered.has(String(feature?.properties?.code))
+        ? cssVariable("--accent")
+        : cssVariable("--line"),
+    }),
+  }).addTo(map);
+  map.fitBounds(EUROPE_BOUNDS);
+  return map;
+}

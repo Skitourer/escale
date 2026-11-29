@@ -47,3 +47,21 @@ test("the about box thanks Transitous first and closes with Escape", async ({
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
 });
+
+test("the covered countries box shows the map and the list", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Pays couverts" }).click();
+  const dialog = page.getByRole("dialog", { name: "Pays couverts" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator("#coverageList")).toContainText("France");
+  // Outlines off screen are drawn empty: check the drawing, not one country.
+  await expect(dialog.locator("#coverageMap svg")).toBeVisible();
+  expect(await dialog.locator("#coverageMap path").count()).toBeGreaterThan(
+    100,
+  );
+  await expect(dialog.locator("#coverageUpdated")).toContainText(
+    "Liste mise à jour le",
+  );
+});

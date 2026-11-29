@@ -140,6 +140,15 @@
     "FERRY": "Fähre",
     "WALK": "Zu Fuß"
   },
+  "coverage": {
+    "open": "Abgedeckte Länder",
+    "title": "Abgedeckte Länder",
+    "intro": "Farbig markierte Länder haben Fahrpläne in Transitous. Die Abdeckung ist nicht immer vollständig: Manche Länder teilen nur einen Teil ihrer Verkehrsunternehmen, manchmal nur den Stadtverkehr.",
+    "more": "Details nach Region und Datenquelle auf <a href=\"https://transitous.org/sources/\" target=\"_blank\" rel=\"noopener\">transitous.org</a>.",
+    "updated": "Liste aktualisiert am {{date}}.",
+    "unavailable": "Die Länderliste konnte nicht geladen werden.",
+    "close": "Schließen"
+  },
   "about": {
     "open": "Über Escale und Danksagung",
     "title": "Über Escale",

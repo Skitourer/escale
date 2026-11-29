@@ -150,6 +150,15 @@
     "FERRY": "Prom",
     "WALK": "Pieszo"
   },
+  "coverage": {
+    "open": "Obsługiwane kraje",
+    "title": "Obsługiwane kraje",
+    "intro": "Kraje zaznaczone kolorem mają rozkłady w Transitous. Zasięg nie zawsze jest pełny: niektóre kraje udostępniają dane tylko części przewoźników, czasem tylko komunikacji miejskiej.",
+    "more": "Szczegóły według regionu i źródła danych na <a href=\"https://transitous.org/sources/\" target=\"_blank\" rel=\"noopener\">transitous.org</a>.",
+    "updated": "Lista zaktualizowana: {{date}}.",
+    "unavailable": "Nie udało się wczytać listy krajów.",
+    "close": "Zamknij"
+  },
   "about": {
     "open": "O aplikacji i podziękowania",
     "title": "O aplikacji Escale",

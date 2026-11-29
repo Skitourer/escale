@@ -145,6 +145,15 @@
     "FERRY": "Ferri",
     "WALK": "A pie"
   },
+  "coverage": {
+    "open": "Países cubiertos",
+    "title": "Países cubiertos",
+    "intro": "Los países en color tienen horarios en Transitous. La cobertura no siempre es completa: algunos países solo comparten parte de sus operadores, a veces solo el transporte urbano.",
+    "more": "El detalle por región y fuente de datos está en <a href=\"https://transitous.org/sources/\" target=\"_blank\" rel=\"noopener\">transitous.org</a>.",
+    "updated": "Lista actualizada el {{date}}.",
+    "unavailable": "No se pudo cargar la lista de países.",
+    "close": "Cerrar"
+  },
   "about": {
     "open": "Acerca de y créditos",
     "title": "Acerca de Escale",

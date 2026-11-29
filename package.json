@@ -17,7 +17,8 @@
     "test:e2e": "playwright test",
     "check": "npm run format:check && npm run typecheck && npm test && npm run test:e2e",
     "screenshot": "node scripts/screenshot.js",
-    "icons": "node scripts/icons.js"
+    "icons": "node scripts/icons.js",
+    "coverage": "node scripts/coverage.js"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",

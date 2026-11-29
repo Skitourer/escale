@@ -140,6 +140,15 @@
     "FERRY": "Färja",
     "WALK": "Gång"
   },
+  "coverage": {
+    "open": "Täckta länder",
+    "title": "Täckta länder",
+    "intro": "Färgade länder har tidtabeller i Transitous. Täckningen är inte alltid fullständig: vissa länder delar bara en del av sina trafikföretag, ibland bara stadstrafik.",
+    "more": "Detaljer per region och datakälla finns på <a href=\"https://transitous.org/sources/\" target=\"_blank\" rel=\"noopener\">transitous.org</a>.",
+    "updated": "Listan uppdaterad {{date}}.",
+    "unavailable": "Det gick inte att läsa in listan över länder.",
+    "close": "Stäng"
+  },
   "about": {
     "open": "Om och tack",
     "title": "Om Escale",

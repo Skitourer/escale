@@ -150,6 +150,15 @@
     "FERRY": "Trajekt",
     "WALK": "Pěšky"
   },
+  "coverage": {
+    "open": "Pokryté země",
+    "title": "Pokryté země",
+    "intro": "Barevně vyznačené země mají jízdní řády v Transitous. Pokrytí není vždy úplné: některé země sdílejí jen část dopravců, někdy jen městskou dopravu.",
+    "more": "Podrobnosti podle regionů a zdrojů dat najdete na <a href=\"https://transitous.org/sources/\" target=\"_blank\" rel=\"noopener\">transitous.org</a>.",
+    "updated": "Seznam aktualizován {{date}}.",
+    "unavailable": "Seznam zemí se nepodařilo načíst.",
+    "close": "Zavřít"
+  },
   "about": {
     "open": "O aplikaci a poděkování",
     "title": "O aplikaci Escale",
