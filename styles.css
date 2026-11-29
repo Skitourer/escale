@@ -9,12 +9,12 @@ Vocabulaire visuel des tableaux de départ : noms de gare en condensé, horaires
   --line: #d7ddd9;
   --accent: #0b5d8c;
   --accent-ink: #ffffff;
-  --night: #b57f00;
+  --night: #8a5f00;
   --night-bg: #fbf1d6;
   --danger: #b3261e;
   --m-hsr: #0b5d8c;
   --m-ld: #6a3fb0;
-  --m-reg: #1f8a5b;
+  --m-reg: #1a7a50;
   --m-bus: #c2561a;
   --m-other: #6b7580;
   --f-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
@@ -518,6 +518,15 @@ details.opts summary {
   justify-content: space-between;
   align-items: baseline;
   gap: 8px;
+  /* A button that looks like the card's first line. */
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
 }
 .times {
   font: 700 18px/1 var(--f-mono);
@@ -820,6 +829,14 @@ footer a {
 }
 .leaflet-container {
   font-family: var(--f-body);
+}
+/* Leaflet's own attribution colours lack contrast in dark mode. */
+.leaflet-container .leaflet-control-attribution {
+  background: var(--surface);
+  color: var(--muted);
+}
+.leaflet-control-attribution a {
+  color: var(--accent);
 }
 .dark-tiles .base-tiles {
   filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.88)

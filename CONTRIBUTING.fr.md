@@ -17,7 +17,8 @@ uvx pre-commit install            # hooks : gitleaks, prettier, types
 ```
 
 Avant d'ouvrir une pull request, lancer `npm run check` (formatage, types, tests
-unitaires et de bout en bout). Choix de l'outillage :
+unitaires et de bout en bout, dont un audit d'accessibilité avec axe : WCAG 2.1 AA, deux
+thèmes et écriture de droite à gauche). Choix de l'outillage :
 [ADR 0001](docs/adr/0001-javascript-tooling.fr.md).
 
 ## Méthode de travail
