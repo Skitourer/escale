@@ -54,10 +54,11 @@ const STATION_WORDS = {
  * @param {string} language
  */
 export function bareLabel(label, language) {
-  return label
-    .replace(/\s*[(（][^)）]*[)）]$/, "")
-    .replace(STATION_WORDS[language] ?? /$^/, "")
-    .trim();
+  const withoutBrackets = label.replace(/\s*[(（][^)）]*[)）]$/, "");
+  const stationWord = STATION_WORDS[language];
+  return (
+    stationWord ? withoutBrackets.replace(stationWord, "") : withoutBrackets
+  ).trim();
 }
 
 /**
