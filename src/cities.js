@@ -98,6 +98,29 @@ export function cityGroups(matches, query) {
     });
 }
 
+/**
+ * The town to offer as "all stations" from a place search: the first answer (the
+ * geocoder ranks European towns first) when its name starts with the typed text. Its
+ * stations are still to be found (map search).
+ * @param {GeocodeMatch[]} places
+ * @param {string} query
+ * @returns {Place | null}
+ */
+export function townFromPlaces(places, query) {
+  const [first] = places;
+  if (!first || first.type !== "PLACE") return null;
+  if (!simplify(first.name).startsWith(simplify(query))) return null;
+  return {
+    id: `city:${first.country ?? ""}:${first.name}`,
+    name: first.name,
+    lat: first.lat,
+    lon: first.lon,
+    ...(first.tz ? { tz: first.tz } : {}),
+    ...(first.country ? { country: first.country } : {}),
+    stations: [],
+  };
+}
+
 /** @param {number[]} values */
 function average(values) {
   return values.reduce((sum, value) => sum + value, 0) / values.length;
@@ -213,29 +236,48 @@ function compareClusters(a, b) {
 }
 
 /**
+ * "ROMA TERMINI" as "Roma Termini": some feeds write every name in capitals.
+ * @param {string} name
+ */
+function readableCase(name) {
+  if (name !== name.toUpperCase() || name === name.toLowerCase()) return name;
+  return name
+    .toLowerCase()
+    .replace(
+      /(^|[\s\-.'(/])(\p{L})/gu,
+      (_, before, letter) => before + letter.toUpperCase(),
+    );
+}
+
+/**
  * Readable name of a station: one that names the city ("Paris-Nord" rather than
- * "Magenta", an RER stop next to it), not in capitals, the base of other names ("Paris
- * Gare de Lyon" rather than "Paris-Gare-de-Lyon", given "Paris Gare de Lyon Hall 1 - 2"),
- * the shortest.
+ * "Magenta", an RER stop next to it), else the name of its long-distance stop ("Roma
+ * Ostiense" rather than "Porta San Paolo", the suburban stop next to it), not in
+ * capitals, the base of other names ("Paris Gare de Lyon" rather than
+ * "Paris-Gare-de-Lyon", given "Paris Gare de Lyon Hall 1 - 2"), the shortest.
  * @param {MapStop[]} cluster
  * @param {string} cityName
  */
 function stationName(cluster, cityName) {
   const city = simplify(cityName);
   const names = [...new Set(cluster.map((stop) => stop.name))];
+  const longDistanceNames = new Set(
+    cluster.filter(servesLongDistance).map((stop) => stop.name),
+  );
   /** @param {string} name */
   const score = (name) =>
-    (simplify(name).includes(city) ? 0 : 2) +
+    (simplify(name).includes(city) ? 0 : longDistanceNames.has(name) ? 2 : 4) +
     (name === name.toUpperCase() ? 1 : 0);
   /** @param {string} name */
   const longerVariants = (name) =>
     names.filter((other) => other.startsWith(`${name} `)).length;
-  return names.sort(
+  const [best] = names.sort(
     (a, b) =>
       score(a) - score(b) ||
       longerVariants(b) - longerVariants(a) ||
       a.length - b.length,
-  )[0];
+  );
+  return readableCase(best);
 }
 
 /**

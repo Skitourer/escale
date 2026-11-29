@@ -6,6 +6,7 @@ import {
   pickCityStations,
   stationPairs,
   stationsOf,
+  townFromPlaces,
   withStations,
 } from "../../src/cities.js";
 
@@ -242,6 +243,21 @@ describe("pickCityStations", () => {
     ]);
   });
 
+  it("names a station after its long-distance stop, without capitals, when the city is named otherwise", () => {
+    /** @type {[number, number]} */
+    const ostiense = [41.8722, 12.4836];
+    const picked = pickCityStations(
+      [
+        stop("lazio_1", "Porta San Paolo", ostiense, 0.01, ["REGIONAL_RAIL"]),
+        stop("trenitalia_1", "ROMA OSTIENSE", ostiense, 0.005, [
+          "LONG_DISTANCE",
+        ]),
+      ],
+      "Rome",
+    );
+    expect(picked.map((station) => station.name)).toEqual(["Roma Ostiense"]);
+  });
+
   it("ranks hubs listed by many feeds above busy suburban stops, at most 6", () => {
     const hub = stop("normandy_1", "Paris Saint-Lazare", saintLazare, 0.0095, [
       "REGIONAL_RAIL",
@@ -300,5 +316,36 @@ describe("withStations", () => {
   it("falls back to the single station, or keeps the city when nothing was found", () => {
     expect(withStations(city, [north])).toEqual({ ...north, country: "FR" });
     expect(withStations(city, [])).toBe(city);
+  });
+});
+
+describe("townFromPlaces", () => {
+  /** @type {GeocodeMatch} */
+  const rome = {
+    type: "PLACE",
+    id: "node/72959652",
+    name: "Rome",
+    lat: 41.89,
+    lon: 12.48,
+    tz: "Europe/Rome",
+    country: "IT",
+  };
+
+  it("offers the first town as a city whose stations are still to find", () => {
+    expect(townFromPlaces([rome], "rome")).toEqual({
+      id: "city:IT:Rome",
+      name: "Rome",
+      lat: 41.89,
+      lon: 12.48,
+      tz: "Europe/Rome",
+      country: "IT",
+      stations: [],
+    });
+  });
+
+  it("ignores towns whose name does not start with the typed text", () => {
+    expect(townFromPlaces([rome], "roma")).toBeNull();
+    expect(townFromPlaces([], "rome")).toBeNull();
+    expect(townFromPlaces([{ ...rome, type: "STOP" }], "rome")).toBeNull();
   });
 });

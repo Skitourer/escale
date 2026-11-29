@@ -1,6 +1,6 @@
 /** Transitous (MOTIS 2) API client: https://transitous.org/api/ */
 
-import { cityGroups } from "./cities.js";
+import { cityGroups, townFromPlaces } from "./cities.js";
 import { cleanItineraries } from "./itinerary.js";
 import { moduleParameters } from "./modules.js";
 
@@ -58,6 +58,51 @@ export function geocodeUrl({ text, language, railOnly }) {
 }
 
 /**
+ * Town search request: stations carry local names ("Roma Termini"), so "Rome" is only
+ * found as a place, named in the user's language.
+ * @param {{ text: string, language: string }} request
+ */
+export function placesUrl({ text, language }) {
+  const url = new URL(API_BASE + GEOCODE_PATH);
+  url.searchParams.set("text", text);
+  url.searchParams.set("language", language);
+  url.searchParams.set("type", "PLACE");
+  url.searchParams.set("place", EUROPE_BIAS);
+  return url;
+}
+
+/** Shortest text for which towns are searched too: shorter ones match too many. */
+const MIN_TOWN_QUERY_LENGTH = 3;
+
+/**
+ * @param {URL} url
+ * @param {AbortSignal | undefined} signal
+ * @returns {Promise<import("./types.js").GeocodeMatch[]>}
+ */
+async function geocode(url, signal) {
+  const response = await fetch(url, { signal });
+  if (!response.ok) throw new ApiError("geocode", response.status);
+  return response.json();
+}
+
+/**
+ * Towns matching the text; a failure only loses the town, stations are still listed.
+ * @param {{ text: string, language: string }} request
+ * @param {AbortSignal | undefined} signal
+ */
+async function searchPlaces(request, signal) {
+  if (request.text.length < MIN_TOWN_QUERY_LENGTH) return [];
+  try {
+    return await geocode(placesUrl(request), signal);
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "AbortError")
+      throw error;
+    console.warn("Town search unavailable", error);
+    return [];
+  }
+}
+
+/**
  * @param {{ fromId: string, toId: string, departureMs: number, options: import("./types.js").SearchOptions, language: string }} request
  */
 export function planUrl({ fromId, toId, departureMs, options, language }) {
@@ -109,12 +154,13 @@ export function rankStations(matches) {
  * @param {Parameters<typeof geocodeUrl>[0] & { signal?: AbortSignal }} request
  */
 export async function searchStations({ signal, ...request }) {
-  const response = await fetch(geocodeUrl(request), { signal });
-  if (!response.ok) throw new ApiError("geocode", response.status);
-  /** @type {import("./types.js").GeocodeMatch[]} */
-  const matches = await response.json();
+  const [matches, places] = await Promise.all([
+    geocode(geocodeUrl(request), signal),
+    searchPlaces(request, signal),
+  ]);
   return {
     cities: cityGroups(matches, request.text),
+    town: townFromPlaces(places, request.text),
     stations: rankStations(matches),
   };
 }

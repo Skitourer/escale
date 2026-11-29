@@ -3,6 +3,7 @@ import {
   ApiError,
   cityStationsUrl,
   geocodeUrl,
+  placesUrl,
   planUrl,
   rankStations,
   searchItineraries,
@@ -22,6 +23,17 @@ describe("request URLs", () => {
       language: "de",
       type: "STOP",
       mode: "HIGHSPEED_RAIL,LONG_DISTANCE,NIGHT_RAIL,REGIONAL_RAIL,SUBURBAN",
+      place: "50.1,9.7",
+    });
+  });
+
+  it("asks for towns near Europe first, in the user's language", () => {
+    const url = placesUrl({ text: "Rome", language: "fr" });
+    expect(url.pathname).toBe("/api/v1/geocode");
+    expect(Object.fromEntries(url.searchParams)).toMatchObject({
+      text: "Rome",
+      language: "fr",
+      type: "PLACE",
       place: "50.1,9.7",
     });
   });
@@ -204,7 +216,52 @@ describe("successful requests", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(body)));
     await expect(
       searchStations({ text: "Alp", language: "fr", railOnly: true }),
-    ).resolves.toEqual({ cities: [], stations: body });
+    ).resolves.toEqual({ cities: [], town: null, stations: body });
+  });
+
+  it("adds the town found by name, without asking for towns on two letters", async () => {
+    const rome = {
+      type: "PLACE",
+      id: "node/1",
+      name: "Rome",
+      lat: 41.9,
+      lon: 12.5,
+      country: "IT",
+    };
+    const fetchMock = vi.fn((/** @type {URL} */ url) =>
+      Promise.resolve(
+        Response.json(url.searchParams.get("type") === "PLACE" ? [rome] : []),
+      ),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const found = await searchStations({
+      text: "Rom",
+      language: "fr",
+      railOnly: true,
+    });
+    expect(found.town).toMatchObject({ name: "Rome", country: "IT" });
+
+    fetchMock.mockClear();
+    await searchStations({ text: "Ro", language: "fr", railOnly: true });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("still lists stations when the town search fails", async () => {
+    const body = [{ type: "STOP", id: "a", name: "Alpha", lat: 0, lon: 0 }];
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((/** @type {URL} */ url) =>
+        Promise.resolve(
+          url.searchParams.get("type") === "PLACE"
+            ? new Response("", { status: 503 })
+            : Response.json(body),
+        ),
+      ),
+    );
+    await expect(
+      searchStations({ text: "Alp", language: "fr", railOnly: true }),
+    ).resolves.toEqual({ cities: [], town: null, stations: body });
   });
 
   it("returns cleaned itineraries and tolerates a missing list", async () => {

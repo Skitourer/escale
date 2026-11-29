@@ -109,6 +109,22 @@ function testvilleStop(id, importance, modes = ["LONG_DISTANCE"]) {
  * @param {URL} url
  */
 export function geocodeResponse(url) {
+  if (url.searchParams.get("type") === "PLACE") {
+    // Only "Rome" is known as a town; its stations are those of the map search.
+    return url.searchParams.get("text")?.startsWith("Rom")
+      ? [
+          {
+            type: "PLACE",
+            id: "node/1",
+            name: "Rome",
+            lat: 48,
+            lon: 2,
+            tz: "Europe/Rome",
+            country: "IT",
+          },
+        ]
+      : [];
+  }
   if (url.searchParams.get("text")?.startsWith("Testville")) {
     return [
       testvilleStop("North", 0.9),
