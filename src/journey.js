@@ -83,7 +83,7 @@ function isTimeZone(timeZone) {
  * @param {unknown} value
  * @returns {import("./types.js").Place | null}
  */
-function parsePlace(value) {
+export function parsePlace(value) {
   if (value === null) return null;
   check(isRecord(value), "place is not an object");
   const place = /** @type {Record<string, unknown>} */ (value);

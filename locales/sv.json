@@ -30,7 +30,9 @@
     "allStations": "{{city}} (alla stationer)",
     "stationCount_one": "{{count}} station",
     "stationCount_other": "{{count}} stationer",
-    "locate": "Använd min plats"
+    "locate": "Använd min plats",
+    "favoriteAdd": "Lägg till i favoriter",
+    "favoriteRemove": "Ta bort från favoriter"
   },
   "stay": {
     "label": "Typ av uppehåll",
@@ -63,7 +65,9 @@
   },
   "suggest": {
     "city": "Stad",
-    "station": "Station"
+    "station": "Station",
+    "favorite": "Favorit",
+    "recent": "Senaste"
   },
   "status": {
     "searching": "Söker {{from}} → {{to}}…",

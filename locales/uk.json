@@ -32,7 +32,9 @@
     "stationCount_few": "{{count}} вокзали",
     "stationCount_many": "{{count}} вокзалів",
     "stationCount_other": "{{count}} вокзалу",
-    "locate": "Використати моє місцезнаходження"
+    "locate": "Використати моє місцезнаходження",
+    "favoriteAdd": "Додати до обраного",
+    "favoriteRemove": "Вилучити з обраного"
   },
   "stay": {
     "label": "Тип зупинки",
@@ -65,7 +67,9 @@
   },
   "suggest": {
     "city": "Місто",
-    "station": "Станція"
+    "station": "Станція",
+    "favorite": "Обране",
+    "recent": "Нещодавнє"
   },
   "status": {
     "searching": "Пошук {{from}} → {{to}}…",

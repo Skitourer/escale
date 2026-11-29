@@ -30,7 +30,9 @@
     "allStations": "{{city}} (alle Bahnhöfe)",
     "stationCount_one": "{{count}} Bahnhof",
     "stationCount_other": "{{count}} Bahnhöfe",
-    "locate": "Meinen Standort verwenden"
+    "locate": "Meinen Standort verwenden",
+    "favoriteAdd": "Zu Favoriten hinzufügen",
+    "favoriteRemove": "Aus Favoriten entfernen"
   },
   "stay": {
     "label": "Art des Halts",
@@ -63,7 +65,9 @@
   },
   "suggest": {
     "city": "Stadt",
-    "station": "Bahnhof"
+    "station": "Bahnhof",
+    "favorite": "Favorit",
+    "recent": "Zuletzt"
   },
   "status": {
     "searching": "Suche {{from}} → {{to}}…",

@@ -367,3 +367,28 @@ test("a night on the platform suggests a night in town instead", async ({
   await wait.getByRole("button", { name: "Passer la nuit ici" }).click();
   await expect(page.getByLabel("Ville étape")).toHaveValue("Gamma Junction");
 });
+
+test("favourite and recent stations are offered in an empty field", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await chooseJourney(page);
+  // Alpha Central, chosen first, becomes a favourite.
+  await page
+    .getByRole("button", { name: "Ajouter aux favoris" })
+    .first()
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Retirer des favoris" }),
+  ).toHaveAttribute("aria-pressed", "true");
+
+  await page.reload();
+  await page.getByLabel("Gare de départ").focus();
+  const options = page.getByRole("listbox").getByRole("option");
+  await expect(options.first()).toContainText("Alpha Central");
+  await expect(options.first()).toContainText("Favori");
+  await expect(options.nth(1)).toContainText("Omega Terminus");
+  await expect(options.nth(1)).toContainText("Récente");
+  await options.nth(1).click();
+  await expect(page.getByLabel("Gare de départ")).toHaveValue("Omega Terminus");
+});

@@ -58,6 +58,16 @@ import {
   unsuitableFor,
 } from "./modules.js";
 import {
+  addRecent,
+  isFavorite,
+  savedPlaces,
+  toggleFavorite,
+} from "./favorites.js";
+import {
+  readFavorites,
+  readRecents,
+  writeFavorites,
+  writeRecents,
   readModulePreference,
   readRailwayPreference,
   readSavedJourneys,
@@ -145,8 +155,44 @@ const placeLabel = (place) =>
 
 /**
  * A city stands for all its stations; a station is one place to leave from.
- * @typedef {{ place: Place, kind: "city" | "station", label: string, detail: string }} Suggestion
+ * @typedef {{ place: Place, kind: "city" | "station", label: string, detail: string, saved?: "favorite" | "recent" }} Suggestion
  */
+
+/** Icons of places the traveller keeps: a star for favourites, a clock for recent ones. */
+const SAVED_ICONS = {
+  favorite:
+    '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
+  recent:
+    '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>',
+};
+
+/**
+ * Star of the favourite button: outlined, filled when the station is a favourite.
+ * @param {boolean} filled
+ */
+const STAR_ICON = (filled) =>
+  `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>`;
+
+/**
+ * A kept place offered in an empty field.
+ * @param {{ place: Place, saved: "favorite" | "recent" }} kept
+ * @returns {Suggestion}
+ */
+const savedSuggestion = ({ place, saved }) => ({
+  place,
+  kind: place.stations?.length ? "city" : "station",
+  label: placeLabel(place),
+  detail: place.country ?? "",
+  saved,
+});
+
+/**
+ * Remembers a chosen place among the recent ones.
+ * @param {Place} place
+ */
+function rememberPlace(place) {
+  writeRecents(addRecent(readRecents(), place));
+}
 
 /** Small icons telling a city (buildings) from a station (train front) in the list. */
 const KIND_ICONS = {
@@ -345,6 +391,7 @@ async function fillWithNearestStation(index) {
     });
     if (!station) return;
     places[index] = station;
+    rememberPlace(station);
     invalidateFrom(Math.max(0, index - 1));
     renderRoute();
     renderMap();
@@ -383,6 +430,7 @@ async function chooseFromMap(point, role) {
   try {
     const station = await findNearestStation(point);
     if (!station) return;
+    rememberPlace(station);
     if (role === "stopover") {
       insertStopover(places.length - 1, station, nightStay());
     } else {
@@ -415,7 +463,21 @@ function stationField(index) {
     ),
   );
   const locateLabel = escapeHtml(i18n.t("route.locate"));
-  wrapper.innerHTML = `<div class="input-row"><input type="text" id="pt-${index}" autocomplete="off" spellcheck="false" dir="auto" placeholder="${placeholder}" aria-label="${placeholder}" value="${escapeHtml(place ? placeLabel(place) : "")}"><button type="button" class="locate" aria-label="${locateLabel}" title="${locateLabel}">${LOCATE_ICON}</button></div>`;
+  const starred = place ? isFavorite(readFavorites(), place) : false;
+  const starLabel = escapeHtml(
+    i18n.t(starred ? "route.favoriteRemove" : "route.favoriteAdd"),
+  );
+  // The star only shows once a station is chosen.
+  const star = place
+    ? `<button type="button" class="favorite" aria-pressed="${starred}" aria-label="${starLabel}" title="${starLabel}">${STAR_ICON(starred)}</button>`
+    : "";
+  wrapper.innerHTML = `<div class="input-row${place ? " with-favorite" : ""}"><input type="text" id="pt-${index}" autocomplete="off" spellcheck="false" dir="auto" placeholder="${placeholder}" aria-label="${placeholder}" value="${escapeHtml(place ? placeLabel(place) : "")}">${star}<button type="button" class="locate" aria-label="${locateLabel}" title="${locateLabel}">${LOCATE_ICON}</button></div>`;
+  wrapper.querySelector(".favorite")?.addEventListener("click", () => {
+    if (!place) return;
+    writeFavorites(toggleFavorite(readFavorites(), place));
+    renderRoute();
+    document.getElementById(`pt-${index}`)?.focus();
+  });
   /** @type {HTMLButtonElement} */ (
     wrapper.querySelector(".locate")
   ).addEventListener("click", () => fillWithNearestStation(index));
@@ -437,12 +499,19 @@ function stationField(index) {
     list = null;
     active = -1;
   };
-  /** @param {{ place: Place }} suggestion */
-  const choose = ({ place: chosen }) => {
+  /**
+   * @param {{ place: Place }} suggestion
+   * @param {boolean} [fromKeyboard] Gives the focus back to the redrawn field (not on a
+   *   tap, which would reopen a phone's keyboard).
+   */
+  const choose = ({ place: chosen }, fromKeyboard = false) => {
     places[index] = chosen;
-    input.value = placeLabel(chosen);
+    rememberPlace(chosen);
     close();
     invalidateFrom(Math.max(0, index - 1));
+    // Redrawn, so that the field shows the chosen place and its favourite star.
+    renderRoute();
+    if (fromKeyboard) document.getElementById(`pt-${index}`)?.focus();
     renderMap();
     if (chosen.stations?.length) completeCityStations(index, chosen);
   };
@@ -455,7 +524,7 @@ function stationField(index) {
     suggestions.forEach((suggestion, suggestionIndex) => {
       const item = document.createElement("li");
       item.setAttribute("role", "option");
-      const kindName = i18n.t(`suggest.${suggestion.kind}`);
+      const kindName = i18n.t(`suggest.${suggestion.saved ?? suggestion.kind}`);
       const detail = [kindName, suggestion.detail].filter(Boolean).join(" · ");
       item.className = [
         `kind-${suggestion.kind}`,
@@ -463,7 +532,11 @@ function stationField(index) {
       ]
         .filter(Boolean)
         .join(" ");
-      item.innerHTML = `${KIND_ICONS[suggestion.kind]}<bdi class="name">${escapeHtml(suggestion.label)}</bdi><small><bdi>${escapeHtml(detail)}</bdi></small>`;
+      if (suggestion.saved) item.classList.add(`saved-${suggestion.saved}`);
+      const icon = suggestion.saved
+        ? SAVED_ICONS[suggestion.saved]
+        : KIND_ICONS[suggestion.kind];
+      item.innerHTML = `${icon}<bdi class="name">${escapeHtml(suggestion.label)}</bdi><small><bdi>${escapeHtml(detail)}</bdi></small>`;
       item.addEventListener("mousedown", (event) => {
         event.preventDefault();
         choose(suggestion);
@@ -473,9 +546,29 @@ function stationField(index) {
     wrapper.appendChild(listElement);
     list = listElement;
   };
+  /** Favourites and recent places, offered while the field is empty. */
+  const showSaved = () => {
+    suggestions = savedPlaces(readFavorites(), readRecents()).map(
+      savedSuggestion,
+    );
+    active = -1;
+    show();
+  };
+  input.addEventListener("focus", () => {
+    if (!input.value.trim()) showSaved();
+  });
   input.addEventListener("input", () => {
     clearTimeout(typingTimer);
     const query = input.value.trim();
+    if (!query) {
+      showSaved();
+      return;
+    }
+    // Typing: the kept places give way at once, before the search answers.
+    if (suggestions.some((suggestion) => suggestion.saved)) {
+      suggestions = [];
+      close();
+    }
     if (query.length < MIN_QUERY_LENGTH) {
       suggestions = [];
       close();
@@ -556,7 +649,7 @@ function stationField(index) {
       show();
       event.preventDefault();
     } else if (event.key === "Enter" && active >= 0) {
-      choose(suggestions[active]);
+      choose(suggestions[active], true);
       event.preventDefault();
     } else if (event.key === "Escape") close();
   });

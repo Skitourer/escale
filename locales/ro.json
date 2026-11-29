@@ -31,7 +31,9 @@
     "stationCount_one": "{{count}} gară",
     "stationCount_few": "{{count}} gări",
     "stationCount_other": "{{count}} de gări",
-    "locate": "Folosește locația mea"
+    "locate": "Folosește locația mea",
+    "favoriteAdd": "Adaugă la favorite",
+    "favoriteRemove": "Elimină din favorite"
   },
   "stay": {
     "label": "Tip de oprire",
@@ -64,7 +66,9 @@
   },
   "suggest": {
     "city": "Oraș",
-    "station": "Gară"
+    "station": "Gară",
+    "favorite": "Favorită",
+    "recent": "Recentă"
   },
   "status": {
     "searching": "Se caută {{from}} → {{to}}…",

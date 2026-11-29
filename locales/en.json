@@ -30,7 +30,9 @@
     "allStations": "{{city}} (all stations)",
     "stationCount_one": "{{count}} station",
     "stationCount_other": "{{count}} stations",
-    "locate": "Use my location"
+    "locate": "Use my location",
+    "favoriteAdd": "Add to favourites",
+    "favoriteRemove": "Remove from favourites"
   },
   "stay": {
     "label": "Kind of stop",
@@ -63,7 +65,9 @@
   },
   "suggest": {
     "city": "City",
-    "station": "Station"
+    "station": "Station",
+    "favorite": "Favourite",
+    "recent": "Recent"
   },
   "status": {
     "searching": "Searching {{from}} → {{to}}…",

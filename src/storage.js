@@ -1,6 +1,6 @@
 /** Journeys saved on the device (localStorage). */
 
-import { parseJourney } from "./journey.js";
+import { parseJourney, parsePlace } from "./journey.js";
 import { normaliseModules } from "./modules.js";
 
 /** @typedef {import("./journey.js").SavedJourney} SavedJourney */
@@ -94,3 +94,53 @@ export function writeRailwayPreference(shown) {
     // Not saved: the choice still applies to this visit.
   }
 }
+
+const FAVORITES_ITEM = "escale.favorites";
+const RECENTS_ITEM = "escale.recents";
+
+/**
+ * Places kept under a storage item; entries that do not have the expected shape are
+ * skipped.
+ * @param {string} item
+ * @returns {import("./types.js").Place[]}
+ */
+function readPlaces(item) {
+  /** @type {unknown} */
+  let stored;
+  try {
+    stored = JSON.parse(localStorage.getItem(item) ?? "[]");
+  } catch {
+    // Storage unavailable or corrupted: no place is kept.
+    return [];
+  }
+  if (!Array.isArray(stored)) return [];
+  return stored.flatMap((entry) => {
+    try {
+      const place = parsePlace(entry);
+      return place ? [place] : [];
+    } catch {
+      return [];
+    }
+  });
+}
+
+/**
+ * @param {string} item
+ * @param {import("./types.js").Place[]} places
+ */
+function writePlaces(item, places) {
+  try {
+    localStorage.setItem(item, JSON.stringify(places));
+  } catch {
+    // Not saved: the list still applies to this visit.
+  }
+}
+
+/** Starred stations, most recently starred first. */
+export const readFavorites = () => readPlaces(FAVORITES_ITEM);
+/** @param {import("./types.js").Place[]} places */
+export const writeFavorites = (places) => writePlaces(FAVORITES_ITEM, places);
+/** Last chosen stations, most recent first. */
+export const readRecents = () => readPlaces(RECENTS_ITEM);
+/** @param {import("./types.js").Place[]} places */
+export const writeRecents = (places) => writePlaces(RECENTS_ITEM, places);

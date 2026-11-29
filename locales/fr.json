@@ -31,7 +31,9 @@
     "stationCount_one": "{{count}} gare",
     "stationCount_many": "{{count}} gares",
     "stationCount_other": "{{count}} gares",
-    "locate": "Utiliser ma position"
+    "locate": "Utiliser ma position",
+    "favoriteAdd": "Ajouter aux favoris",
+    "favoriteRemove": "Retirer des favoris"
   },
   "stay": {
     "label": "Type d'arrêt",
@@ -64,7 +66,9 @@
   },
   "suggest": {
     "city": "Ville",
-    "station": "Gare"
+    "station": "Gare",
+    "favorite": "Favori",
+    "recent": "Récente"
   },
   "status": {
     "searching": "Recherche {{from}} → {{to}}…",
