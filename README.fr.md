@@ -37,7 +37,7 @@ chinois.
 - Frise du voyage jour par jour.
 - Voyages enregistrés sur l'appareil et partage par lien.
 - Options : train uniquement, correspondance minimale, nombre maximal de correspondances.
-- Voyager avec un **vélo** (seulement les trains qui l'acceptent) ou en **mobilité réduite**
+- Voyager avec un **vélo** (chaque train indique s'il accepte les vélos) ou en **mobilité réduite**
   (correspondances sans marches, 30 min de correspondance, alerte sur les trains signalés
   non accessibles). Désactivé par défaut, mémorisé sur l'appareil.
 

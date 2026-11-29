@@ -130,8 +130,10 @@
     "edit": "Optionen ändern",
     "bike": {
       "label": "Fahrrad",
-      "notice": "Nur Züge mit Fahrradmitnahme. Ein Fahrradstellplatz muss oft reserviert werden (TGV, ICE, IC…): beim Verkehrsunternehmen prüfen.",
-      "unsuitable": "{{train}}: Fahrradmitnahme eventuell nicht möglich"
+      "notice": "Alle Züge werden angezeigt; jeder gibt an, ob Fahrräder mitfahren dürfen, wenn das Verkehrsunternehmen es angibt. Ein Fahrradstellplatz muss oft reserviert werden (TGV, ICE, IC…).",
+      "unsuitable": "{{train}}: keine Fahrradmitnahme",
+      "accepted": "Fahrradmitnahme in allen Zügen",
+      "toCheck": "Fahrradmitnahme prüfen für {{trains}}"
     },
     "wheelchair": {
       "label": "Eingeschränkte Mobilität",

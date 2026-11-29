@@ -764,3 +764,11 @@ footer a {
   border-radius: 999px;
   cursor: pointer;
 }
+.module-status {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.module-status.ok {
+  color: var(--m-reg);
+}

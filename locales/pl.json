@@ -138,8 +138,10 @@
     "edit": "Zmień opcje",
     "bike": {
       "label": "Rower",
-      "notice": "Tylko pociągi, które przewożą rowery. Miejsce na rower często trzeba zarezerwować (TGV, ICE, Intercity…): sprawdź u przewoźnika.",
-      "unsuitable": "{{train}}: przewóz roweru może być niemożliwy"
+      "notice": "Wyświetlane są wszystkie pociągi; każdy pokazuje, czy przewozi rowery, jeśli przewoźnik to deklaruje. Miejsce na rower często trzeba zarezerwować (TGV, ICE, Intercity…).",
+      "unsuitable": "{{train}}: rowery niedozwolone",
+      "accepted": "Rower dozwolony we wszystkich pociągach",
+      "toCheck": "Rower do sprawdzenia: {{trains}}"
     },
     "wheelchair": {
       "label": "Ograniczona mobilność",

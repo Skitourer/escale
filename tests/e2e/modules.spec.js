@@ -51,7 +51,7 @@ test("reduced mobility: wheelchair routing, 30 min transfers, warning, remembere
   await expect(page.locator("#minTransfer")).toHaveValue("30");
 });
 
-test("bike: only trains that take bikes, transfer time unchanged", async ({
+test("bike: every train shown and flagged, refused ones avoided by default", async ({
   page,
 }) => {
   const requests = recordPlanRequests(page);
@@ -62,12 +62,13 @@ test("bike: only trains that take bikes, transfer time unchanged", async ({
 
   await page.getByRole("button", { name: "Chercher les trains" }).click();
   await expect(page.locator("#frise")).toBeVisible();
-  expect(requests.at(-1)?.searchParams.get("requireBikeTransport")).toBe(
-    "true",
-  );
-  await expect(page.locator(".seg .it").first()).not.toContainText(
-    "non accessible",
-  );
+  expect(requests.at(-1)?.searchParams.has("requireBikeTransport")).toBe(false);
+
+  const cards = page.locator(".seg").first().locator(".it");
+  await expect(cards).toHaveCount(2);
+  await expect(cards.nth(0)).toContainText("Fast 100 : vélo non admis");
+  await expect(cards.nth(1)).toHaveClass(/sel/);
+  await expect(cards.nth(1)).toContainText("Vélo à vérifier pour Local 201");
 });
 
 test("a transfer time typed by the user is kept when reduced mobility is turned on", async ({

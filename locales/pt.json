@@ -134,8 +134,10 @@
     "edit": "Alterar as opções",
     "bike": {
       "label": "Bicicleta",
-      "notice": "Só comboios que aceitam bicicletas. O lugar para a bicicleta tem muitas vezes de ser reservado (TGV, ICE, Intercidades…): confirme com o operador.",
-      "unsuitable": "{{train}}: bicicleta talvez não admitida"
+      "notice": "São propostos todos os comboios; cada um indica se aceita bicicletas quando o operador o declara. O lugar para a bicicleta tem muitas vezes de ser reservado (TGV, ICE, Intercidades…).",
+      "unsuitable": "{{train}}: bicicleta não admitida",
+      "accepted": "Bicicleta admitida em todos os comboios",
+      "toCheck": "Bicicleta a confirmar em {{trains}}"
     },
     "wheelchair": {
       "label": "Mobilidade reduzida",

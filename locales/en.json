@@ -130,8 +130,10 @@
     "edit": "Change the options",
     "bike": {
       "label": "Bike",
-      "notice": "Only trains that take bikes. A bike space often has to be booked (TGV, ICE, Intercity…): check with the operator.",
-      "unsuitable": "{{train}}: bikes may not be allowed"
+      "notice": "All trains are shown; each says whether it takes bikes when the operator declares it. A bike space often has to be booked (TGV, ICE, Intercity…).",
+      "unsuitable": "{{train}}: bikes not allowed",
+      "accepted": "Bikes allowed on every train",
+      "toCheck": "Bikes to check for {{trains}}"
     },
     "wheelchair": {
       "label": "Reduced mobility",

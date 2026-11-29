@@ -37,7 +37,7 @@ Chinese.
 - Day-by-day journey timeline.
 - Journeys saved on the device and shared by link.
 - Options: trains only, minimum transfer time, maximum number of transfers.
-- Travel with a **bike** (only trains that take bikes) or with **reduced mobility**
+- Travel with a **bike** (each train says whether it takes bikes) or with **reduced mobility**
   (step-free transfers, 30-minute connections, warning on trains flagged not accessible).
   Off by default, remembered on the device.
 

@@ -11,7 +11,9 @@
  * @property {string} icon
  * @property {Record<string, string>} planParameters Added to the plan request (MOTIS API).
  * @property {number} [minTransferMinutes] Suggested minimum transfer time when on.
- * @property {(leg: import("./types.js").Leg) => boolean} [isUnsuitable] Leg the traveller should check.
+ * @property {(leg: import("./types.js").Leg) => boolean} [isUnsuitable] Leg the operator declares unsuitable.
+ * @property {(leg: import("./types.js").Leg) => boolean} [isConfirmed] Leg the operator declares suitable;
+ *   when set, legs neither confirmed nor unsuitable are reported as "to check".
  */
 
 /** Minimum transfer time when nothing else is chosen (matches the form default). */
@@ -22,9 +24,12 @@ export const TRAVEL_MODULES = [
   {
     id: "bike",
     icon: "🚲",
-    // Only trips that allow bike carriage (GTFS bikes_allowed).
-    planParameters: { requireBikeTransport: "true" },
+    // No requireBikeTransport filter: many feeds leave GTFS bikes_allowed empty (e.g. TER
+    // Saint-Nazaire–Nantes, which do take bikes), and the filter dropped those trains.
+    // Every train is shown and flagged instead.
+    planParameters: {},
     isUnsuitable: (leg) => leg.bikesAllowed === false,
+    isConfirmed: (leg) => leg.bikesAllowed === true,
   },
   {
     id: "wheelchair",
@@ -89,4 +94,34 @@ export function unsuitableFor(leg, active) {
   return TRAVEL_MODULES.filter(
     (module) => active.includes(module.id) && module.isUnsuitable?.(leg),
   ).map((module) => module.id);
+}
+
+/**
+ * Trains of an itinerary whose suitability for a module is not declared by the operator.
+ * Empty for modules that do not report unknown data.
+ * @param {import("./types.js").Leg[]} vehicleLegs
+ * @param {ModuleId} id
+ */
+export function undeclaredLegs(vehicleLegs, id) {
+  const module = TRAVEL_MODULES.find((candidate) => candidate.id === id);
+  const isConfirmed = module?.isConfirmed;
+  if (!module || !isConfirmed) return [];
+  return vehicleLegs.filter(
+    (leg) => !isConfirmed(leg) && !module.isUnsuitable?.(leg),
+  );
+}
+
+/**
+ * Default itinerary: the best one among those with no unsuitable train, or the best of all
+ * when every itinerary has one.
+ * @param {import("./types.js").Itinerary[]} itineraries
+ * @param {readonly ModuleId[]} active
+ * @param {(itineraries: import("./types.js").Itinerary[]) => number} pickBest
+ */
+export function preferSuitable(itineraries, active, pickBest) {
+  const suitable = itineraries.filter((itinerary) =>
+    itinerary.legs.every((leg) => unsuitableFor(leg, active).length === 0),
+  );
+  if (suitable.length === 0) return pickBest(itineraries);
+  return itineraries.indexOf(suitable[pickBest(suitable)]);
 }

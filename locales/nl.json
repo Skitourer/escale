@@ -130,8 +130,10 @@
     "edit": "Opties wijzigen",
     "bike": {
       "label": "Fiets",
-      "notice": "Alleen treinen die fietsen meenemen. Een fietsplaats moet vaak gereserveerd worden (TGV, ICE, Intercity…): controleer dit bij de vervoerder.",
-      "unsuitable": "{{train}}: fiets mogelijk niet toegestaan"
+      "notice": "Alle treinen worden getoond; bij elke trein staat of fietsen mee mogen als de vervoerder dat opgeeft. Een fietsplaats moet vaak gereserveerd worden (TGV, ICE, Intercity…).",
+      "unsuitable": "{{train}}: geen fietsen toegestaan",
+      "accepted": "Fiets toegestaan in alle treinen",
+      "toCheck": "Fiets nog te controleren voor {{trains}}"
     },
     "wheelchair": {
       "label": "Beperkte mobiliteit",

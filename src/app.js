@@ -28,7 +28,9 @@ import { decodeJourney, encodeJourney } from "./share.js";
 import {
   TRAVEL_MODULES,
   normaliseModules,
+  preferSuitable,
   suggestedMinTransfer,
+  undeclaredLegs,
   unsuitableFor,
 } from "./modules.js";
 import {
@@ -426,7 +428,10 @@ async function searchFrom(start) {
       segments[index] = {
         ...segments[index],
         itineraries,
-        selected: itineraries.length ? bestItineraryIndex(itineraries) : 0,
+        // With options on, avoid by default the itineraries with a train that refuses them.
+        selected: itineraries.length
+          ? preferSuitable(itineraries, activeModules, bestItineraryIndex)
+          : 0,
         loading: false,
       };
       if (itineraries.length === 0) {
@@ -542,18 +547,34 @@ function itineraryCard(segment, segmentIndex, itineraryIndex) {
 }
 
 /**
- * Trains that do not suit an active module (e.g. flagged not wheelchair accessible).
+ * Trains that do not suit an active module (e.g. flagged not wheelchair accessible), and
+ * for the bike whether every train is declared to take bikes or some are to be checked.
  * @param {Itinerary} itinerary
  */
 function moduleWarnings(itinerary) {
-  return transitLegs(itinerary)
-    .flatMap((leg) =>
-      unsuitableFor(leg, activeModules).map(
-        (module) =>
-          `<div class="wait">${i18n.html(`modules.${module}.unsuitable`, { train: legLabel(leg, i18n) })}</div>`,
-      ),
-    )
-    .join("");
+  const vehicleLegs = transitLegs(itinerary);
+  const warnings = vehicleLegs.flatMap((leg) =>
+    unsuitableFor(leg, activeModules).map(
+      (module) =>
+        `<div class="wait">${i18n.html(`modules.${module}.unsuitable`, { train: legLabel(leg, i18n) })}</div>`,
+    ),
+  );
+  const statuses = TRAVEL_MODULES.filter(
+    (module) => module.isConfirmed && activeModules.includes(module.id),
+  ).flatMap((module) => {
+    if (vehicleLegs.some((leg) => module.isUnsuitable?.(leg))) return [];
+    const undeclared = undeclaredLegs(vehicleLegs, module.id);
+    const text =
+      undeclared.length === 0
+        ? i18n.html(`modules.${module.id}.accepted`)
+        : i18n.html(`modules.${module.id}.toCheck`, {
+            trains: undeclared.map((leg) => legLabel(leg, i18n)).join(", "),
+          });
+    return [
+      `<div class="module-status${undeclared.length === 0 ? " ok" : ""}"><span aria-hidden="true">${module.icon}</span> ${text}</div>`,
+    ];
+  });
+  return warnings.join("") + statuses.join("");
 }
 
 /** @param {Itinerary} itinerary */

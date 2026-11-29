@@ -130,8 +130,10 @@
     "edit": "Ändra alternativen",
     "bike": {
       "label": "Cykel",
-      "notice": "Endast tåg som tar cyklar. Cykelplats måste ofta bokas (TGV, ICE, Intercity…): kontrollera med trafikföretaget.",
-      "unsuitable": "{{train}}: cykel kanske inte tillåten"
+      "notice": "Alla tåg visas; vid varje tåg anges om cyklar får följa med när trafikföretaget uppger det. Cykelplats måste ofta bokas (TGV, ICE, Intercity…).",
+      "unsuitable": "{{train}}: cyklar ej tillåtna",
+      "accepted": "Cykel tillåten på alla tåg",
+      "toCheck": "Cykel att kontrollera för {{trains}}"
     },
     "wheelchair": {
       "label": "Nedsatt rörlighet",
