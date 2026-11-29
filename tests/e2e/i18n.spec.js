@@ -47,13 +47,15 @@ test("every language shows translated texts, never translation keys", async ({
   page,
 }) => {
   await page.goto("/");
+  // A journey, so that every language shows results and the timeline.
+  await chooseJourney(page);
   const options = page.locator("#language option");
   await expect(options).toHaveCount(15);
   const codes = await options.evaluateAll((elements) =>
     elements.map((element) => /** @type {HTMLOptionElement} */ (element).value),
   );
   const translationKey =
-    /\b(app|route|stay|departure|options|actions|status|errors|results|timeline|share|saved|duration|mode|map|language|common)\.[a-zA-Z]/;
+    /\b(app|route|stay|departure|options|actions|status|errors|results|timeline|share|saved|duration|mode|map|language|common|suggest|coverage|about|trainTypes|modules).[a-zA-Z]/;
   for (const code of codes) {
     await page.locator("#language").selectOption(code);
     await expect(page.locator("html")).toHaveAttribute("lang", code);

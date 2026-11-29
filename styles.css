@@ -66,6 +66,10 @@ Vocabulaire visuel des tableaux de départ : noms de gare en condensé, horaires
 * {
   box-sizing: border-box;
 }
+/* An element with a display style (.frise, .card…) must still hide when told to. */
+[hidden] {
+  display: none !important;
+}
 html,
 body {
   height: 100%;
