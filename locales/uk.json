@@ -16,7 +16,9 @@
     "pickTitle": "Найближча станція до цієї точки",
     "departHere": "Вирушити звідси",
     "arriveHere": "Прибути сюди",
-    "stopHere": "Зупинитися тут на ніч"
+    "stopHere": "Зупинитися тут на ніч",
+    "railways": "Залізниці",
+    "railwaysTitle": "Показати або сховати залізничні лінії (OpenRailwayMap)"
   },
   "route": {
     "label": "Подорож",
@@ -178,7 +180,7 @@
     "title": "Про Escale",
     "transitous": "Escale існує завдяки <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">Transitous</a>. Transitous виконує основну роботу: збирає відкриті розклади перевізників Європи та інших регіонів і прокладає кожну поїздку за допомогою рушія MOTIS. Escale — лише простий інтерфейс до його API.",
     "thanks": "Величезна подяка спільноті Transitous і всім, хто публікує відкриті транспортні дані. Щоб допомогти, долучайтеся до даних або підтримайте проєкт на <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">transitous.org</a>.",
-    "map": "Мапа © учасники <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>, показана за допомогою <a href=\"https://leafletjs.com/\" target=\"_blank\" rel=\"noopener\">Leaflet</a>.",
+    "map": "Мапа © учасники <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>, показана за допомогою <a href=\"https://leafletjs.com/\" target=\"_blank\" rel=\"noopener\">Leaflet</a>. Залізничні лінії: <a href=\"https://www.openrailwaymap.org/\" target=\"_blank\" rel=\"noopener\">OpenRailwayMap</a>.",
     "code": "Автор: <a href=\"https://github.com/Skitourer\" target=\"_blank\" rel=\"noopener\">Skitourer</a>. Вільне програмне забезпечення за ліцензією MIT: <a href=\"https://github.com/Skitourer/escale\" target=\"_blank\" rel=\"noopener\">вихідний код</a>.",
     "translations": "Переклади, крім французького, написав ШІ, і їх мають перевірити носії мови: виправлення вітаються.",
     "close": "Закрити"

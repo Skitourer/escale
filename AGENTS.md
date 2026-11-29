@@ -282,6 +282,8 @@ list new files in `SHELL` and bump `CACHE`) · `manifest.webmanifest` · `icon.s
 **External services.** Transitous API: free for open-source, non-commercial use, best
 effort; keep requests user-triggered, no scraping (full dataset is downloadable).
 Map tiles: OpenStreetMap standard tiles (attribution required, light use only).
+Railway lines: OpenRailwayMap tiles, an optional layer off by default (attribution
+required, light use only).
 
 **Glossary** (code term / French UI term).
 

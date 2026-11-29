@@ -38,7 +38,8 @@ Chinese.
   break, or just passing through.
 - Search chained segment by segment: choosing another train re-plans the rest.
 - Warning on long waits at a station (over 90 minutes).
-- Map of the actual train routes, coloured by train type.
+- Map of the actual train routes, coloured by train type, with an optional layer of
+  railway lines (OpenRailwayMap).
 - Day-by-day journey timeline.
 - Journeys saved on the device and shared by link.
 - Japanese station and train names shown in the app's language, with the original:
@@ -96,7 +97,8 @@ Without installing anything: `python3 -m http.server 8000`.
 
 - No account, no tracking, no analytics; saved journeys stay on the device.
 - Searches go straight from the browser to the Transitous API; the page also loads map
-  tiles from OpenStreetMap, Leaflet from cdnjs and fonts from Google Fonts.
+  tiles from OpenStreetMap, Leaflet from cdnjs and fonts from Google Fonts, and, when
+  the "Railways" layer is on, railway tiles from OpenRailwayMap.
 - Your location is read only when you tap the crosshair, sent once to Transitous as a
   box of about 10 km to find the nearest station, and never stored.
 

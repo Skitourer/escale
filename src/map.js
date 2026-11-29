@@ -49,18 +49,68 @@ function prefersDark() {
 
 /** @typedef {"departure" | "arrival" | "stopover"} PointRole */
 
+/** A rail track seen from above: two rails and sleepers. */
+const RAILWAY_ICON =
+  '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2v20M16 2v20M5 6h14M5 12h14M5 18h14"/></svg>';
+
+/**
+ * A button on the map showing or hiding railway lines (OpenRailwayMap tiles, a light
+ * third-party service, so off by default). Its texts are translated with the page
+ * (data-i18n attributes).
+ * @param {L.Map} map
+ * @param {{ read: () => boolean, write: (shown: boolean) => void }} preference
+ */
+function addRailwayToggle(map, preference) {
+  const railways = L.tileLayer(
+    "https://tiles.openrailwaymap.org/standard/{z}/{x}/{y}.png",
+    {
+      maxZoom: 18,
+      noWrap: true,
+      className: "railway-tiles",
+      attribution:
+        '<a href="https://www.openrailwaymap.org/">OpenRailwayMap</a> (CC BY-SA)',
+    },
+  );
+  const Toggle = L.Control.extend({
+    onAdd() {
+      const button = L.DomUtil.create("button", "railway-toggle");
+      button.type = "button";
+      button.innerHTML = `${RAILWAY_ICON}<span data-i18n="map.railways"></span>`;
+      button.dataset.i18nTitle = "map.railwaysTitle";
+      L.DomEvent.disableClickPropagation(button);
+      /** @param {boolean} shown */
+      const show = (shown) => {
+        if (shown) railways.addTo(map);
+        else railways.remove();
+        button.setAttribute("aria-pressed", String(shown));
+      };
+      button.addEventListener("click", () => {
+        const shown = !map.hasLayer(railways);
+        show(shown);
+        preference.write(shown);
+      });
+      show(preference.read());
+      return button;
+    },
+  });
+  new Toggle({ position: "topright" }).addTo(map);
+}
+
 /**
  * @param {string} elementId
  * @param {(stop: StopPoint, segmentIndex: number) => HTMLButtonElement} createStopoverButton
  * @param {() => import("./i18n.js").Translator} translator Current translator.
  * @param {(point: { lat: number, lon: number }, role: PointRole) => void} onPointChosen
  *   Called when the traveller picks a point of the map as departure, arrival or stopover.
+ * @param {{ read: () => boolean, write: (shown: boolean) => void }} railwayPreference
+ *   Whether the railway lines layer is shown, remembered on the device.
  */
 export function createJourneyMap(
   elementId,
   createStopoverButton,
   translator,
   onPointChosen,
+  railwayPreference,
 ) {
   const element = /** @type {HTMLElement} */ (
     document.getElementById(elementId)
@@ -74,9 +124,12 @@ export function createJourneyMap(
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 18,
     noWrap: true,
+    // Only the base map is darkened in dark mode, not the railway lines over it.
+    className: "base-tiles",
     attribution:
       '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(map);
+  addRailwayToggle(map, railwayPreference);
   const layer = L.layerGroup().addTo(map);
 
   // A tap on the map offers its nearest station; nothing is requested before a choice,

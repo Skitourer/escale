@@ -55,8 +55,10 @@ import {
 } from "./modules.js";
 import {
   readModulePreference,
+  readRailwayPreference,
   readSavedJourneys,
   writeModulePreference,
+  writeRailwayPreference,
   writeSavedJourneys,
 } from "./storage.js";
 import {
@@ -291,6 +293,7 @@ const journeyMap = createJourneyMap(
   stopoverButton,
   () => i18n,
   (point, role) => chooseFromMap(point, role),
+  { read: readRailwayPreference, write: writeRailwayPreference },
 );
 
 /* ---------- Station input ---------- */
