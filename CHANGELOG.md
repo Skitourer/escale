@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/Skitourer/escale/compare/v1.0.0...v1.1.0) (2026-11-29)
+
+
+### Features
+
+* show the version discreetly after the footer links ([#93](https://github.com/Skitourer/escale/issues/93)) ([c5c0107](https://github.com/Skitourer/escale/commit/c5c0107e7110b896d28f6626e26d0f535899d51a))
+
 ## [1.0.0](https://github.com/Skitourer/escale/compare/v0.12.0...v1.0.0) (2026-11-29)
 
 
