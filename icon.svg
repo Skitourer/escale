@@ -1,20 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <title>Escale</title>
-  <!-- Mark: a journey line between two stations, the stopover in amber, a crescent for the night. -->
-  <defs>
-    <mask id="line-gaps" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
-      <rect width="512" height="512" fill="#fff"/>
-      <circle cx="256" cy="340" r="56" fill="#000"/>
-    </mask>
-    <mask id="crescent" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
-      <rect width="512" height="512" fill="#fff"/>
-      <circle cx="292" cy="170" r="66" fill="#000"/>
-    </mask>
-  </defs>
+  <!-- A map pin (the stopover you choose) holding the front of a train. -->
   <rect width="512" height="512" rx="112" fill="#0b4f78"/>
-  <path d="M118 340 H 394" stroke="#eef1ef" stroke-width="28" stroke-linecap="round" mask="url(#line-gaps)"/>
-  <circle cx="118" cy="340" r="30" fill="#eef1ef"/>
-  <circle cx="394" cy="340" r="30" fill="#eef1ef"/>
-  <circle cx="256" cy="340" r="40" fill="#f0c04a"/>
-  <circle cx="256" cy="196" r="84" fill="#f0c04a" mask="url(#crescent)"/>
+  <g transform="translate(256 256) scale(1.0) translate(-256 -256)">
+    <path d="M256 466 C 256 466 98 318 98 222 C 98 135 169 64 256 64 C 343 64 414 135 414 222 C 414 318 256 466 256 466 Z" fill="#f0c04a"/>
+    <path d="M256 112 C 199 112 177 145 174 197 L 170 266 C 168 294 185 310 213 310 H 299 C 327 310 344 294 342 266 L 338 197 C 335 145 313 112 256 112 Z" fill="#0b4f78"/>
+    <path d="M202 174 C 208 151 227 141 256 141 C 285 141 304 151 310 174 L 314 222 H 198 Z" fill="#f0c04a"/>
+    <path d="M222 322 L 198 366 M290 322 L 314 366" stroke="#0b4f78" stroke-width="20" stroke-linecap="round"/>
+    <circle cx="210" cy="272" r="15" fill="#eef1ef"/><circle cx="302" cy="272" r="15" fill="#eef1ef"/>
+  </g>
 </svg>

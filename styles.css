@@ -10,7 +10,6 @@ Vocabulaire visuel des tableaux de départ : noms de gare en condensé, horaires
   --accent: #0b5d8c;
   --accent-ink: #ffffff;
   --night: #b57f00;
-  --brand-amber: #e0a91f;
   --night-bg: #fbf1d6;
   --danger: #b3261e;
   --m-hsr: #0b5d8c;
@@ -35,7 +34,6 @@ Vocabulaire visuel des tableaux de départ : noms de gare en condensé, horaires
     --accent: #5ab0e6;
     --accent-ink: #08141d;
     --night: #f0c04a;
-    --brand-amber: #f0c04a;
     --night-bg: #2c2612;
     --danger: #ff8a80;
     --m-hsr: #5ab0e6;
@@ -56,7 +54,6 @@ Vocabulaire visuel des tableaux de départ : noms de gare en condensé, horaires
   --accent: #5ab0e6;
   --accent-ink: #08141d;
   --night: #f0c04a;
-  --brand-amber: #f0c04a;
   --night-bg: #2c2612;
   --danger: #ff8a80;
   --m-hsr: #5ab0e6;
@@ -121,25 +118,16 @@ header.brand {
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
-/* Brand mark next to the name: stations in the text colour, the stopover in amber. */
+/* Brand mark next to the name. */
 .brand h1 {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 .mark {
-  width: 34px;
-  height: 30px;
+  width: 26px;
+  height: 33px;
   flex: none;
-}
-.mark-line {
-  stroke: var(--ink);
-}
-.mark-station {
-  fill: var(--ink);
-}
-.mark-stopover {
-  fill: var(--brand-amber);
 }
 .wordmark span {
   color: var(--accent);
