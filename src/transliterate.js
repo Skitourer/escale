@@ -1,9 +1,11 @@
 /**
- * Station and train names in Cyrillic, Greek, Georgian or Armenian spelled in Latin
+ * Station and train names in Cyrillic, Greek, Georgian, Armenian or Korean spelled in Latin
  * letters, with each country's official system, so that travellers who do not read the
  * script can follow their journey. Pure module, no data. Names are spelled, not
  * translated: "Київ-Пасажирський" → "Kyiv-Pasazhyrskyi (Київ-Пасажирський)".
  */
+
+import { hasHangul, romanizeHangul } from "./korean.js";
 
 /**
  * @typedef {object} Table
@@ -185,6 +187,8 @@ function spellWord(word, table) {
  *   keep Greek.
  */
 export function latinName(name, point, language) {
+  // Korean signs use the Revised Romanization; no app language reads Hangul.
+  if (hasHangul(name)) return romanizeHangul(name);
   const tableKey = tableFor(name, point);
   if (!tableKey) return name;
   if (language === "uk" && SCRIPTS.cyrillic.test(name)) return name;

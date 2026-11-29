@@ -289,3 +289,25 @@ test("the journey can be added to a calendar as an .ics file", async ({
   expect(ics).toContain("BEGIN:VEVENT");
   expect(ics).toContain("SUMMARY:Fast 100 · Station alpha → Gamma Junction");
 });
+
+test("Korean trains, operators and stations read in Latin letters", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByLabel("Gare de départ").fill("서울");
+  await page
+    .getByRole("listbox")
+    .getByRole("option", { name: /Séoul \(서울\)/ })
+    .click();
+  await page.getByLabel("Gare d'arrivée").fill("Omega");
+  await page
+    .getByRole("listbox")
+    .getByRole("option", { name: /Omega Terminus/ })
+    .click();
+  await page.getByRole("button", { name: "Chercher les trains" }).click();
+  const result = page.locator(".seg .it").first();
+  await expect(result).toContainText("KTX-Sancheon 317 (KTX-산천 317)");
+  await expect(result).toContainText("Korail");
+  // Not in the dictionary: spelled with the Revised Romanization.
+  await expect(result).toContainText("Byeollae (별래)");
+});

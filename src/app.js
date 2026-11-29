@@ -37,6 +37,7 @@ import { countryNames } from "./coverage.js";
 import { indexByNative, nameCountry, translatedName } from "./station-names.js";
 import { japaneseTrainName } from "./japanese.js";
 import { latinName, transliteratedName } from "./transliterate.js";
+import { operatorName } from "./operators.js";
 import { parseJourney } from "./journey.js";
 import {
   isCityStation,
@@ -271,7 +272,13 @@ async function localizeNames(named) {
       }
       try {
         const { dictionary, index } = await nameDictionary(country);
-        item.name = translatedName(item.name, item, dictionary, index);
+        const translated = translatedName(item.name, item, dictionary, index);
+        // Not in the dictionary: spelled in Latin letters when the script allows
+        // (Korean), else kept as it is (kanji, hanzi).
+        item.name =
+          translated !== item.name
+            ? translated
+            : transliteratedName(item.name, item, i18n.language);
       } catch (error) {
         console.warn("Station names unavailable", error);
       }
@@ -775,6 +782,8 @@ async function searchSegment(from, to, departureMs, options) {
  */
 function localizeTrainNames(itineraries) {
   for (const leg of itineraries.flatMap(transitLegs)) {
+    if (leg.agencyName)
+      leg.agencyName = operatorName(leg.agencyName, leg.from, i18n.language);
     const name = trainName(leg);
     if (!name) continue;
     leg.displayName =
