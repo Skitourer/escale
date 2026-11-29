@@ -160,7 +160,7 @@
     "translations": "Tłumaczenia inne niż francuskie napisała SI i wymagają sprawdzenia przez rodzimych użytkowników języka: poprawki są mile widziane.",
     "close": "Zamknij"
   },
-  "footer": "Rozkłady jazdy: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (otwarte dane, bez cen i rezerwacji). Mapa © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Zanim zarezerwujesz, zawsze sprawdź połączenie u przewoźników.",
+  "footer": "Rozkłady z <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a>, oparte na otwartych danych, które przewoźnicy zdecydują się udostępnić: mogą więc być niepełne i nie zawierają cen ani rezerwacji. Mapa © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Przed rezerwacją zawsze sprawdź podróż u przewoźników.",
   "modules": {
     "title": "Podróżuję z",
     "edit": "Zmień opcje",

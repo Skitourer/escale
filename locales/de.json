@@ -150,7 +150,7 @@
     "translations": "Die Übersetzungen außer Französisch wurden von einer KI geschrieben und müssen von Muttersprachlern geprüft werden: Korrekturen sind willkommen.",
     "close": "Schließen"
   },
-  "footer": "Fahrpläne: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (offene Daten, ohne Preise und Buchung). Karte © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Prüfen Sie eine Verbindung immer bei den Verkehrsunternehmen, bevor Sie buchen.",
+  "footer": "Fahrpläne von <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a>, erstellt aus den offenen Daten, die die Verkehrsunternehmen freiwillig teilen: Sie können daher unvollständig sein und enthalten weder Preise noch Buchung. Karte © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Prüfen Sie Ihre Reise vor der Buchung immer bei den Verkehrsunternehmen.",
   "modules": {
     "title": "Unterwegs mit",
     "edit": "Optionen ändern",

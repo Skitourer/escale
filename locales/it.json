@@ -155,7 +155,7 @@
     "translations": "Le traduzioni diverse dal francese sono state scritte da un'IA e vanno riviste da madrelingua: le correzioni sono benvenute.",
     "close": "Chiudi"
   },
-  "footer": "Orari: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (dati aperti, senza prezzi né prenotazioni). Mappa © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Verifica sempre un collegamento con gli operatori prima di prenotare.",
+  "footer": "Orari forniti da <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> a partire dai dati aperti che gli operatori scelgono di condividere: possono quindi essere incompleti, e non includono prezzi né prenotazioni. Mappa © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Verifica sempre il tuo viaggio presso gli operatori prima di prenotare.",
   "modules": {
     "title": "Viaggiare con",
     "edit": "Modifica le opzioni",

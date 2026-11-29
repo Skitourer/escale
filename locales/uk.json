@@ -160,7 +160,7 @@
     "translations": "Переклади, крім французького, написав ШІ, і їх мають перевірити носії мови: виправлення вітаються.",
     "close": "Закрити"
   },
-  "footer": "Розклади: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (відкриті дані, без цін і бронювання). Мапа © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Перш ніж бронювати, завжди перевіряйте сполучення в перевізників.",
+  "footer": "Розклади від <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a>, складені з відкритих даних, якими перевізники вирішують поділитися: тому вони можуть бути неповними і не містять цін чи бронювання. Мапа © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Перед бронюванням завжди перевіряйте поїздку в перевізників.",
   "modules": {
     "title": "Подорожую з",
     "edit": "Змінити параметри",

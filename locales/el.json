@@ -150,7 +150,7 @@
     "translations": "Οι μεταφράσεις εκτός της γαλλικής γράφτηκαν από τεχνητή νοημοσύνη και χρειάζονται έλεγχο από φυσικούς ομιλητές: οι διορθώσεις είναι ευπρόσδεκτες.",
     "close": "Κλείσιμο"
   },
-  "footer": "Δρομολόγια: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (ανοιχτά δεδομένα, χωρίς τιμές ή κρατήσεις). Χάρτης © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Ελέγχετε πάντα μια σύνδεση με τους φορείς πριν κάνετε κράτηση.",
+  "footer": "Δρομολόγια από το <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a>, με βάση τα ανοιχτά δεδομένα που επιλέγουν να μοιραστούν οι μεταφορείς: μπορεί επομένως να είναι ελλιπή, και δεν περιλαμβάνουν τιμές ούτε κρατήσεις. Χάρτης © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Ελέγχετε πάντα τη διαδρομή σας στους μεταφορείς πριν κάνετε κράτηση.",
   "modules": {
     "title": "Ταξιδεύω με",
     "edit": "Αλλαγή επιλογών",

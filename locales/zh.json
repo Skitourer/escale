@@ -145,7 +145,7 @@
     "translations": "除法语外的翻译由人工智能撰写，需要母语人士审校：欢迎指正。",
     "close": "关闭"
   },
-  "footer": "时刻表：<a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a>（开放数据，不含票价和预订）。地图 © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>。预订前请务必向运营商核实车次。",
+  "footer": "时刻表由 <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> 提供，基于运营商自愿共享的开放数据：因此可能不完整，且不含票价和预订。地图 © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>。预订前请务必向运营商核实您的行程。",
   "modules": {
     "title": "出行方式",
     "edit": "更改选项",
