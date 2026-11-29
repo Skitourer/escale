@@ -124,5 +124,19 @@
     "FERRY": "Πλοίο",
     "WALK": "Με τα πόδια"
   },
-  "footer": "Δρομολόγια: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (ανοιχτά δεδομένα, χωρίς τιμές ή κρατήσεις). Χάρτης © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Ελέγχετε πάντα μια σύνδεση με τους φορείς πριν κάνετε κράτηση."
+  "footer": "Δρομολόγια: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (ανοιχτά δεδομένα, χωρίς τιμές ή κρατήσεις). Χάρτης © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Ελέγχετε πάντα μια σύνδεση με τους φορείς πριν κάνετε κράτηση.",
+  "modules": {
+    "title": "Ταξιδεύω με",
+    "edit": "Αλλαγή επιλογών",
+    "bike": {
+      "label": "Ποδήλατο",
+      "notice": "Μόνο τρένα που δέχονται ποδήλατα. Η θέση ποδηλάτου συχνά απαιτεί κράτηση (TGV, ICE, Intercity…): ελέγξτε με τον φορέα.",
+      "unsuitable": "{{train}}: ίσως δεν επιτρέπεται ποδήλατο"
+    },
+    "wheelchair": {
+      "label": "Μειωμένη κινητικότητα",
+      "notice": "Μετεπιβιβάσεις χωρίς σκαλοπάτια όπου υπάρχουν δεδομένα (ελλιπή σε ορισμένες χώρες)· ελάχιστος χρόνος μετεπιβίβασης 30 λεπ. Κλείστε βοήθεια στον σταθμό μέσω του φορέα.",
+      "unsuitable": "Το {{train}} δηλώνεται μη προσβάσιμο σε αμαξίδιο"
+    }
+  }
 }

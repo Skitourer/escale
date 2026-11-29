@@ -1,6 +1,7 @@
 /** Transitous (MOTIS 2) API client: https://transitous.org/api/ */
 
 import { cleanItineraries } from "./itinerary.js";
+import { moduleParameters } from "./modules.js";
 
 const API_BASE = "https://api.transitous.org/api";
 const PLAN_PATH = "/v5/plan";
@@ -49,6 +50,11 @@ export function planUrl({ fromId, toId, departureMs, options, language }) {
   url.searchParams.set("minTransferTime", String(options.minTransfer));
   url.searchParams.set("language", language);
   if (options.trainOnly) url.searchParams.set("transitModes", TRAIN_ONLY_MODES);
+  for (const [name, value] of Object.entries(
+    moduleParameters(options.modules ?? []),
+  )) {
+    url.searchParams.set(name, value);
+  }
   return url;
 }
 

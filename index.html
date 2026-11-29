@@ -131,6 +131,9 @@
               <input type="number" id="maxTransfers" min="0" max="10" value="6"
             /></label>
           </div>
+          <fieldset class="modules" id="modules">
+            <legend data-i18n="modules.title">Voyager avec</legend>
+          </fieldset>
         </details>
       </section>
 
@@ -154,6 +157,12 @@
           ⇅ Inverser
         </button>
       </div>
+      <button
+        class="active-modules"
+        id="activeModules"
+        type="button"
+        hidden
+      ></button>
       <div class="status" id="status" role="status" aria-live="polite"></div>
 
       <section

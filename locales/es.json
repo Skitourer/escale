@@ -128,5 +128,19 @@
     "FERRY": "Ferri",
     "WALK": "A pie"
   },
-  "footer": "Horarios: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (datos abiertos, sin precios ni reservas). Mapa © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Comprueba siempre un trayecto con los operadores antes de reservar."
+  "footer": "Horarios: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (datos abiertos, sin precios ni reservas). Mapa © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Comprueba siempre un trayecto con los operadores antes de reservar.",
+  "modules": {
+    "title": "Viajar con",
+    "edit": "Cambiar las opciones",
+    "bike": {
+      "label": "Bicicleta",
+      "notice": "Solo trenes que admiten bicicletas. A menudo hay que reservar plaza para la bici (TGV, ICE, Intercity…): compruébalo con el operador.",
+      "unsuitable": "{{train}}: puede que no admita bicicletas"
+    },
+    "wheelchair": {
+      "label": "Movilidad reducida",
+      "notice": "Transbordos sin escalones cuando hay datos (en algunos países son incompletos); transbordo mínimo de 30 min. Reserva la asistencia en estación con el operador.",
+      "unsuitable": "{{train}} figura como no accesible en silla de ruedas"
+    }
+  }
 }

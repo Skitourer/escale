@@ -128,5 +128,19 @@
     "FERRY": "Traghetto",
     "WALK": "A piedi"
   },
-  "footer": "Orari: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (dati aperti, senza prezzi né prenotazioni). Mappa © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Verifica sempre un collegamento con gli operatori prima di prenotare."
+  "footer": "Orari: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (dati aperti, senza prezzi né prenotazioni). Mappa © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Verifica sempre un collegamento con gli operatori prima di prenotare.",
+  "modules": {
+    "title": "Viaggiare con",
+    "edit": "Modifica le opzioni",
+    "bike": {
+      "label": "Bicicletta",
+      "notice": "Solo treni che accettano biciclette. Il posto bici spesso va prenotato (TGV, ICE, Intercity…): verifica con l'operatore.",
+      "unsuitable": "{{train}}: bici forse non ammessa"
+    },
+    "wheelchair": {
+      "label": "Mobilità ridotta",
+      "notice": "Cambi senza gradini quando i dati esistono (in alcuni paesi sono incompleti); tempo minimo di cambio portato a 30 min. Prenota l'assistenza in stazione presso l'operatore.",
+      "unsuitable": "{{train}} risulta non accessibile in sedia a rotelle"
+    }
+  }
 }

@@ -1,6 +1,7 @@
 /** Journeys saved on the device (localStorage). */
 
 import { parseJourney } from "./journey.js";
+import { normaliseModules } from "./modules.js";
 
 /** @typedef {import("./journey.js").SavedJourney} SavedJourney */
 
@@ -43,5 +44,32 @@ export function writeSavedJourneys(journeys) {
     return true;
   } catch {
     return false;
+  }
+}
+
+const MODULES_ITEM = "escale.modules";
+
+/**
+ * Travel modules the user keeps on between visits (bike, wheelchair).
+ * @returns {import("./modules.js").ModuleId[]}
+ */
+export function readModulePreference() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(MODULES_ITEM) ?? "[]");
+    return Array.isArray(stored)
+      ? normaliseModules(stored.filter((id) => typeof id === "string"))
+      : [];
+  } catch {
+    // Storage unavailable or corrupted: no module is on.
+    return [];
+  }
+}
+
+/** @param {import("./modules.js").ModuleId[]} modules */
+export function writeModulePreference(modules) {
+  try {
+    localStorage.setItem(MODULES_ITEM, JSON.stringify(modules));
+  } catch {
+    // Not saved: the modules still apply to this visit.
   }
 }

@@ -140,5 +140,19 @@
     "FERRY": "عبّارة",
     "WALK": "سيرًا على الأقدام"
   },
-  "footer": "المواعيد: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (بيانات مفتوحة، بدون أسعار أو حجز). الخريطة © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. تحقق دائمًا من الرحلة لدى المشغّلين قبل الحجز."
+  "footer": "المواعيد: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (بيانات مفتوحة، بدون أسعار أو حجز). الخريطة © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. تحقق دائمًا من الرحلة لدى المشغّلين قبل الحجز.",
+  "modules": {
+    "title": "السفر مع",
+    "edit": "تعديل الخيارات",
+    "bike": {
+      "label": "دراجة",
+      "notice": "القطارات التي تقبل الدراجات فقط. غالبًا ما يلزم حجز مكان للدراجة (TGV وICE وIntercity…): تحقق لدى المشغّل.",
+      "unsuitable": "{{train}}: قد لا يُسمح بالدراجة"
+    },
+    "wheelchair": {
+      "label": "حركة محدودة",
+      "notice": "تبديلات بلا درج حيث تتوفر البيانات (وهي ناقصة في بعض البلدان)؛ وأدنى مدة للتبديل 30 دقيقة. احجز المساعدة في المحطة لدى المشغّل.",
+      "unsuitable": "{{train}} مُصنَّف غير مهيأ للكراسي المتحركة"
+    }
+  }
 }

@@ -729,3 +729,38 @@ footer a {
 [dir="rtl"] .it.sel {
   box-shadow: inset -3px 0 0 var(--accent);
 }
+
+/* Travel modules (options): checkboxes with their notice, summary under the search button. */
+.modules {
+  margin: 10px 0 0;
+  padding: 10px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.modules legend {
+  padding: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.module + .module {
+  margin-top: 6px;
+}
+.module .hint {
+  margin: 4px 0 0;
+  padding-inline-start: 24px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.active-modules {
+  align-self: flex-start;
+  padding: 4px 10px;
+  color: var(--ink);
+  font-size: 13px;
+  background: var(--night-bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}

@@ -132,5 +132,19 @@
     "FERRY": "Prom",
     "WALK": "Pieszo"
   },
-  "footer": "Rozkłady jazdy: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (otwarte dane, bez cen i rezerwacji). Mapa © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Zanim zarezerwujesz, zawsze sprawdź połączenie u przewoźników."
+  "footer": "Rozkłady jazdy: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (otwarte dane, bez cen i rezerwacji). Mapa © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Zanim zarezerwujesz, zawsze sprawdź połączenie u przewoźników.",
+  "modules": {
+    "title": "Podróżuję z",
+    "edit": "Zmień opcje",
+    "bike": {
+      "label": "Rower",
+      "notice": "Tylko pociągi, które przewożą rowery. Miejsce na rower często trzeba zarezerwować (TGV, ICE, Intercity…): sprawdź u przewoźnika.",
+      "unsuitable": "{{train}}: przewóz roweru może być niemożliwy"
+    },
+    "wheelchair": {
+      "label": "Ograniczona mobilność",
+      "notice": "Przesiadki bez schodów tam, gdzie są dane (w niektórych krajach niepełne); minimalny czas przesiadki 30 min. Pomoc na stacji zamów u przewoźnika.",
+      "unsuitable": "{{train}} jest oznaczony jako niedostępny dla wózków"
+    }
+  }
 }

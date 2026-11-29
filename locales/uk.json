@@ -132,5 +132,19 @@
     "FERRY": "Пором",
     "WALK": "Пішки"
   },
-  "footer": "Розклади: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (відкриті дані, без цін і бронювання). Мапа © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Перш ніж бронювати, завжди перевіряйте сполучення в перевізників."
+  "footer": "Розклади: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (відкриті дані, без цін і бронювання). Мапа © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Перш ніж бронювати, завжди перевіряйте сполучення в перевізників.",
+  "modules": {
+    "title": "Подорожую з",
+    "edit": "Змінити параметри",
+    "bike": {
+      "label": "Велосипед",
+      "notice": "Лише потяги, що перевозять велосипеди. Місце для велосипеда часто треба бронювати (TGV, ICE, Intercity…): уточніть у перевізника.",
+      "unsuitable": "{{train}}: велосипед, можливо, не дозволено"
+    },
+    "wheelchair": {
+      "label": "Обмежена мобільність",
+      "notice": "Пересадки без сходів, де є дані (у деяких країнах неповні); мінімальний час пересадки — 30 хв. Замовте допомогу на вокзалі в перевізника.",
+      "unsuitable": "{{train}} позначено як недоступний для крісел колісних"
+    }
+  }
 }

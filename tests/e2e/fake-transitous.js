@@ -41,6 +41,9 @@ function itinerary(departureMs, fromId, toId, variant) {
       from,
       to: junction,
       intermediateStops: [station("Delta", "delta")],
+      bikesAllowed: true,
+      // The fast train is flagged not accessible, to show the reduced-mobility warning.
+      wheelchairAccessible: "NOT_ACCESSIBLE",
     },
     {
       mode: "REGIONAL_RAIL",
@@ -51,6 +54,8 @@ function itinerary(departureMs, fromId, toId, variant) {
       duration: 1.5 * 3600,
       from: junction,
       to,
+      bikesAllowed: true,
+      wheelchairAccessible: "ACCESSIBLE",
     },
   ];
   return {

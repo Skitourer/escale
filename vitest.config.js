@@ -10,6 +10,7 @@ export default defineConfig({
         "src/api.js",
         "src/itinerary.js",
         "src/journey.js",
+        "src/modules.js",
         "src/share.js",
         "src/time.js",
       ],
