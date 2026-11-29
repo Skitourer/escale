@@ -13,11 +13,22 @@ import {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("request URLs", () => {
-  it("builds the geocode request", () => {
-    const url = geocodeUrl("Alpha", "de");
+  it("asks for rail stops near Europe when trains only", () => {
+    const url = geocodeUrl({ text: "Alpha", language: "de", railOnly: true });
     expect(url.pathname).toBe("/api/v1/geocode");
-    expect(url.searchParams.get("text")).toBe("Alpha");
-    expect(url.searchParams.get("language")).toBe("de");
+    expect(Object.fromEntries(url.searchParams)).toMatchObject({
+      text: "Alpha",
+      language: "de",
+      type: "STOP",
+      mode: "RAIL",
+      place: "50.1,9.7",
+    });
+  });
+
+  it("asks for every kind of stop when coaches are allowed", () => {
+    const url = geocodeUrl({ text: "Alpha", language: "fr", railOnly: false });
+    expect(url.searchParams.get("type")).toBe("STOP");
+    expect(url.searchParams.has("mode")).toBe(false);
   });
 
   it("builds the plan request with train-only modes", () => {
@@ -123,7 +134,9 @@ describe("successful requests", () => {
   it("returns ranked stations", async () => {
     const body = [{ type: "STOP", id: "a", name: "Alpha", lat: 0, lon: 0 }];
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(body)));
-    await expect(searchStations("Alp", "fr")).resolves.toEqual(body);
+    await expect(
+      searchStations({ text: "Alp", language: "fr", railOnly: true }),
+    ).resolves.toEqual(body);
   });
 
   it("returns cleaned itineraries and tolerates a missing list", async () => {
@@ -143,7 +156,9 @@ describe("successful requests", () => {
       "fetch",
       vi.fn().mockResolvedValue(new Response("", { status: 500 })),
     );
-    await expect(searchStations("Alp", "fr")).rejects.toMatchObject({
+    await expect(
+      searchStations({ text: "Alp", language: "fr", railOnly: true }),
+    ).rejects.toMatchObject({
       operation: "geocode",
       status: 500,
     });
