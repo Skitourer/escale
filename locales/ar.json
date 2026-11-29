@@ -170,7 +170,7 @@
     "translations": "كتب ذكاء اصطناعي الترجمات غير الفرنسية، وتحتاج إلى مراجعة من متحدثين أصليين: التصحيحات مرحّب بها.",
     "close": "إغلاق"
   },
-  "footer": "المواعيد: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (بيانات مفتوحة، بدون أسعار أو حجز). الخريطة © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. تحقق دائمًا من الرحلة لدى المشغّلين قبل الحجز.",
+  "footer": "الجداول الزمنية من <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a>، مبنية على البيانات المفتوحة التي يختار المشغّلون مشاركتها: لذا قد تكون ناقصة، ولا تتضمن أسعارًا ولا حجزًا. الخريطة © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. تحقّق دائمًا من رحلتك لدى المشغّلين قبل الحجز.",
   "modules": {
     "title": "السفر مع",
     "edit": "تعديل الخيارات",

@@ -150,7 +150,7 @@
     "translations": "Translations other than French were written by an AI and need review by native speakers: corrections are welcome.",
     "close": "Close"
   },
-  "footer": "Timetables: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (open data, no prices or booking). Map © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Always check a connection with the operators before booking.",
+  "footer": "Timetables from <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a>, built from the open data that operators choose to share: they may be incomplete, and include no prices or booking. Map © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Always check your journey with the operators before booking.",
   "modules": {
     "title": "Travel with",
     "edit": "Change the options",

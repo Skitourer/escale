@@ -150,7 +150,7 @@
     "translations": "De vertalingen behalve het Frans zijn door een AI geschreven en moeten door moedertaalsprekers worden nagekeken: correcties zijn welkom.",
     "close": "Sluiten"
   },
-  "footer": "Dienstregelingen: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (open data, zonder prijzen of boekingen). Kaart © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Controleer een verbinding altijd bij de vervoerders voordat je boekt.",
+  "footer": "Dienstregelingen van <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a>, op basis van de open data die vervoerders willen delen: ze kunnen dus onvolledig zijn, en bevatten geen prijzen of boekingen. Kaart © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Controleer je reis altijd bij de vervoerders voordat je boekt.",
   "modules": {
     "title": "Reizen met",
     "edit": "Opties wijzigen",

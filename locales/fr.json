@@ -155,7 +155,7 @@
     "translations": "Les traductions autres que le français ont été écrites par une IA et doivent être relues par des locuteurs natifs : vos corrections sont bienvenues.",
     "close": "Fermer"
   },
-  "footer": "Horaires : <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (données ouvertes, sans prix ni réservation). Carte © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Vérifiez toujours un trajet auprès des opérateurs avant de réserver.",
+  "footer": "Horaires fournis par <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> à partir des données ouvertes que les opérateurs choisissent de partager : ils peuvent donc être incomplets, et n'incluent ni prix ni réservation. Carte © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Vérifiez toujours votre trajet auprès des opérateurs avant de réserver.",
   "modules": {
     "title": "Voyager avec",
     "edit": "Modifier les options",

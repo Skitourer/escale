@@ -155,7 +155,7 @@
     "translations": "Traducerile în afară de franceză au fost scrise de o IA și trebuie verificate de vorbitori nativi: corecturile sunt binevenite.",
     "close": "Închide"
   },
-  "footer": "Mersul trenurilor: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (date deschise, fără prețuri sau rezervări). Hartă © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Verifică întotdeauna o legătură la operatori înainte de a rezerva.",
+  "footer": "Orare furnizate de <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> din datele deschise pe care operatorii aleg să le partajeze: pot fi deci incomplete și nu includ prețuri sau rezervări. Hartă © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Verifică întotdeauna călătoria la operatori înainte de a rezerva.",
   "modules": {
     "title": "Călătoresc cu",
     "edit": "Modifică opțiunile",

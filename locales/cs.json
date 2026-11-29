@@ -160,7 +160,7 @@
     "translations": "Překlady kromě francouzštiny napsala AI a musí je zkontrolovat rodilí mluvčí: opravy jsou vítány.",
     "close": "Zavřít"
   },
-  "footer": "Jízdní řády: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (otevřená data, bez cen a rezervací). Mapa © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Před rezervací si spojení vždy ověřte u dopravců.",
+  "footer": "Jízdní řády z <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a>, sestavené z otevřených dat, která se dopravci rozhodnou sdílet: mohou proto být neúplné a neobsahují ceny ani rezervace. Mapa © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Před rezervací si spojení vždy ověřte u dopravců.",
   "modules": {
     "title": "Cestuji s",
     "edit": "Změnit možnosti",

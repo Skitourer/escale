@@ -150,7 +150,7 @@
     "translations": "Översättningarna utöver franska är skrivna av en AI och behöver granskas av modersmålstalare: rättelser är välkomna.",
     "close": "Stäng"
   },
-  "footer": "Tidtabeller: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (öppna data, utan priser eller bokning). Karta © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Kontrollera alltid en förbindelse hos trafikföretagen innan du bokar.",
+  "footer": "Tidtabeller från <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a>, byggda på de öppna data som trafikföretagen väljer att dela: de kan därför vara ofullständiga och innehåller varken priser eller bokning. Karta © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Kontrollera alltid resan hos trafikföretagen innan du bokar.",
   "modules": {
     "title": "Resa med",
     "edit": "Ändra alternativen",
