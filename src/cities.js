@@ -133,31 +133,157 @@ export function stationPairs(from, to) {
 /** @typedef {import("./types.js").MapStop} MapStop */
 
 /**
- * Main-line stations of a city from a map/stops answer: one entry per station (platforms
- * share a parent), most important first, at most MAX_STATION_REQUESTS.
+ * Stops closer than this are one station: feeds place the same station a few hundred
+ * metres apart (Paris Saint-Lazare and Haussmann Saint-Lazare), while Paris Nord and
+ * Paris Est, the closest distinct main-line stations seen, are 470 m apart.
+ */
+const SAME_STATION_METRES = 400;
+
+const LONG_DISTANCE_MODES = new Set([
+  "HIGHSPEED_RAIL",
+  "LONG_DISTANCE",
+  "NIGHT_RAIL",
+]);
+
+/** Mean Earth radius (IUGG), for distances. */
+const EARTH_RADIUS_METRES = 6371008;
+
+/**
+ * Distance in metres, flat-Earth approximation: exact enough within a city.
+ * @param {{ lat: number, lon: number }} a
+ * @param {{ lat: number, lon: number }} b
+ */
+function metresBetween(a, b) {
+  const radians = Math.PI / 180;
+  const x =
+    (b.lon - a.lon) * radians * Math.cos(((a.lat + b.lat) / 2) * radians);
+  const y = (b.lat - a.lat) * radians;
+  return EARTH_RADIUS_METRES * Math.hypot(x, y);
+}
+
+/**
+ * Transitous prefixes every stop id with its feed name ("de-DELFI_000008700011").
+ * @param {MapStop} stop
+ */
+const feedOf = (stop) => stop.stopId.split("_")[0];
+
+/** @param {MapStop} stop */
+const servesLongDistance = (stop) =>
+  (stop.modes ?? []).some((mode) => LONG_DISTANCE_MODES.has(mode));
+
+/** @param {MapStop[]} cluster */
+const feedCount = (cluster) => new Set(cluster.map(feedOf)).size;
+
+/**
+ * Groups stops into stations: each stop joins the first station (by importance) within
+ * SAME_STATION_METRES. Every feed lists the same station again (Paris Saint-Lazare
+ * comes from 5 feeds, under 4 names).
  * @param {MapStop[]} stops
+ * @returns {MapStop[][]}
+ */
+function clusterStops(stops) {
+  /** @type {MapStop[][]} */
+  const clusters = [];
+  const byImportance = [...stops].sort(
+    (a, b) => (b.importance ?? 0) - (a.importance ?? 0),
+  );
+  for (const stop of byImportance) {
+    const cluster = clusters.find(
+      ([first]) => metresBetween(first, stop) < SAME_STATION_METRES,
+    );
+    if (cluster) cluster.push(stop);
+    else clusters.push([stop]);
+  }
+  return clusters;
+}
+
+/**
+ * Main stations first. A station listed by many feeds is a hub: Paris Saint-Lazare is in
+ * 5 feeds, the suburban-only Nation in 1, although the geocoder rates both alike. Then
+ * long-distance service, then importance.
+ * @param {MapStop[]} a
+ * @param {MapStop[]} b
+ */
+function compareClusters(a, b) {
+  return (
+    feedCount(b) - feedCount(a) ||
+    Number(b.some(servesLongDistance)) - Number(a.some(servesLongDistance)) ||
+    (b[0].importance ?? 0) - (a[0].importance ?? 0)
+  );
+}
+
+/**
+ * Readable name of a station: one that names the city ("Paris-Nord" rather than
+ * "Magenta", an RER stop next to it), not in capitals, the base of other names ("Paris
+ * Gare de Lyon" rather than "Paris-Gare-de-Lyon", given "Paris Gare de Lyon Hall 1 - 2"),
+ * the shortest.
+ * @param {MapStop[]} cluster
+ * @param {string} cityName
+ */
+function stationName(cluster, cityName) {
+  const city = simplify(cityName);
+  const names = [...new Set(cluster.map((stop) => stop.name))];
+  /** @param {string} name */
+  const score = (name) =>
+    (simplify(name).includes(city) ? 0 : 2) +
+    (name === name.toUpperCase() ? 1 : 0);
+  /** @param {string} name */
+  const longerVariants = (name) =>
+    names.filter((other) => other.startsWith(`${name} `)).length;
+  return names.sort(
+    (a, b) =>
+      score(a) - score(b) ||
+      longerVariants(b) - longerVariants(a) ||
+      a.length - b.length,
+  )[0];
+}
+
+/**
+ * Stop to plan from: one with long-distance trains if any, then the most important.
+ * @param {MapStop[]} cluster
+ */
+function plannedStop(cluster) {
+  return (
+    cluster.find(servesLongDistance) ?? /** @type {MapStop} */ (cluster[0])
+  );
+}
+
+/**
+ * Main-line stations of a city from a map/stops answer, one entry per station (stops
+ * close together are merged), main stations first, at most MAX_STATION_REQUESTS.
+ * @param {MapStop[]} stops
+ * @param {string} cityName
  * @returns {Station[]}
  */
-export function pickCityStations(stops) {
-  /** @type {Map<string, MapStop>} */
-  const byStation = new Map();
-  for (const stop of stops) {
-    if (!(stop.modes ?? []).some((mode) => MAIN_LINE_MODES.has(mode))) continue;
-    const key = stop.parentId ?? stop.stopId;
-    const known = byStation.get(key);
-    if (!known || (stop.importance ?? 0) > (known.importance ?? 0))
-      byStation.set(key, stop);
-  }
-  return [...byStation.values()]
-    .sort((a, b) => (b.importance ?? 0) - (a.importance ?? 0))
+export function pickCityStations(stops, cityName) {
+  const mainLine = stops.filter((stop) =>
+    (stop.modes ?? []).some((mode) => MAIN_LINE_MODES.has(mode)),
+  );
+  return clusterStops(mainLine)
+    .sort(compareClusters)
     .slice(0, MAX_STATION_REQUESTS)
-    .map(({ stopId, name, lat, lon, tz }) => ({
-      id: stopId,
-      name,
-      lat,
-      lon,
-      ...(tz ? { tz } : {}),
-    }));
+    .map((cluster) => {
+      const { stopId, lat, lon, tz } = plannedStop(cluster);
+      return {
+        id: stopId,
+        name: stationName(cluster, cityName),
+        lat,
+        lon,
+        ...(tz ? { tz } : {}),
+      };
+    });
+}
+
+/**
+ * Whether a place is one of the city's stations (the same station from another feed),
+ * so that it is not suggested twice.
+ * @param {{ lat: number, lon: number }} place
+ * @param {Station[]} cityStations
+ */
+export function isCityStation(place, cityStations) {
+  return cityStations.some(
+    (station) => metresBetween(station, place) < SAME_STATION_METRES,
+  );
 }
 
 /**
