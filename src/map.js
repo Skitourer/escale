@@ -25,12 +25,21 @@ function prefersDark() {
   );
 }
 
+/** @typedef {"departure" | "arrival" | "stopover"} PointRole */
+
 /**
  * @param {string} elementId
  * @param {(stop: StopPoint, segmentIndex: number) => HTMLButtonElement} createStopoverButton
  * @param {() => import("./i18n.js").Translator} translator Current translator.
+ * @param {(point: { lat: number, lon: number }, role: PointRole) => void} onPointChosen
+ *   Called when the traveller picks a point of the map as departure, arrival or stopover.
  */
-export function createJourneyMap(elementId, createStopoverButton, translator) {
+export function createJourneyMap(
+  elementId,
+  createStopoverButton,
+  translator,
+  onPointChosen,
+) {
   const element = /** @type {HTMLElement} */ (
     document.getElementById(elementId)
   );
@@ -45,6 +54,35 @@ export function createJourneyMap(elementId, createStopoverButton, translator) {
       '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(map);
   const layer = L.layerGroup().addTo(map);
+
+  // A tap on the map offers its nearest station; nothing is requested before a choice,
+  // so that a stray tap costs nothing.
+  map.on("click", (event) => {
+    const point = { lat: event.latlng.lat, lon: event.latlng.lng };
+    const popup = document.createElement("div");
+    popup.className = "map-pick";
+    // Otherwise a click on a button reaches the map and opens the popup again.
+    L.DomEvent.disableClickPropagation(popup);
+    const title = document.createElement("div");
+    title.textContent = translator().t("map.pickTitle");
+    popup.appendChild(title);
+    for (const [role, key] of /** @type {[PointRole, string][]} */ ([
+      ["departure", "map.departHere"],
+      ["arrival", "map.arriveHere"],
+      ["stopover", "map.stopHere"],
+    ])) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "btn small";
+      button.textContent = translator().t(key);
+      button.addEventListener("click", () => {
+        map.closePopup();
+        onPointChosen(point, role);
+      });
+      popup.appendChild(button);
+    }
+    L.popup().setLatLng(event.latlng).setContent(popup).openOn(map);
+  });
 
   function applyTheme() {
     element.classList.toggle("dark-tiles", prefersDark());

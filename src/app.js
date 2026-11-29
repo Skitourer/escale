@@ -195,7 +195,12 @@ function stationsOfCity(city) {
   return stations;
 }
 
-const journeyMap = createJourneyMap("map", stopoverButton, () => i18n);
+const journeyMap = createJourneyMap(
+  "map",
+  stopoverButton,
+  () => i18n,
+  (point, role) => chooseFromMap(point, role),
+);
 
 /* ---------- Station input ---------- */
 
@@ -230,18 +235,12 @@ async function fillWithNearestStation(index) {
   setStatus("status.locating", {}, false, true);
   try {
     const { coords } = await currentPosition();
-    const point = { lat: coords.latitude, lon: coords.longitude };
-    const stops = await searchNearbyStops({
-      ...point,
-      language: i18n.language,
+    const station = await findNearestStation({
+      lat: coords.latitude,
+      lon: coords.longitude,
     });
-    const station = nearestStation(stops, point);
-    if (!station) {
-      setStatus("status.noStationNearby", {}, true);
-      return;
-    }
+    if (!station) return;
     places[index] = station;
-    setStatus(null);
     invalidateFrom(Math.max(0, index - 1));
     renderRoute();
     renderMap();
@@ -250,6 +249,45 @@ async function fillWithNearestStation(index) {
       setStatus("status.locationDenied", {}, true);
       return;
     }
+    const { key, params } = describeError(error);
+    setStatus(key, params, true);
+  }
+}
+
+/**
+ * The main-line station nearest to a point (one map search), with its status shown;
+ * null when there is none within about 5 km.
+ * @param {{ lat: number, lon: number }} point
+ */
+async function findNearestStation(point) {
+  setStatus("status.findingStation", {}, false, true);
+  const stops = await searchNearbyStops({ ...point, language: i18n.language });
+  const station = nearestStation(stops, point);
+  if (station) setStatus(null);
+  else setStatus("status.noStationNearby", {}, true);
+  return station;
+}
+
+/**
+ * A point picked on the map becomes the departure, the arrival, or a night stopover
+ * before the arrival.
+ * @param {{ lat: number, lon: number }} point
+ * @param {import("./map.js").PointRole} role
+ */
+async function chooseFromMap(point, role) {
+  try {
+    const station = await findNearestStation(point);
+    if (!station) return;
+    if (role === "stopover") {
+      insertStopover(places.length - 1, station, nightStay());
+    } else {
+      const index = role === "departure" ? 0 : places.length - 1;
+      places[index] = station;
+      invalidateFrom(Math.max(0, index - 1));
+      renderRoute();
+    }
+    renderMap();
+  } catch (error) {
     const { key, params } = describeError(error);
     setStatus(key, params, true);
   }

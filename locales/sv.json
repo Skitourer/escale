@@ -12,7 +12,11 @@
   "map": {
     "label": "Resekarta",
     "transfer": "Byte",
-    "nightHere": "Övernatta här"
+    "nightHere": "Övernatta här",
+    "pickTitle": "Närmaste station till den här punkten",
+    "departHere": "Avgå härifrån",
+    "arriveHere": "Ankomma hit",
+    "stopHere": "Stanna här en natt"
   },
   "route": {
     "label": "Resa",
@@ -60,8 +64,9 @@
     "badLink": "Reselänken går inte att läsa.",
     "welcome": "Välj avgångs- och ankomststation och starta sökningen. Tryck sedan på ”Stanna här” vid en bytesstation för att övernatta eller tillbringa några timmar där.",
     "locating": "Söker din plats…",
+    "findingStation": "Söker närmaste station…",
     "locationDenied": "Din plats är inte tillgänglig: tillåt platsåtkomst i webbläsaren eller skriv en station.",
-    "noStationNearby": "Ingen tågstation inom cirka 5 km från din plats."
+    "noStationNearby": "Ingen tågstation inom cirka 5 km."
   },
   "errors": {
     "geocode": "Stationssökning är inte tillgänglig ({{status}})",

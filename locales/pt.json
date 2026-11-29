@@ -12,7 +12,11 @@
   "map": {
     "label": "Mapa da viagem",
     "transfer": "Transbordo",
-    "nightHere": "Passar a noite aqui"
+    "nightHere": "Passar a noite aqui",
+    "pickTitle": "Estação mais próxima deste ponto",
+    "departHere": "Partir daqui",
+    "arriveHere": "Chegar aqui",
+    "stopHere": "Parar aqui uma noite"
   },
   "route": {
     "label": "Viagem",
@@ -61,8 +65,9 @@
     "badLink": "O link da viagem não pode ser lido.",
     "welcome": "Escolha as estações de partida e de chegada e inicie a pesquisa; depois toque em «Parar aqui» numa estação de transbordo para lá dormir ou passar algumas horas.",
     "locating": "A procurar a sua localização…",
+    "findingStation": "A procurar a estação mais próxima…",
     "locationDenied": "A sua localização não está disponível: permita o acesso à localização no navegador ou escreva uma estação.",
-    "noStationNearby": "Nenhuma estação a menos de cerca de 5 km da sua localização."
+    "noStationNearby": "Nenhuma estação a menos de cerca de 5 km."
   },
   "errors": {
     "geocode": "Pesquisa de estações indisponível ({{status}})",

@@ -281,6 +281,15 @@ button:focus-visible {
   background: var(--surface-2);
   color: var(--ink);
 }
+.map-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 170px;
+}
+.map-pick div {
+  font-weight: 600;
+}
 .input-row {
   position: relative;
 }

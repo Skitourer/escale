@@ -12,7 +12,11 @@
   "map": {
     "label": "Harta călătoriei",
     "transfer": "Schimbare de tren",
-    "nightHere": "Înnoptează aici"
+    "nightHere": "Înnoptează aici",
+    "pickTitle": "Cea mai apropiată gară de acest punct",
+    "departHere": "Plecare de aici",
+    "arriveHere": "Sosire aici",
+    "stopHere": "Oprire aici pentru o noapte"
   },
   "route": {
     "label": "Călătorie",
@@ -61,8 +65,9 @@
     "badLink": "Linkul călătoriei nu poate fi citit.",
     "welcome": "Alege gările de plecare și de sosire și pornește căutarea, apoi atinge „Oprire aici” la o gară de schimbare ca să înnoptezi sau să petreci câteva ore acolo.",
     "locating": "Se caută locația ta…",
+    "findingStation": "Se caută cea mai apropiată gară…",
     "locationDenied": "Locația ta nu este disponibilă: permite accesul la locație în browser sau scrie o gară.",
-    "noStationNearby": "Nicio gară pe o rază de aproximativ 5 km de locația ta."
+    "noStationNearby": "Nicio gară pe o rază de aproximativ 5 km."
   },
   "errors": {
     "geocode": "Căutarea gărilor nu este disponibilă ({{status}})",

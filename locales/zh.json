@@ -12,7 +12,11 @@
   "map": {
     "label": "行程地图",
     "transfer": "换乘",
-    "nightHere": "在此过夜"
+    "nightHere": "在此过夜",
+    "pickTitle": "离此点最近的车站",
+    "departHere": "从这里出发",
+    "arriveHere": "到达这里",
+    "stopHere": "在这里停留一晚"
   },
   "route": {
     "label": "行程",
@@ -59,8 +63,9 @@
     "badLink": "无法读取此行程链接。",
     "welcome": "选择出发站和到达站并开始搜索，然后在换乘站点击“在此停留”，即可在那里过夜或停留几个小时。",
     "locating": "正在获取您的位置…",
+    "findingStation": "正在查找最近的车站…",
     "locationDenied": "无法获取您的位置：请在浏览器中允许位置访问，或输入车站名称。",
-    "noStationNearby": "您所在位置约 5 公里内没有火车站。"
+    "noStationNearby": "约 5 公里内没有火车站。"
   },
   "errors": {
     "geocode": "车站搜索不可用（{{status}}）",

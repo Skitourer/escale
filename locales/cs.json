@@ -12,7 +12,11 @@
   "map": {
     "label": "Mapa cesty",
     "transfer": "Přestup",
-    "nightHere": "Přespat zde"
+    "nightHere": "Přespat zde",
+    "pickTitle": "Nejbližší nádraží k tomuto bodu",
+    "departHere": "Odjet odsud",
+    "arriveHere": "Přijet sem",
+    "stopHere": "Zastavit se tu na noc"
   },
   "route": {
     "label": "Cesta",
@@ -62,8 +66,9 @@
     "badLink": "Odkaz na cestu nelze přečíst.",
     "welcome": "Zvolte výchozí a cílovou stanici a spusťte hledání. Pak na přestupní stanici klepněte na „Zastavit zde“, abyste tam přespali nebo strávili pár hodin.",
     "locating": "Zjišťuje se vaše poloha…",
+    "findingStation": "Hledá se nejbližší nádraží…",
     "locationDenied": "Vaše poloha není k dispozici: povolte v prohlížeči přístup k poloze, nebo zadejte stanici.",
-    "noStationNearby": "Do vzdálenosti asi 5 km od vaší polohy není žádné nádraží."
+    "noStationNearby": "Do vzdálenosti asi 5 km není žádné nádraží."
   },
   "errors": {
     "geocode": "Hledání stanic není k dispozici ({{status}})",
