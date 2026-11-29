@@ -47,6 +47,8 @@
  * @property {string} [reservation]
  * @property {boolean} [realTime]
  * @property {StopPoint[]} [intermediateStops]
+ * @property {boolean} [bikesAllowed]
+ * @property {"ACCESSIBLE" | "NOT_ACCESSIBLE"} [wheelchairAccessible]
  * @property {{ points: string, precision?: number }} [legGeometry]
  */
 
@@ -76,6 +78,7 @@
  * @property {boolean} trainOnly
  * @property {number} minTransfer Minutes.
  * @property {number} maxTransfers
+ * @property {import("./modules.js").ModuleId[]} [modules] Active travel modules (bike, wheelchair).
  */
 
 export {};

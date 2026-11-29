@@ -132,5 +132,19 @@
     "FERRY": "Trajekt",
     "WALK": "Pěšky"
   },
-  "footer": "Jízdní řády: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (otevřená data, bez cen a rezervací). Mapa © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Před rezervací si spojení vždy ověřte u dopravců."
+  "footer": "Jízdní řády: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (otevřená data, bez cen a rezervací). Mapa © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Před rezervací si spojení vždy ověřte u dopravců.",
+  "modules": {
+    "title": "Cestuji s",
+    "edit": "Změnit možnosti",
+    "bike": {
+      "label": "Kolo",
+      "notice": "Jen vlaky, které přepravují kola. Místo pro kolo je často nutné rezervovat (TGV, ICE, Intercity…): ověřte u dopravce.",
+      "unsuitable": "{{train}}: kolo možná nelze přepravit"
+    },
+    "wheelchair": {
+      "label": "Omezená pohyblivost",
+      "notice": "Bezbariérové přestupy, kde jsou data (v některých zemích neúplná); minimální doba přestupu 30 min. Asistenci na nádraží si objednejte u dopravce.",
+      "unsuitable": "{{train}} je označen jako nepřístupný pro vozíčkáře"
+    }
+  }
 }

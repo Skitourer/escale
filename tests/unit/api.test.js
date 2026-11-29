@@ -51,6 +51,25 @@ describe("request URLs", () => {
   });
 });
 
+describe("travel modules in the plan request", () => {
+  it("adds the bike and wheelchair parameters", () => {
+    const url = planUrl({
+      fromId: "a",
+      toId: "b",
+      departureMs: 0,
+      options: {
+        trainOnly: true,
+        minTransfer: 30,
+        maxTransfers: 6,
+        modules: ["bike", "wheelchair"],
+      },
+      language: "fr",
+    });
+    expect(url.searchParams.get("requireBikeTransport")).toBe("true");
+    expect(url.searchParams.get("pedestrianProfile")).toBe("WHEELCHAIR");
+  });
+});
+
 describe("rankStations", () => {
   it("keeps stops only, rail first", () => {
     /** @type {GeocodeMatch[]} */

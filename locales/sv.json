@@ -124,5 +124,19 @@
     "FERRY": "Färja",
     "WALK": "Gång"
   },
-  "footer": "Tidtabeller: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (öppna data, utan priser eller bokning). Karta © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Kontrollera alltid en förbindelse hos trafikföretagen innan du bokar."
+  "footer": "Tidtabeller: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (öppna data, utan priser eller bokning). Karta © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Kontrollera alltid en förbindelse hos trafikföretagen innan du bokar.",
+  "modules": {
+    "title": "Resa med",
+    "edit": "Ändra alternativen",
+    "bike": {
+      "label": "Cykel",
+      "notice": "Endast tåg som tar cyklar. Cykelplats måste ofta bokas (TGV, ICE, Intercity…): kontrollera med trafikföretaget.",
+      "unsuitable": "{{train}}: cykel kanske inte tillåten"
+    },
+    "wheelchair": {
+      "label": "Nedsatt rörlighet",
+      "notice": "Byten utan trappor där data finns (ofullständiga i vissa länder); minsta bytestid satt till 30 min. Boka assistans på stationen hos trafikföretaget.",
+      "unsuitable": "{{train}} är markerat som ej rullstolsanpassat"
+    }
+  }
 }

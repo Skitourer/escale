@@ -43,6 +43,17 @@ describe("parseJourney", () => {
     expect(parseJourney(journey).stays).toEqual([{ type: "pause", min: 240 }]);
   });
 
+  it("accepts travel modules and links made before they existed", () => {
+    const withModules = variant((copy) => {
+      copy.opts.modules = ["wheelchair", "bike"];
+    });
+    expect(parseJourney(withModules).opts?.modules).toEqual([
+      "bike",
+      "wheelchair",
+    ]);
+    expect(parseJourney(valid).opts?.modules).toBeUndefined();
+  });
+
   it.each([
     [
       "markup in a night departure time",

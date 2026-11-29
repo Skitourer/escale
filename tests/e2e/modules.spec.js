@@ -1,0 +1,91 @@
+import { expect, test } from "./fixtures.js";
+
+/**
+ * Records the plan requests sent to the (fake) Transitous API.
+ * @param {import("@playwright/test").Page} page
+ */
+function recordPlanRequests(page) {
+  /** @type {URL[]} */
+  const requests = [];
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    if (url.pathname.endsWith("/plan")) requests.push(url);
+  });
+  return requests;
+}
+
+test("options are hidden until opened, and nothing is on by default", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.getByLabel("Vélo")).toBeHidden();
+  await expect(page.locator("#activeModules")).toBeHidden();
+});
+
+test("reduced mobility: wheelchair routing, 30 min transfers, warning, remembered", async ({
+  page,
+}) => {
+  const requests = recordPlanRequests(page);
+  await page.goto("/");
+  await page.getByText("Options de recherche").click();
+  await page.getByLabel("Mobilité réduite").check();
+
+  await expect(page.locator("#minTransfer")).toHaveValue("30");
+  await expect(page.locator("#activeModules")).toContainText(
+    "Mobilité réduite",
+  );
+
+  await page.getByRole("button", { name: "Chercher les trains" }).click();
+  await expect(page.locator(".seg .it").first()).toContainText(
+    "non accessible en fauteuil",
+  );
+  expect(requests.at(-1)?.searchParams.get("pedestrianProfile")).toBe(
+    "WHEELCHAIR",
+  );
+  expect(requests.at(-1)?.searchParams.get("minTransferTime")).toBe("30");
+
+  await page.reload();
+  await expect(page.locator("#activeModules")).toContainText(
+    "Mobilité réduite",
+  );
+  await expect(page.locator("#minTransfer")).toHaveValue("30");
+});
+
+test("bike: only trains that take bikes, transfer time unchanged", async ({
+  page,
+}) => {
+  const requests = recordPlanRequests(page);
+  await page.goto("/");
+  await page.getByText("Options de recherche").click();
+  await page.getByLabel("Vélo").check();
+  await expect(page.locator("#minTransfer")).toHaveValue("15");
+
+  await page.getByRole("button", { name: "Chercher les trains" }).click();
+  await expect(page.locator("#frise")).toBeVisible();
+  expect(requests.at(-1)?.searchParams.get("requireBikeTransport")).toBe(
+    "true",
+  );
+  await expect(page.locator(".seg .it").first()).not.toContainText(
+    "non accessible",
+  );
+});
+
+test("a transfer time typed by the user is kept when reduced mobility is turned on", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByText("Options de recherche").click();
+  await page.locator("#minTransfer").fill("45");
+  await page.getByLabel("Mobilité réduite").check();
+  await expect(page.locator("#minTransfer")).toHaveValue("45");
+});
+
+test("the summary chip opens the options", async ({ page }) => {
+  await page.goto("/");
+  await page.getByText("Options de recherche").click();
+  await page.getByLabel("Vélo").check();
+  await page.getByText("Options de recherche").click();
+  await expect(page.getByLabel("Vélo")).toBeHidden();
+  await page.locator("#activeModules").click();
+  await expect(page.getByLabel("Vélo")).toBeVisible();
+});

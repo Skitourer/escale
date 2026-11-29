@@ -3,8 +3,12 @@
     "tagline": "Trains across Europe<br />with chosen stopovers",
     "description": "Train journeys across Europe, with the stopovers you choose."
   },
-  "language": { "label": "Language" },
-  "common": { "arrow": "→" },
+  "language": {
+    "label": "Language"
+  },
+  "common": {
+    "arrow": "→"
+  },
   "map": {
     "label": "Journey map",
     "transfer": "Transfer",
@@ -120,5 +124,19 @@
     "FERRY": "Ferry",
     "WALK": "Walk"
   },
-  "footer": "Timetables: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (open data, no prices or booking). Map © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Always check a connection with the operators before booking."
+  "footer": "Timetables: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (open data, no prices or booking). Map © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Always check a connection with the operators before booking.",
+  "modules": {
+    "title": "Travel with",
+    "edit": "Change the options",
+    "bike": {
+      "label": "Bike",
+      "notice": "Only trains that take bikes. A bike space often has to be booked (TGV, ICE, Intercity…): check with the operator.",
+      "unsuitable": "{{train}}: bikes may not be allowed"
+    },
+    "wheelchair": {
+      "label": "Reduced mobility",
+      "notice": "Step-free transfers where the data exists (it is incomplete in some countries); minimum transfer time set to 30 min. Book station assistance with the operator.",
+      "unsuitable": "{{train}} is flagged not wheelchair accessible"
+    }
+  }
 }

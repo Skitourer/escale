@@ -37,6 +37,9 @@ Chinese.
 - Day-by-day journey timeline.
 - Journeys saved on the device and shared by link.
 - Options: trains only, minimum transfer time, maximum number of transfers.
+- Travel with a **bike** (only trains that take bikes) or with **reduced mobility**
+  (step-free transfers, 30-minute connections, warning on trains flagged not accessible).
+  Off by default, remembered on the device.
 
 ## Quick start
 
@@ -57,7 +60,8 @@ Without installing anything: `python3 -m http.server 8000`.
 - Decisions: [tooling](docs/adr/0001-javascript-tooling.md),
   [continuous integration](docs/adr/0002-continuous-integration.md),
   [ES modules](docs/adr/0003-es-modules.md),
-  [internationalisation](docs/adr/0004-internationalisation.md).
+  [internationalisation](docs/adr/0004-internationalisation.md),
+  [travel modules](docs/adr/0005-travel-modules.md).
 - Publishing: GitHub Pages from `main` (Settings → Pages → Deploy from branch → `main` /
   root). The app can then be installed from the phone's browser ("Add to Home Screen").
 - `npm run screenshot -- <language>` regenerates the screenshots with fictitious

@@ -3,8 +3,12 @@
     "tagline": "Trains en Europe<br />avec étapes choisies",
     "description": "Voyages en train à travers l'Europe, avec des étapes choisies."
   },
-  "language": { "label": "Langue" },
-  "common": { "arrow": "→" },
+  "language": {
+    "label": "Langue"
+  },
+  "common": {
+    "arrow": "→"
+  },
   "map": {
     "label": "Carte du voyage",
     "transfer": "Correspondance",
@@ -124,5 +128,19 @@
     "FERRY": "Ferry",
     "WALK": "À pied"
   },
-  "footer": "Horaires : <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (données ouvertes, sans prix ni réservation). Carte © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Vérifiez toujours un trajet auprès des opérateurs avant de réserver."
+  "footer": "Horaires : <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (données ouvertes, sans prix ni réservation). Carte © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Vérifiez toujours un trajet auprès des opérateurs avant de réserver.",
+  "modules": {
+    "title": "Voyager avec",
+    "edit": "Modifier les options",
+    "bike": {
+      "label": "Vélo",
+      "notice": "Uniquement les trains qui acceptent les vélos. La place vélo est souvent à réserver (TGV, ICE, Intercités…) : vérifiez auprès de l'opérateur.",
+      "unsuitable": "{{train}} : vélo peut-être non admis"
+    },
+    "wheelchair": {
+      "label": "Mobilité réduite",
+      "notice": "Correspondances sans marches quand les données existent (elles sont incomplètes dans certains pays) ; correspondance minimale portée à 30 min. Réservez l'assistance en gare auprès de l'opérateur.",
+      "unsuitable": "{{train}} est signalé non accessible en fauteuil"
+    }
+  }
 }

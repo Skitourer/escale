@@ -4,6 +4,8 @@
  * never reaches the page or the time zone functions.
  */
 
+import { isModuleId, normaliseModules } from "./modules.js";
+
 /**
  * @typedef {object} SavedJourney
  * @property {number} v Format version.
@@ -144,11 +146,24 @@ function parseOptions(value) {
       isNumberBetween(options.maxTransfers, 0, MAX_TRANSFERS),
     "invalid maximum transfers",
   );
-  return {
+  /** @type {import("./types.js").SearchOptions} */
+  const parsed = {
     trainOnly: /** @type {boolean} */ (options.trainOnly),
     minTransfer: /** @type {number} */ (options.minTransfer),
     maxTransfers: /** @type {number} */ (options.maxTransfers),
   };
+  // Travel modules were added in 0.3; older links simply have none.
+  if (options.modules !== undefined) {
+    check(
+      Array.isArray(options.modules) &&
+        options.modules.every((id) => typeof id === "string" && isModuleId(id)),
+      "unknown travel module",
+    );
+    parsed.modules = normaliseModules(
+      /** @type {string[]} */ (options.modules),
+    );
+  }
+  return parsed;
 }
 
 /**

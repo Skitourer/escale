@@ -128,5 +128,19 @@
     "FERRY": "Feribot",
     "WALK": "Pe jos"
   },
-  "footer": "Mersul trenurilor: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (date deschise, fără prețuri sau rezervări). Hartă © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Verifică întotdeauna o legătură la operatori înainte de a rezerva."
+  "footer": "Mersul trenurilor: <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> (date deschise, fără prețuri sau rezervări). Hartă © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Verifică întotdeauna o legătură la operatori înainte de a rezerva.",
+  "modules": {
+    "title": "Călătoresc cu",
+    "edit": "Modifică opțiunile",
+    "bike": {
+      "label": "Bicicletă",
+      "notice": "Doar trenuri care acceptă biciclete. Locul pentru bicicletă trebuie adesea rezervat (TGV, ICE, Intercity…): verifică la operator.",
+      "unsuitable": "{{train}}: bicicleta poate să nu fie acceptată"
+    },
+    "wheelchair": {
+      "label": "Mobilitate redusă",
+      "notice": "Schimbări fără trepte acolo unde există date (incomplete în unele țări); timp minim de schimbare 30 min. Rezervă asistența în gară la operator.",
+      "unsuitable": "{{train}} este semnalat ca neaccesibil pentru scaun cu rotile"
+    }
+  }
 }

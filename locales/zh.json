@@ -120,5 +120,19 @@
     "FERRY": "渡轮",
     "WALK": "步行"
   },
-  "footer": "时刻表：<a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a>（开放数据，不含票价和预订）。地图 © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>。预订前请务必向运营商核实车次。"
+  "footer": "时刻表：<a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a>（开放数据，不含票价和预订）。地图 © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>。预订前请务必向运营商核实车次。",
+  "modules": {
+    "title": "出行方式",
+    "edit": "更改选项",
+    "bike": {
+      "label": "自行车",
+      "notice": "仅显示可携带自行车的列车。自行车位通常需要预订（TGV、ICE、Intercity 等）：请向运营商确认。",
+      "unsuitable": "{{train}}：可能不允许携带自行车"
+    },
+    "wheelchair": {
+      "label": "行动不便",
+      "notice": "在有数据的地方提供无台阶换乘（部分国家数据不完整）；最短换乘时间设为 30 分钟。请向运营商预约车站协助服务。",
+      "unsuitable": "{{train}} 标注为不适合轮椅通行"
+    }
+  }
 }

@@ -37,6 +37,9 @@ chinois.
 - Frise du voyage jour par jour.
 - Voyages enregistrés sur l'appareil et partage par lien.
 - Options : train uniquement, correspondance minimale, nombre maximal de correspondances.
+- Voyager avec un **vélo** (seulement les trains qui l'acceptent) ou en **mobilité réduite**
+  (correspondances sans marches, 30 min de correspondance, alerte sur les trains signalés
+  non accessibles). Désactivé par défaut, mémorisé sur l'appareil.
 
 ## Démarrage rapide
 
@@ -57,7 +60,8 @@ Sans rien installer : `python3 -m http.server 8000`.
 - Décisions : [outillage](docs/adr/0001-javascript-tooling.fr.md),
   [intégration continue](docs/adr/0002-continuous-integration.fr.md),
   [modules ES](docs/adr/0003-es-modules.fr.md),
-  [internationalisation](docs/adr/0004-internationalisation.fr.md).
+  [internationalisation](docs/adr/0004-internationalisation.fr.md),
+  [options de voyage](docs/adr/0005-travel-modules.fr.md).
 - Publication : GitHub Pages depuis `main` (Settings → Pages → Deploy from branch →
   `main` / racine). L'appli s'installe ensuite depuis le navigateur du téléphone
   (« Ajouter à l'écran d'accueil »).

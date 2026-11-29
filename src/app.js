@@ -25,7 +25,18 @@ import {
 import { createJourneyMap } from "./map.js";
 import { parseJourney } from "./journey.js";
 import { decodeJourney, encodeJourney } from "./share.js";
-import { readSavedJourneys, writeSavedJourneys } from "./storage.js";
+import {
+  TRAVEL_MODULES,
+  normaliseModules,
+  suggestedMinTransfer,
+  unsuitableFor,
+} from "./modules.js";
+import {
+  readModulePreference,
+  readSavedJourneys,
+  writeModulePreference,
+  writeSavedJourneys,
+} from "./storage.js";
 import {
   addDays,
   calendarDaysBetween,
@@ -79,6 +90,10 @@ let stays = [];
 let segments = [];
 /** Incremented by each search, so that answers of an outdated search are ignored. */
 let searchRun = 0;
+/** Travel modules turned on (bike, wheelchair); remembered on the device. */
+let activeModules = readModulePreference();
+/** Whether the user typed a minimum transfer time; otherwise it follows the modules. */
+let minTransferChosenByUser = false;
 /** Last status message, kept as a key so that it follows a change of language. */
 /** @type {{ key: string, params?: Params, isError?: boolean, busy?: boolean } | null} */
 let status = null;
@@ -315,6 +330,7 @@ function searchOptions() {
     trainOnly: inputById("trainOnly").checked,
     minTransfer: Math.max(0, +inputById("minTransfer").value || 0),
     maxTransfers: Math.max(0, +inputById("maxTransfers").value || 6),
+    modules: activeModules,
   };
 }
 
@@ -503,7 +519,7 @@ function itineraryCard(segment, segmentIndex, itineraryIndex) {
       <span class="meta">${escapeHtml(duration)} · ${i18n.html("results.transfers", { count: itinerary.transfers })}</span>
     </div>
     <div class="chips">${chips}</div>
-    ${longWaitWarning(itinerary)}`;
+    ${longWaitWarning(itinerary)}${moduleWarnings(itinerary)}`;
   const choose = () => {
     if (segment.selected === itineraryIndex) return;
     segment.selected = itineraryIndex;
@@ -523,6 +539,21 @@ function itineraryCard(segment, segmentIndex, itineraryIndex) {
   });
   if (isSelected) card.appendChild(legList(itinerary, segmentIndex));
   return card;
+}
+
+/**
+ * Trains that do not suit an active module (e.g. flagged not wheelchair accessible).
+ * @param {Itinerary} itinerary
+ */
+function moduleWarnings(itinerary) {
+  return transitLegs(itinerary)
+    .flatMap((leg) =>
+      unsuitableFor(leg, activeModules).map(
+        (module) =>
+          `<div class="wait">${i18n.html(`modules.${module}.unsuitable`, { train: legLabel(leg, i18n) })}</div>`,
+      ),
+    )
+    .join("");
 }
 
 /** @param {Itinerary} itinerary */
@@ -823,6 +854,19 @@ function restore(journey, searchNow) {
     inputById("trainOnly").checked = journey.opts.trainOnly;
     inputById("minTransfer").value = String(journey.opts.minTransfer);
     inputById("maxTransfers").value = String(journey.opts.maxTransfers);
+    // Keep the modules this device needs (e.g. wheelchair) even if the link lacks them.
+    activeModules = normaliseModules([
+      ...readModulePreference(),
+      ...(journey.opts.modules ?? []),
+    ]);
+    minTransferChosenByUser =
+      journey.opts.minTransfer !==
+      suggestedMinTransfer({
+        current: 0,
+        chosenByUser: false,
+        active: activeModules,
+      });
+    renderModules();
   }
   segments = [];
   renderAll();
@@ -893,6 +937,62 @@ async function shareJourney() {
   }
 }
 
+/* ---------- Travel modules (options) ---------- */
+
+/** Checkboxes in the options and the summary under the search button. */
+function renderModules() {
+  const fieldset = byId("modules");
+  fieldset.querySelectorAll(".module").forEach((element) => element.remove());
+  for (const module of TRAVEL_MODULES) {
+    const isOn = activeModules.includes(module.id);
+    const row = document.createElement("div");
+    row.className = "module";
+    row.innerHTML = `<label><input type="checkbox" value="${module.id}" ${isOn ? "checked" : ""}> <span aria-hidden="true">${module.icon}</span> ${i18n.html(`modules.${module.id}.label`)}</label>
+      <p class="hint" ${isOn ? "" : "hidden"}>${i18n.html(`modules.${module.id}.notice`)}</p>`;
+    /** @type {HTMLInputElement} */ (
+      row.querySelector("input")
+    ).addEventListener("change", (event) => {
+      const input = /** @type {HTMLInputElement} */ (event.target);
+      setModule(module.id, input.checked);
+    });
+    fieldset.appendChild(row);
+  }
+  const summary = byId("activeModules");
+  summary.hidden = activeModules.length === 0;
+  summary.innerHTML = TRAVEL_MODULES.filter((module) =>
+    activeModules.includes(module.id),
+  )
+    .map(
+      (module) =>
+        `<span aria-hidden="true">${module.icon}</span> ${i18n.html(`modules.${module.id}.label`)}`,
+    )
+    .join(" · ");
+  summary.title = i18n.t("modules.edit");
+}
+
+/**
+ * @param {import("./modules.js").ModuleId} id
+ * @param {boolean} isOn
+ */
+function setModule(id, isOn) {
+  activeModules = normaliseModules(
+    isOn
+      ? [...activeModules, id]
+      : activeModules.filter((active) => active !== id),
+  );
+  writeModulePreference(activeModules);
+  const minTransfer = inputById("minTransfer");
+  minTransfer.value = String(
+    suggestedMinTransfer({
+      current: +minTransfer.value || 0,
+      chosenByUser: minTransferChosenByUser,
+      active: activeModules,
+    }),
+  );
+  renderModules();
+  invalidateFrom(0);
+}
+
 /* ---------- Language ---------- */
 
 function setUpLanguagePicker() {
@@ -906,6 +1006,7 @@ function setUpLanguagePicker() {
     saveLanguage(picker.value);
     i18n = await loadTranslator(picker.value);
     translatePage(i18n);
+    renderModules();
     renderAll();
     renderSavedJourneys();
     renderStatus();
@@ -919,6 +1020,16 @@ byId("addStop").addEventListener("click", () => {
   document.getElementById("pt-" + (places.length - 2))?.focus();
 });
 byId("search").addEventListener("click", () => searchFrom(0));
+inputById("minTransfer").addEventListener("input", () => {
+  minTransferChosenByUser = true;
+});
+byId("activeModules").addEventListener("click", () => {
+  const options = /** @type {HTMLDetailsElement} */ (
+    document.querySelector("details.opts")
+  );
+  options.open = true;
+  byId("modules").scrollIntoView({ behavior: "smooth", block: "center" });
+});
 byId("swap").addEventListener("click", () => {
   places.reverse();
   stays = stays.slice().reverse();
@@ -936,6 +1047,14 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
 function start() {
   translatePage(i18n);
   setUpLanguagePicker();
+  inputById("minTransfer").value = String(
+    suggestedMinTransfer({
+      current: 0,
+      chosenByUser: false,
+      active: activeModules,
+    }),
+  );
+  renderModules();
   inputById("date").value = addDays(
     localParts(Date.now(), HOME_TIME_ZONE).date,
     1,
