@@ -56,6 +56,10 @@
     "swap": "⇅ Inversează",
     "swapTitle": "Inversează călătoria"
   },
+  "suggest": {
+    "city": "Oraș",
+    "station": "Gară"
+  },
   "status": {
     "searching": "Se caută {{from}} → {{to}}…",
     "chooseStations": "Alege o gară din listă pentru fiecare punct al călătoriei.",

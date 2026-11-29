@@ -56,6 +56,10 @@
     "swap": "⇅ Inverser",
     "swapTitle": "Inverser le voyage"
   },
+  "suggest": {
+    "city": "Ville",
+    "station": "Gare"
+  },
   "status": {
     "searching": "Recherche {{from}} → {{to}}…",
     "chooseStations": "Choisissez une gare dans la liste pour chaque point du voyage.",

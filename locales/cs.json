@@ -57,6 +57,10 @@
     "swap": "⇅ Obrátit",
     "swapTitle": "Obrátit cestu"
   },
+  "suggest": {
+    "city": "Město",
+    "station": "Nádraží"
+  },
   "status": {
     "searching": "Hledám {{from}} → {{to}}…",
     "chooseStations": "Pro každý bod cesty vyberte stanici ze seznamu.",

@@ -104,10 +104,13 @@ test("a city with several stations can be chosen as 'all stations'", async ({
   await expect(suggestions.getByRole("option").first()).toContainText(
     "Testville (toutes gares)",
   );
+  // Each suggestion says whether it is a city or a station.
+  await expect(suggestions.getByRole("option").first()).toContainText("Ville");
   // The city's own stations come next (map search), not only those found by name.
   await expect(suggestions.getByRole("option").nth(4)).toContainText(
     "Testville West",
   );
+  await expect(suggestions.getByRole("option").nth(4)).toContainText("Gare");
   await suggestions.getByRole("option").first().click();
 
   // The full list comes from the map search: main-line stations only, platforms merged.

@@ -55,6 +55,10 @@
     "swap": "⇅ Omdraaien",
     "swapTitle": "Reis omdraaien"
   },
+  "suggest": {
+    "city": "Stad",
+    "station": "Station"
+  },
   "status": {
     "searching": "Zoeken {{from}} → {{to}}…",
     "chooseStations": "Kies voor elk punt van de reis een station uit de lijst.",

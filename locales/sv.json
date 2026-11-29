@@ -55,6 +55,10 @@
     "swap": "⇅ Vänd",
     "swapTitle": "Vänd resan"
   },
+  "suggest": {
+    "city": "Stad",
+    "station": "Station"
+  },
   "status": {
     "searching": "Söker {{from}} → {{to}}…",
     "chooseStations": "Välj en station i listan för varje punkt på resan.",

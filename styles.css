@@ -337,8 +337,22 @@ html[dir="rtl"] .input-row input {
   border-radius: 6px;
   cursor: pointer;
   display: flex;
-  justify-content: space-between;
+  align-items: center;
   gap: 8px;
+}
+.suggest li svg {
+  flex: none;
+  color: var(--muted);
+}
+.suggest li.kind-city svg {
+  color: var(--accent);
+}
+.suggest li .name {
+  flex: 1;
+  min-width: 0;
+}
+.suggest li.kind-city .name {
+  font-weight: 600;
 }
 .suggest li:hover,
 .suggest li.on {
