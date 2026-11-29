@@ -777,3 +777,9 @@ footer a {
   color: var(--muted);
   font-size: 13px;
 }
+.city-stations {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}

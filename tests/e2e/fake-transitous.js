@@ -130,3 +130,35 @@ export function geocodeResponse(url) {
     { type: "ADDRESS", id: "street", name: "Alpha Street", lat: 47, lon: 8 },
   ];
 }
+
+/**
+ * Answer for GET /api/v1/map/stops around Testville: four main-line stations (one also
+ * listed as a platform of its parent), a metro stop and a bus stop.
+ */
+export function mapStopsResponse() {
+  /**
+   * @param {string} id
+   * @param {number} importance
+   * @param {string[]} modes
+   * @param {string} [parentId]
+   */
+  const stop = (id, importance, modes, parentId) => ({
+    name: `Testville ${id}`,
+    stopId: `testville-${id}`,
+    ...(parentId ? { parentId } : {}),
+    lat: 48 + importance,
+    lon: 2,
+    tz: "Europe/Paris",
+    importance,
+    modes,
+  });
+  return [
+    stop("North", 0.9, ["LONG_DISTANCE"]),
+    stop("North platform 3", 0.2, ["LONG_DISTANCE"], "testville-North"),
+    stop("South", 0.7, ["HIGHSPEED_RAIL"]),
+    stop("East", 0.5, ["REGIONAL_RAIL"]),
+    stop("West", 0.4, ["REGIONAL_RAIL"]),
+    stop("Market", 0.3, ["SUBWAY"]),
+    stop("Bus station", 0.6, ["BUS"]),
+  ];
+}

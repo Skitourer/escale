@@ -86,6 +86,19 @@
  */
 
 /**
+ * A stop from the map/stops endpoint (MOTIS "Place").
+ * @typedef {object} MapStop
+ * @property {string} name
+ * @property {string} stopId
+ * @property {string} [parentId]
+ * @property {number} lat
+ * @property {number} lon
+ * @property {string} [tz]
+ * @property {number} [importance]
+ * @property {string[]} [modes]
+ */
+
+/**
  * @typedef {object} SearchOptions
  * @property {boolean} trainOnly
  * @property {number} minTransfer Minutes.

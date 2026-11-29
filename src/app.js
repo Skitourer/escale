@@ -1,6 +1,11 @@
 /** Escale user interface: journey form, chained search segment by segment, results. */
 
-import { ApiError, searchItineraries, searchStations } from "./api.js";
+import {
+  ApiError,
+  searchCityStations,
+  searchItineraries,
+  searchStations,
+} from "./api.js";
 import { byId, escapeHtml, inputById, toast } from "./dom.js";
 import {
   formatDay,
@@ -25,7 +30,7 @@ import {
 } from "./locale.js";
 import { createJourneyMap } from "./map.js";
 import { parseJourney } from "./journey.js";
-import { stationPairs, stationsOf } from "./cities.js";
+import { pickCityStations, stationPairs, withStations } from "./cities.js";
 import { decodeJourney, encodeJourney } from "./share.js";
 import {
   TRAVEL_MODULES,
@@ -163,6 +168,7 @@ function stationField(index) {
     close();
     invalidateFrom(Math.max(0, index - 1));
     renderMap();
+    if (chosen.stations?.length) completeCityStations(index, chosen);
   };
   const show = () => {
     close();
@@ -206,12 +212,8 @@ function stationField(index) {
           ...found.cities.map((city) => ({
             place: city,
             label: placeLabel(city),
-            detail: [
-              i18n.t("route.stationCount", { count: stationsOf(city).length }),
-              city.country,
-            ]
-              .filter(Boolean)
-              .join(" · "),
+            // The full station list is only known once chosen (map search).
+            detail: city.country ?? "",
           })),
           ...found.stations.map((match) => {
             const area =
@@ -260,7 +262,40 @@ function stationField(index) {
   });
   // Delay so that a click on a suggestion is handled before the list disappears.
   input.addEventListener("blur", () => setTimeout(close, 150));
+  if (place?.stations?.length) {
+    const list = document.createElement("small");
+    list.className = "city-stations";
+    list.innerHTML = `${i18n.html("route.stationCount", { count: place.stations.length })} · ${place.stations.map((station) => `<bdi>${escapeHtml(station.name)}</bdi>`).join(", ")}`;
+    wrapper.appendChild(list);
+  }
   return wrapper;
+}
+
+/**
+ * Replaces the provisional stations of a chosen city (from the name search) with all its
+ * main-line stations (map search). On failure the provisional ones stay: the journey can
+ * still be searched from them.
+ * @param {number} index
+ * @param {Place} city
+ */
+async function completeCityStations(index, city) {
+  try {
+    const stops = await searchCityStations({
+      lat: city.lat,
+      lon: city.lon,
+      language: i18n.language,
+    });
+    if (places[index] !== city) return;
+    places[index] = withStations(city, pickCityStations(stops));
+    invalidateFrom(Math.max(0, index - 1));
+    renderRoute();
+    renderMap();
+  } catch (error) {
+    console.warn(
+      "City stations unavailable, keeping the stations found by name",
+      error,
+    );
+  }
 }
 
 /**

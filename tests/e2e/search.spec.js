@@ -90,10 +90,12 @@ test("a city with several stations can be chosen as 'all stations'", async ({
 }) => {
   /** @type {string[]} */
   const origins = [];
+  let mapSearches = 0;
   page.on("request", (request) => {
     const url = new URL(request.url());
     if (url.pathname.endsWith("/plan"))
       origins.push(url.searchParams.get("fromPlace") ?? "");
+    if (url.pathname.endsWith("/map/stops")) mapSearches++;
   });
   await page.goto("/");
   await page.getByLabel("Gare de départ").fill("Testville");
@@ -101,13 +103,13 @@ test("a city with several stations can be chosen as 'all stations'", async ({
   await expect(suggestions.getByRole("option").first()).toContainText(
     "Testville (toutes gares)",
   );
-  await expect(suggestions.getByRole("option").first()).toContainText(
-    "3 gares",
-  );
   await suggestions.getByRole("option").first().click();
-  await expect(page.getByLabel("Gare de départ")).toHaveValue(
-    "Testville (toutes gares)",
-  );
+
+  // The full list comes from the map search: main-line stations only, platforms merged.
+  await expect(page.locator(".city-stations")).toContainText("4 gares");
+  await expect(page.locator(".city-stations")).toContainText("Testville West");
+  await expect(page.locator(".city-stations")).not.toContainText("Market");
+  expect(mapSearches).toBe(1);
 
   await page.getByRole("button", { name: "Chercher les trains" }).click();
   await expect(page.locator("#frise")).toBeVisible();
@@ -115,6 +117,7 @@ test("a city with several stations can be chosen as 'all stations'", async ({
     "testville-East",
     "testville-North",
     "testville-South",
+    "testville-West",
   ]);
   await expect(page.locator(".seg .it .stations").first()).toContainText(
     "Station testville-",

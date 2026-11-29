@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   ApiError,
+  cityStationsUrl,
   geocodeUrl,
   planUrl,
   rankStations,
@@ -78,6 +79,18 @@ describe("travel modules in the plan request", () => {
     });
     expect(url.searchParams.has("requireBikeTransport")).toBe(false);
     expect(url.searchParams.get("pedestrianProfile")).toBe("WHEELCHAIR");
+  });
+});
+
+describe("cityStationsUrl", () => {
+  it("asks for train stations in a box of about 10 km around the city", () => {
+    const url = cityStationsUrl({ lat: 48.86, lon: 2.35, language: "fr" });
+    expect(url.pathname).toBe("/api/v1/map/stops");
+    expect(Object.fromEntries(url.searchParams)).toMatchObject({
+      min: "48.7700,2.2200",
+      max: "48.9500,2.4800",
+      modes: "HIGHSPEED_RAIL,LONG_DISTANCE,NIGHT_RAIL,REGIONAL_RAIL,SUBURBAN",
+    });
   });
 });
 

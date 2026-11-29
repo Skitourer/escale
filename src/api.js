@@ -7,6 +7,12 @@ import { moduleParameters } from "./modules.js";
 const API_BASE = "https://api.transitous.org/api";
 const PLAN_PATH = "/v5/plan";
 const GEOCODE_PATH = "/v1/geocode";
+const MAP_STOPS_PATH = "/v1/map/stops";
+/**
+ * Half size of the box searched around a city, in degrees: about 10 km, enough for the
+ * stations of Paris or Berlin without reaching the next towns' main stations.
+ */
+const CITY_BOX = { lat: 0.09, lon: 0.13 };
 const MAX_SUGGESTIONS = 8;
 /** 36 hours: long enough for two night trains in one segment. */
 const MAX_TRAVEL_MINUTES = 2160;
@@ -122,4 +128,34 @@ export async function searchItineraries(request) {
   if (!response.ok) throw new ApiError("plan", response.status);
   const body = await response.json();
   return cleanItineraries(body.itineraries || []);
+}
+
+/**
+ * Stations around a city centre. The name search does not list them all (for "Paris" it
+ * only returned Est and Nord, many times over), the map search does.
+ * @param {{ lat: number, lon: number, language: string }} request
+ */
+export function cityStationsUrl({ lat, lon, language }) {
+  const url = new URL(API_BASE + MAP_STOPS_PATH);
+  url.searchParams.set(
+    "min",
+    `${(lat - CITY_BOX.lat).toFixed(4)},${(lon - CITY_BOX.lon).toFixed(4)}`,
+  );
+  url.searchParams.set(
+    "max",
+    `${(lat + CITY_BOX.lat).toFixed(4)},${(lon + CITY_BOX.lon).toFixed(4)}`,
+  );
+  url.searchParams.set("modes", TRAIN_STOP_MODES);
+  url.searchParams.set("language", language);
+  return url;
+}
+
+/**
+ * @param {Parameters<typeof cityStationsUrl>[0] & { signal?: AbortSignal }} request
+ * @returns {Promise<import("./types.js").MapStop[]>}
+ */
+export async function searchCityStations({ signal, ...request }) {
+  const response = await fetch(cityStationsUrl(request), { signal });
+  if (!response.ok) throw new ApiError("geocode", response.status);
+  return response.json();
 }

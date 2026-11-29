@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   MAX_STATION_REQUESTS,
   cityGroups,
+  pickCityStations,
   stationPairs,
   stationsOf,
+  withStations,
 } from "../../src/cities.js";
 
 /** @typedef {import("../../src/types.js").GeocodeMatch} GeocodeMatch */
@@ -162,5 +164,61 @@ describe("stationPairs", () => {
     expect(stationPairs(city(7), place("b"))).toHaveLength(
       MAX_STATION_REQUESTS,
     );
+  });
+});
+
+describe("pickCityStations", () => {
+  /**
+   * @param {string} id
+   * @param {number} importance
+   * @param {string[]} modes
+   * @param {string} [parentId]
+   * @returns {import("../../src/types.js").MapStop}
+   */
+  const stop = (id, importance, modes, parentId) => ({
+    name: id,
+    stopId: id,
+    ...(parentId ? { parentId } : {}),
+    lat: 48,
+    lon: 2,
+    importance,
+    modes,
+  });
+
+  it("keeps main-line stations, one per parent, most important first, at most 6", () => {
+    const stops = [
+      stop("north", 0.9, ["LONG_DISTANCE"]),
+      stop("north-platform", 0.95, ["LONG_DISTANCE"], "north"),
+      stop("metro", 0.99, ["SUBWAY"]),
+      ...Array.from({ length: 7 }, (_, index) =>
+        stop(`small${index}`, index / 100, ["REGIONAL_RAIL"]),
+      ),
+    ];
+    const picked = pickCityStations(stops);
+    expect(picked).toHaveLength(MAX_STATION_REQUESTS);
+    expect(picked[0].id).toBe("north-platform");
+    expect(picked.map((station) => station.id)).not.toContain("metro");
+    expect(picked.map((station) => station.id)).not.toContain("north");
+  });
+});
+
+describe("withStations", () => {
+  const city = {
+    id: "city:FR:Testville",
+    name: "Testville",
+    lat: 48,
+    lon: 2,
+    country: "FR",
+  };
+  const north = { id: "north", name: "North", lat: 48.1, lon: 2 };
+  const south = { id: "south", name: "South", lat: 47.9, lon: 2 };
+
+  it("uses the complete list when there are several stations", () => {
+    expect(withStations(city, [north, south]).stations).toEqual([north, south]);
+  });
+
+  it("falls back to the single station, or keeps the city when nothing was found", () => {
+    expect(withStations(city, [north])).toEqual({ ...north, country: "FR" });
+    expect(withStations(city, [])).toBe(city);
   });
 });

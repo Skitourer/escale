@@ -129,3 +129,49 @@ export function stationPairs(from, to) {
     destinations.map((destination) => ({ from: origin, to: destination })),
   );
 }
+
+/** @typedef {import("./types.js").MapStop} MapStop */
+
+/**
+ * Main-line stations of a city from a map/stops answer: one entry per station (platforms
+ * share a parent), most important first, at most MAX_STATION_REQUESTS.
+ * @param {MapStop[]} stops
+ * @returns {Station[]}
+ */
+export function pickCityStations(stops) {
+  /** @type {Map<string, MapStop>} */
+  const byStation = new Map();
+  for (const stop of stops) {
+    if (!(stop.modes ?? []).some((mode) => MAIN_LINE_MODES.has(mode))) continue;
+    const key = stop.parentId ?? stop.stopId;
+    const known = byStation.get(key);
+    if (!known || (stop.importance ?? 0) > (known.importance ?? 0))
+      byStation.set(key, stop);
+  }
+  return [...byStation.values()]
+    .sort((a, b) => (b.importance ?? 0) - (a.importance ?? 0))
+    .slice(0, MAX_STATION_REQUESTS)
+    .map(({ stopId, name, lat, lon, tz }) => ({
+      id: stopId,
+      name,
+      lat,
+      lon,
+      ...(tz ? { tz } : {}),
+    }));
+}
+
+/**
+ * The city with its complete station list, the single station when only one was found,
+ * or the city unchanged when the list is empty.
+ * @param {Place} city
+ * @param {Station[]} stations
+ * @returns {Place}
+ */
+export function withStations(city, stations) {
+  if (stations.length === 0) return city;
+  if (stations.length === 1) {
+    const [only] = stations;
+    return { ...only, ...(city.country ? { country: city.country } : {}) };
+  }
+  return { ...city, stations };
+}
