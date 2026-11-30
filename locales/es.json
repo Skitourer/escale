@@ -54,7 +54,7 @@
   },
   "options": {
     "title": "Opciones de búsqueda",
-    "trainOnly": "Solo tren (sin autobuses de larga distancia)",
+    "trainOnly": "Solo trenes (sin autocares)",
     "minTransfer": "Transbordo mínimo",
     "minutes": "min",
     "maxTransfers": "Transbordos máx. por tramo"
@@ -96,7 +96,7 @@
   "results": {
     "segment": "Tramo {{number}}",
     "tickets": "Billetes de {{operator}}",
-    "choiceKept": "Parada elegida: <b>{{place}}</b>, la que antes llega al siguiente punto",
+    "choiceKept": "Parada elegida: <b>{{place}}</b>, la que llega antes al siguiente punto",
     "choiceLater": "{{place}}: llega {{duration}} más tarde",
     "choiceEarlier": "{{place}}: llega {{duration}} antes",
     "choiceSame": "{{place}}: llega a la misma hora",
@@ -104,12 +104,12 @@
     "from": "{{day}} desde las {{time}}",
     "loading": "Buscando trenes…",
     "longWait": "Espera de {{duration}} en {{station}}",
-    "nightWait": "Noche en el andén en {{station}} ({{duration}} de espera)",
+    "nightWait": "Noche en el andén de {{station}} ({{duration}} de espera)",
     "stopoverHere": "Parar aquí",
     "stopover": "Parada",
     "addStopoverTitle": "Añadir {{name}} como parada",
     "nightAdded": "Noche en {{name}} añadida",
-    "walk": "A pie {{minutes}} min hasta {{station}}",
+    "walk": "{{minutes}} min a pie hasta {{station}}",
     "reservationRequired": "reserva obligatoria",
     "realTime": "tiempo real",
     "transfers_one": "{{count}} transbordo",
@@ -145,7 +145,7 @@
   },
   "saved": {
     "title": "Viajes guardados",
-    "empty": "Ningún viaje guardado. Tras una búsqueda, «Guardar este viaje» lo conserva en este dispositivo.",
+    "empty": "No hay viajes guardados. Tras una búsqueda, «Guardar este viaje» lo conserva en este dispositivo.",
     "stored": "Viaje guardado en este dispositivo",
     "failed": "No se puede guardar: almacenamiento del navegador no disponible",
     "delete": "Eliminar",
@@ -166,7 +166,7 @@
     "METRO": "Metro",
     "TRAM": "Tranvía",
     "BUS": "Autobús",
-    "COACH": "Autobús de larga distancia",
+    "COACH": "Autocar",
     "FERRY": "Ferri",
     "WALK": "A pie"
   },
