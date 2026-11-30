@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/Skitourer/escale/compare/v1.1.0...v1.1.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* Spanish wording from a native speaker's review ([#95](https://github.com/Skitourer/escale/issues/95)) ([b5da530](https://github.com/Skitourer/escale/commit/b5da53060d1ad5311945f7177ba3827caac80380))
+
 ## [1.1.0](https://github.com/Skitourer/escale/compare/v1.0.0...v1.1.0) (2026-11-29)
 
 
