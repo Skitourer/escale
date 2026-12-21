@@ -79,7 +79,7 @@
     "chooseStations": "Alege o gară din listă pentru fiecare punct al călătoriei.",
     "chooseDate": "Alege o dată de plecare.",
     "noItinerary": "Nu s-a găsit nicio legătură pe acest tronson. Încearcă altă oră, o oprire intermediară sau permite autocarele.",
-    "serviceDown": "Serviciul de orare a trenurilor nu răspunde. Verifică conexiunea și încearcă din nou.",
+    "serviceDown": "Serviciul de orare ale trenurilor nu răspunde. Verifică conexiunea și încearcă din nou.",
     "badLink": "Linkul călătoriei nu poate fi citit.",
     "welcome": "Alege gările de plecare și de sosire și pornește căutarea, apoi atinge „Oprire aici” la o gară de schimbare ca să înnoptezi sau să petreci câteva ore acolo.",
     "offlineSaved": "Offline: trenuri salvate la {{date}}. Verifică-le din nou când ai conexiune.",
