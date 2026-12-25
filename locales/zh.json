@@ -1,6 +1,6 @@
 {
   "app": {
-    "tagline": "火车通达各地，<br />按您的节奏",
+    "tagline": "火车四通八达，<br />按您的节奏",
     "description": "乘火车去任何地方，途中停留由您选择。"
   },
   "language": {
@@ -16,7 +16,7 @@
     "pickTitle": "离此点最近的车站",
     "departHere": "从这里出发",
     "arriveHere": "到达这里",
-    "stopHere": "在这里停留一晚",
+    "stopHere": "在这里过夜",
     "railways": "铁路",
     "railwaysTitle": "显示或隐藏铁路线 (OpenRailwayMap)"
   },
@@ -32,7 +32,7 @@
     "locate": "使用我的位置",
     "favoriteAdd": "添加到收藏",
     "favoriteRemove": "从收藏中移除",
-    "addChoice": "＋ 其他城市",
+    "addChoice": "＋ 另一座城市",
     "choicesOr": "或",
     "removeChoice": "移除 {{name}}",
     "choicePlaceholder": "其他可选城市"
@@ -80,7 +80,7 @@
     "serviceDown": "时刻表服务无响应。请检查网络连接后重试。",
     "badLink": "无法读取此行程链接。",
     "welcome": "选择出发站和到达站并开始搜索，然后在换乘站点击“在此停留”，即可在那里过夜或停留几个小时。",
-    "offlineSaved": "离线：列车信息保存于 {{date}}。联网后请再次核实。",
+    "offlineSaved": "离线：列车信息保存于 {{date}}。恢复联网后请重新核实。",
     "locating": "正在获取您的位置…",
     "findingStation": "正在查找最近的车站…",
     "locationDenied": "无法获取您的位置：请在浏览器中允许位置访问，或输入车站名称。",
@@ -93,8 +93,8 @@
   },
   "results": {
     "segment": "第 {{number}} 段",
-    "tickets": "在 {{operator}} 购票",
-    "choiceKept": "选定的停留地：<b>{{place}}</b>，最早到达下一站",
+    "tickets": "通过 {{operator}} 购票",
+    "choiceKept": "保留停留：<b>{{place}}</b>，到达下一站时间最早",
     "choiceLater": "{{place}}：晚到 {{duration}}",
     "choiceEarlier": "{{place}}：早到 {{duration}}",
     "choiceSame": "{{place}}：到达时间相同",
@@ -106,7 +106,7 @@
     "stopoverHere": "在此停留",
     "stopover": "停留",
     "addStopoverTitle": "将 {{name}} 添加为中途停留",
-    "nightAdded": "已添加在 {{name}} 过夜",
+    "nightAdded": "已在 {{name}} 添加过夜",
     "walk": "步行 {{minutes}} 分钟到 {{station}}",
     "reservationRequired": "须预订座位",
     "realTime": "实时",
@@ -124,10 +124,10 @@
     "save": "保存此行程",
     "share": "复制链接",
     "calendar": "添加到日历",
-    "carbon": "<b>乘火车约 {{train}} 公斤 CO₂e</b> · 飞机约 {{plane}} 公斤 · 汽车约 {{car}} 公斤",
+    "carbon": "<b>乘火车约 {{train}} 千克 CO₂e</b> · 飞机约 {{plane}} 千克 · 汽车约 {{car}} 千克",
     "carbonSource": "单人数量级估算，采用 ADEME Impact CO2 系数（法国）：在其他国家更粗略。",
     "trains_other": "<b>{{count}}</b> 趟火车",
-    "nights_other": "中途过夜 <b>{{count}}</b> 晚"
+    "nights_other": "在停留城市过夜 <b>{{count}}</b> 晚"
   },
   "share": {
     "copied": "链接已复制",
@@ -136,7 +136,7 @@
   "saved": {
     "title": "已保存的行程",
     "empty": "暂无已保存的行程。搜索后，点击“保存此行程”即可保存在此设备上。",
-    "stored": "行程已保存在此设备上",
+    "stored": "行程已保存到此设备",
     "failed": "无法保存：浏览器存储不可用",
     "delete": "删除",
     "deleteNamed": "删除 {{name}}"
@@ -187,7 +187,7 @@
     "open": "关于与致谢",
     "title": "关于 Escale",
     "transitous": "Escale 的存在要归功于 <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">Transitous</a>。Transitous 完成了最核心的工作：它汇集欧洲及其他地区交通运营商的开放时刻表，并使用 MOTIS 引擎计算每一段行程。Escale 只是其 API 的一个简单界面。",
-    "thanks": "衷心感谢 Transitous 社区以及所有发布开放交通数据的人。如需帮助，请贡献数据或在 <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">transitous.org</a> 上支持该项目。",
+    "thanks": "衷心感谢 Transitous 社区以及所有发布开放交通数据的人。欢迎贡献数据，或在 <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">transitous.org</a> 上支持该项目。",
     "map": "地图 © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a> 贡献者，使用 <a href=\"https://leafletjs.com/\" target=\"_blank\" rel=\"noopener\">Leaflet</a> 显示。铁路线：<a href=\"https://www.openrailwaymap.org/\" target=\"_blank\" rel=\"noopener\">OpenRailwayMap</a>。",
     "code": "由 <a href=\"https://github.com/Skitourer\" target=\"_blank\" rel=\"noopener\">Skitourer</a> 制作。MIT 许可证下的自由软件：<a href=\"https://github.com/Skitourer/escale\" target=\"_blank\" rel=\"noopener\">源代码</a>。",
     "translations": "除法语外的翻译由人工智能撰写，需要母语人士审校：欢迎指正。",
@@ -206,7 +206,7 @@
     "edit": "更改选项",
     "bike": {
       "label": "自行车",
-      "notice": "显示所有列车；运营商有说明时，每趟列车都会标明是否可携带自行车。自行车位通常需要预订（TGV、ICE、Intercity 等）。",
+      "notice": "显示所有列车；运营商提供数据时，每趟列车都会标明是否可携带自行车。自行车位通常需要提前预订（TGV、ICE、Intercity 等）。",
       "unsuitable": "{{train}}：不可携带自行车",
       "accepted": "所有列车均可携带自行车",
       "toCheck": "需确认是否可携带自行车：{{trains}}"
