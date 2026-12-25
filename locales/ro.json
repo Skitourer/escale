@@ -41,7 +41,7 @@
   },
   "stay": {
     "label": "Tip de oprire",
-    "night": "Noapte pe loc",
+    "night": "Înnoptare",
     "break": "Pauză de {{hours}} h",
     "fullDay": "24 h",
     "passThrough": "Doar trecere",
@@ -71,15 +71,15 @@
   "suggest": {
     "city": "Oraș",
     "station": "Gară",
-    "favorite": "Favorită",
-    "recent": "Recentă"
+    "favorite": "Din favorite",
+    "recent": "Recent"
   },
   "status": {
     "searching": "Se caută {{from}} → {{to}}…",
     "chooseStations": "Alege o gară din listă pentru fiecare punct al călătoriei.",
-    "chooseDate": "Indică o dată de plecare.",
+    "chooseDate": "Alege o dată de plecare.",
     "noItinerary": "Nu s-a găsit nicio legătură pe acest tronson. Încearcă altă oră, o oprire intermediară sau permite autocarele.",
-    "serviceDown": "Serviciul de mersul trenurilor nu răspunde. Verifică conexiunea și încearcă din nou.",
+    "serviceDown": "Serviciul de orare ale trenurilor nu răspunde. Verifică conexiunea și încearcă din nou.",
     "badLink": "Linkul călătoriei nu poate fi citit.",
     "welcome": "Alege gările de plecare și de sosire și pornește căutarea, apoi atinge „Oprire aici” la o gară de schimbare ca să înnoptezi sau să petreci câteva ore acolo.",
     "offlineSaved": "Offline: trenuri salvate la {{date}}. Verifică-le din nou când ai conexiune.",
@@ -96,7 +96,7 @@
   "results": {
     "segment": "Tronsonul {{number}}",
     "tickets": "Bilete la {{operator}}",
-    "choiceKept": "Oprire aleasă: <b>{{place}}</b>, cea mai devreme la următorul punct",
+    "choiceKept": "Oprire aleasă: <b>{{place}}</b>, cu sosirea cea mai devreme la următorul punct",
     "choiceLater": "{{place}}: sosire cu {{duration}} mai târziu",
     "choiceEarlier": "{{place}}: sosire cu {{duration}} mai devreme",
     "choiceSame": "{{place}}: aceeași oră de sosire",
@@ -131,7 +131,7 @@
     "share": "Copiază linkul",
     "calendar": "Adaugă în calendar",
     "carbon": "<b>≈ {{train}} kg CO₂e</b> cu trenul · avion ≈ {{plane}} kg · mașină ≈ {{car}} kg",
-    "carbonSource": "Ordin de mărime pentru o persoană, factori ADEME Impact CO2 (Franța): mai aproximativ în altă parte.",
+    "carbonSource": "Ordin de mărime pentru o persoană, după factorii ADEME Impact CO2 (Franța): mai puțin precis în alte țări.",
     "trains_one": "<b>{{count}}</b> tren",
     "trains_few": "<b>{{count}}</b> trenuri",
     "trains_other": "<b>{{count}}</b> de trenuri",
@@ -205,7 +205,7 @@
   },
   "footer": "Orare furnizate de <a href=\"https://transitous.org\" target=\"_blank\" rel=\"noopener\">Transitous</a> din datele deschise pe care operatorii aleg să le partajeze: pot fi deci incomplete și nu includ prețuri sau rezervări. Hartă © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>. Verifică întotdeauna călătoria la operatori înainte de a rezerva.",
   "preferences": {
-    "avoidLabel": "Evită operatori",
+    "avoidLabel": "Evită operatorii",
     "avoidPlaceholder": "Numele operatorului, apoi Enter",
     "avoidSummary": "Fără {{operators}}",
     "remove": "Nu mai evita {{operator}}",
@@ -216,10 +216,10 @@
     "edit": "Modifică opțiunile",
     "bike": {
       "label": "Bicicletă",
-      "notice": "Sunt afișate toate trenurile; fiecare arată dacă acceptă biciclete, când operatorul o declară. Locul pentru bicicletă trebuie adesea rezervat (TGV, ICE, Intercity…).",
+      "notice": "Sunt afișate toate trenurile; fiecare arată dacă acceptă biciclete, atunci când operatorul oferă această informație. Locul pentru bicicletă trebuie adesea rezervat (TGV, ICE, Intercity…).",
       "unsuitable": "{{train}}: bicicletele nu sunt acceptate",
-      "accepted": "Bicicletă acceptată în toate trenurile",
-      "toCheck": "Bicicletă de verificat pentru {{trains}}"
+      "accepted": "Bicicletele sunt acceptate în toate trenurile",
+      "toCheck": "De verificat dacă se acceptă biciclete: {{trains}}"
     },
     "wheelchair": {
       "label": "Mobilitate redusă",
@@ -227,7 +227,7 @@
       "unsuitable": "{{train}} este semnalat ca neaccesibil pentru scaun cu rotile"
     },
     "nightTrains": {
-      "label": "Trenuri de noapte de preferat",
+      "label": "Prefer trenurile de noapte",
       "notice": "Un tren de noapte este ales implicit dacă ajunge cel mult cu 3 ore după cea mai rapidă călătorie."
     }
   }
