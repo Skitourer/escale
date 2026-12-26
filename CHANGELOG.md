@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.2](https://github.com/Skitourer/escale/compare/v1.1.1...v1.1.2) (2026-12-26)
+
+
+### Bug Fixes
+
+* Romanian wording from a native speaker's review ([#102](https://github.com/Skitourer/escale/issues/102)) ([44cb80f](https://github.com/Skitourer/escale/commit/44cb80f9329c2ba68d0929905c9ba9d95b333a34))
+
 ## [1.1.1](https://github.com/Skitourer/escale/compare/v1.1.0...v1.1.1) (2026-11-30)
 
 
