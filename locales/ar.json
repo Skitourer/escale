@@ -1,6 +1,6 @@
 {
   "app": {
-    "tagline": "القطار في كل مكان،<br />على إيقاعك",
+    "tagline": "القطارات في كل مكان،<br />على إيقاعك",
     "description": "رحلات بالقطار إلى أي مكان، مع محطات التوقف التي تختارها."
   },
   "language": {
@@ -84,7 +84,7 @@
     "noItinerary": "لم يُعثر على أي رحلة في هذا المقطع. جرّب وقتًا آخر أو محطة توقف وسيطة أو اسمح بالحافلات.",
     "serviceDown": "خدمة المواعيد لا تستجيب. تحقق من الاتصال وحاول مجددًا.",
     "badLink": "تعذّرت قراءة رابط الرحلة.",
-    "welcome": "اختر محطتي المغادرة والوصول وابدأ البحث، ثم المس «توقف هنا» عند محطة تبديل لتبيت فيها أو تقضي فيها بضع ساعات.",
+    "welcome": "اختر محطتي المغادرة والوصول وابدأ البحث، ثم انقر «توقف هنا» عند محطة تبديل للمبيت فيها أو قضاء بضع ساعات.",
     "offlineSaved": "دون اتصال: قطارات محفوظة في {{date}}. تحقّق منها مجددًا عند الاتصال.",
     "locating": "جارٍ تحديد موقعك…",
     "findingStation": "جارٍ البحث عن أقرب محطة…",
@@ -99,7 +99,7 @@
   "results": {
     "segment": "المقطع {{number}}",
     "tickets": "التذاكر لدى {{operator}}",
-    "choiceKept": "التوقف المختار: <b>{{place}}</b>، الأبكر في النقطة التالية",
+    "choiceKept": "التوقف المُبقى عليه: <b>{{place}}</b>، وهو الأبكر عند النقطة التالية",
     "choiceLater": "{{place}}: الوصول بعد {{duration}}",
     "choiceEarlier": "{{place}}: الوصول قبل {{duration}}",
     "choiceSame": "{{place}}: الوقت نفسه للوصول",
@@ -112,7 +112,7 @@
     "stopover": "توقف",
     "addStopoverTitle": "إضافة {{name}} كمحطة توقف",
     "nightAdded": "أُضيفت ليلة في {{name}}",
-    "walk": "سيرًا على الأقدام {{minutes}} دقيقة حتى {{station}}",
+    "walk": "المشي {{minutes}} دقيقة إلى {{station}}",
     "reservationRequired": "الحجز إلزامي",
     "realTime": "في الوقت الفعلي",
     "transfers_zero": "بدون تبديل",
@@ -134,7 +134,7 @@
     "doorToDoor": "<b>{{duration}}</b> من الباب إلى الباب",
     "night": "ليلة",
     "break": "استراحة",
-    "nightAt": "في <b>{{place}}</b> · {{duration}} في المكان",
+    "nightAt": "في <b>{{place}}</b> · البقاء {{duration}}",
     "breakAt": "في <b>{{place}}</b> · {{duration}}",
     "save": "حفظ هذه الرحلة",
     "share": "نسخ الرابط",
@@ -171,12 +171,12 @@
     "minutes": "{{minutes}} د"
   },
   "mode": {
-    "HIGHSPEED_RAIL": "فائق السرعة",
-    "LONG_DISTANCE": "مسافات طويلة",
+    "HIGHSPEED_RAIL": "قطار فائق السرعة",
+    "LONG_DISTANCE": "قطار بين المدن",
     "NIGHT_RAIL": "قطار ليلي",
     "REGIONAL_RAIL": "إقليمي",
     "REGIONAL_FAST_RAIL": "إقليمي",
-    "SUBURBAN": "ضواحي",
+    "SUBURBAN": "قطار الضواحي",
     "SUBWAY": "مترو",
     "METRO": "مترو",
     "TRAM": "ترام",
@@ -188,7 +188,7 @@
   "trainTypes": {
     "local": "محلي",
     "rapid": "سريع",
-    "sectionRapid": "سريع جزئيًا",
+    "sectionRapid": "سريع مقطعي",
     "specialRapid": "سريع خاص",
     "rapidExpress": "إكسبريس سريع",
     "semiExpress": "شبه إكسبريس",
@@ -202,7 +202,7 @@
   "coverage": {
     "open": "البلدان المشمولة",
     "title": "البلدان المشمولة",
-    "intro": "البلدان الملوّنة لها جداول زمنية في Transitous. التغطية ليست كاملة دائمًا: بعض البلدان لا تشارك إلا جزءًا من مشغّليها، وأحيانًا النقل الحضري فقط.",
+    "intro": "البلدان الملوّنة لها جداول زمنية في Transitous. التغطية ليست كاملة دائمًا: بعض البلدان لا تنشر إلا بيانات بعض مشغّليها، وأحيانًا النقل الحضري فقط.",
     "more": "التفاصيل حسب المنطقة ومصدر البيانات على <a href=\"https://transitous.org/sources/\" target=\"_blank\" rel=\"noopener\">transitous.org</a>.",
     "updated": "حُدّثت القائمة في {{date}}.",
     "unavailable": "تعذّر تحميل قائمة البلدان.",
@@ -211,10 +211,10 @@
   "about": {
     "open": "حول التطبيق والشكر",
     "title": "حول Escale",
-    "transitous": "يوجد Escale بفضل <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">Transitous</a>. يقوم Transitous بالعمل الأساسي: فهو يجمع الجداول الزمنية المفتوحة لمشغّلي النقل في أوروبا وخارجها، ويحسب كل رحلة باستخدام محرّك MOTIS. وما Escale إلا واجهة بسيطة لواجهته البرمجية.",
+    "transitous": "قام Escale بفضل <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">Transitous</a>. يقوم Transitous بالعمل الأساسي: فهو يجمع الجداول الزمنية المفتوحة لمشغّلي النقل في أوروبا وخارجها، ويحسب كل رحلة باستخدام محرّك MOTIS. وما Escale إلا واجهة بسيطة لواجهته البرمجية.",
     "thanks": "شكر جزيل لمجتمع Transitous ولكل من ينشر بيانات نقل مفتوحة. للمساعدة، ساهم في البيانات أو ادعم المشروع على <a href=\"https://transitous.org/\" target=\"_blank\" rel=\"noopener\">transitous.org</a>.",
     "map": "الخريطة © المساهمون في <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>، معروضة باستخدام <a href=\"https://leafletjs.com/\" target=\"_blank\" rel=\"noopener\">Leaflet</a>. خطوط السكك الحديدية: <a href=\"https://www.openrailwaymap.org/\" target=\"_blank\" rel=\"noopener\">OpenRailwayMap</a>.",
-    "code": "من إعداد <a href=\"https://github.com/Skitourer\" target=\"_blank\" rel=\"noopener\">Skitourer</a>. برنامج حر بترخيص MIT: <a href=\"https://github.com/Skitourer/escale\" target=\"_blank\" rel=\"noopener\">الشيفرة المصدرية</a>.",
+    "code": "من إعداد <a href=\"https://github.com/Skitourer\" target=\"_blank\" rel=\"noopener\">Skitourer</a>. برنامج حر بترخيص MIT: <a href=\"https://github.com/Skitourer/escale\" target=\"_blank\" rel=\"noopener\">الكود المصدري</a>.",
     "translations": "كتب ذكاء اصطناعي الترجمات غير الفرنسية، وتحتاج إلى مراجعة من متحدثين أصليين: التصحيحات مرحّب بها.",
     "close": "إغلاق"
   },
@@ -224,22 +224,22 @@
     "avoidPlaceholder": "اسم المشغّل ثم Enter",
     "avoidSummary": "دون {{operators}}",
     "remove": "التوقف عن تجنّب {{operator}}",
-    "allAvoided": "كل الرحلات تمر بمشغّل متجنَّب: تُعرض جميعها."
+    "allAvoided": "كل الرحلات تستخدم مشغّلًا تتجنّبه: تُعرض جميعها."
   },
   "modules": {
     "title": "السفر مع",
     "edit": "تعديل الخيارات",
     "bike": {
       "label": "دراجة",
-      "notice": "تُعرض جميع القطارات؛ ويوضح كل قطار ما إذا كان يقبل الدراجات عندما يصرّح المشغّل بذلك. غالبًا ما يلزم حجز مكان للدراجة (TGV وICE وIntercity…).",
+      "notice": "تُعرض جميع القطارات؛ ويوضح كل قطار ما إذا كان يقبل الدراجات عندما يصرّح المشغّل بذلك. غالبًا ما يلزم الحجز، وتسري قواعد الحجم على القطارات المحلية: تحقق لدى المشغّل.",
       "unsuitable": "{{train}}: لا يُسمح بالدراجات",
       "accepted": "الدراجة مقبولة في جميع القطارات",
       "toCheck": "تحقق من قبول الدراجة في {{trains}}"
     },
     "wheelchair": {
-      "label": "حركة محدودة",
-      "notice": "تبديلات بلا درج حيث تتوفر البيانات (وهي ناقصة في بعض البلدان)؛ وأدنى مدة للتبديل 30 دقيقة. احجز المساعدة في المحطة لدى المشغّل.",
-      "unsuitable": "{{train}} مُصنَّف غير مهيأ للكراسي المتحركة"
+      "label": "ذوو الحركة المحدودة",
+      "notice": "تنقّلات دون درجات حيث تتوفر البيانات (وهي ناقصة في بعض البلدان)؛ وأدنى مدة للتبديل 30 دقيقة. احجز مساعدة المحطة لدى المشغّل.",
+      "unsuitable": "{{train}} مُصنَّف غير مهيّأ للكراسي المتحركة"
     },
     "nightTrains": {
       "label": "تفضيل قطارات الليل",
