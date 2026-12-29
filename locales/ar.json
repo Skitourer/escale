@@ -99,7 +99,7 @@
   "results": {
     "segment": "المقطع {{number}}",
     "tickets": "التذاكر لدى {{operator}}",
-    "choiceKept": "التوقف المختار: <b>{{place}}</b>، الأبكر في النقطة التالية",
+    "choiceKept": "التوقف المختار: <b>{{place}}</b>، مع أبكر وصول إلى النقطة التالية",
     "choiceLater": "{{place}}: الوصول بعد {{duration}}",
     "choiceEarlier": "{{place}}: الوصول قبل {{duration}}",
     "choiceSame": "{{place}}: الوقت نفسه للوصول",

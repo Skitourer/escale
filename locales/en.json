@@ -95,7 +95,7 @@
   "results": {
     "segment": "Segment {{number}}",
     "tickets": "Tickets from {{operator}}",
-    "choiceKept": "Stopover kept: <b>{{place}}</b>, the earliest at the next point",
+    "choiceKept": "Stopover kept: <b>{{place}}</b>, the earliest arrival at the next point",
     "choiceLater": "{{place}}: arrives {{duration}} later",
     "choiceEarlier": "{{place}}: arrives {{duration}} earlier",
     "choiceSame": "{{place}}: arrives at the same time",
@@ -204,7 +204,7 @@
     "avoidPlaceholder": "Operator name, then Enter",
     "avoidSummary": "Without {{operators}}",
     "remove": "Stop avoiding {{operator}}",
-    "allAvoided": "Every journey uses an avoided operator: they are all shown."
+    "allAvoided": "Every itinerary uses an avoided operator, so all of them are shown."
   },
   "modules": {
     "title": "Travel with",
@@ -214,7 +214,7 @@
       "notice": "All trains are shown; each says whether it takes bikes when the operator declares it. A bike space often has to be booked (TGV, ICE, Intercity…).",
       "unsuitable": "{{train}}: bikes not allowed",
       "accepted": "Bikes allowed on every train",
-      "toCheck": "Bikes to check for {{trains}}"
+      "toCheck": "Check whether bikes are allowed on {{trains}}"
     },
     "wheelchair": {
       "label": "Reduced mobility",
