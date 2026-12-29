@@ -16,7 +16,7 @@
     "pickTitle": "Najbliższa stacja od tego punktu",
     "departHere": "Wyjazd stąd",
     "arriveHere": "Przyjazd tutaj",
-    "stopHere": "Nocny postój tutaj",
+    "stopHere": "Zaplanuj tu nocleg",
     "railways": "Linie kolejowe",
     "railwaysTitle": "Pokaż lub ukryj linie kolejowe (OpenRailwayMap)"
   },
@@ -97,7 +97,7 @@
   "results": {
     "segment": "Odcinek {{number}}",
     "tickets": "Bilety: {{operator}}",
-    "choiceKept": "Wybrany postój: <b>{{place}}</b>, najwcześniej w kolejnym punkcie",
+    "choiceKept": "Wybrano postój: <b>{{place}}</b>. Dzięki temu dotrzesz do następnego punktu najwcześniej.",
     "choiceLater": "{{place}}: przyjazd {{duration}} później",
     "choiceEarlier": "{{place}}: przyjazd {{duration}} wcześniej",
     "choiceSame": "{{place}}: ta sama godzina przyjazdu",
@@ -214,7 +214,7 @@
     "avoidPlaceholder": "Nazwa przewoźnika, potem Enter",
     "avoidSummary": "Bez {{operators}}",
     "remove": "Przestań unikać {{operator}}",
-    "allAvoided": "Wszystkie połączenia korzystają z unikanego przewoźnika: wyświetlono wszystkie."
+    "allAvoided": "Każda trasa obejmuje co najmniej jednego przewoźnika, którego chcesz uniknąć. Dlatego pokazujemy wszystkie trasy."
   },
   "modules": {
     "title": "Podróżuję z",
@@ -224,11 +224,11 @@
       "notice": "Wyświetlane są wszystkie pociągi; każdy pokazuje, czy przewozi rowery, jeśli przewoźnik to deklaruje. Miejsce na rower często trzeba zarezerwować (TGV, ICE, Intercity…).",
       "unsuitable": "{{train}}: rowery niedozwolone",
       "accepted": "Rower dozwolony we wszystkich pociągach",
-      "toCheck": "Rower do sprawdzenia: {{trains}}"
+      "toCheck": "Sprawdź, czy w tych pociągach można przewozić rowery: {{trains}}"
     },
     "wheelchair": {
       "label": "Ograniczona mobilność",
-      "notice": "Przesiadki bez schodów tam, gdzie są dane (w niektórych krajach niepełne); minimalny czas przesiadki 30 min. Pomoc na stacji zamów u przewoźnika.",
+      "notice": "Jeśli dane są dostępne, wyszukujemy przesiadki bez stopni. W niektórych krajach dane są niepełne. Minimalny czas na przesiadkę wydłuża się do 30 minut. Pomoc na stacji zamów u przewoźnika.",
       "unsuitable": "{{train}} jest oznaczony jako niedostępny dla wózków"
     },
     "nightTrains": {

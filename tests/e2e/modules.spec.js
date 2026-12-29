@@ -70,7 +70,9 @@ test("bike: every train shown and flagged, refused ones avoided by default", asy
   await expect(cards).toHaveCount(2);
   await expect(cards.nth(0)).toContainText("Fast 100 : vélo non admis");
   await expect(cards.nth(1)).toHaveClass(/sel/);
-  await expect(cards.nth(1)).toContainText("Vélo à vérifier pour Local 201");
+  await expect(cards.nth(1)).toContainText(
+    "Vérifiez si les vélos sont acceptés dans Local 201",
+  );
 });
 
 test("a transfer time typed by the user is kept when reduced mobility is turned on", async ({

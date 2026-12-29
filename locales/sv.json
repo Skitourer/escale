@@ -16,7 +16,7 @@
     "pickTitle": "Närmaste station till den här punkten",
     "departHere": "Avgå härifrån",
     "arriveHere": "Ankomma hit",
-    "stopHere": "Stanna här en natt",
+    "stopHere": "Planera en övernattning här",
     "railways": "Järnvägar",
     "railwaysTitle": "Visa eller dölj järnvägslinjer (OpenRailwayMap)"
   },
@@ -95,7 +95,7 @@
   "results": {
     "segment": "Delsträcka {{number}}",
     "tickets": "Biljetter hos {{operator}}",
-    "choiceKept": "Valt uppehåll: <b>{{place}}</b>, tidigast vid nästa punkt",
+    "choiceKept": "Valt stopp: <b>{{place}}</b>. Då kommer du fram till nästa resmål så tidigt som möjligt.",
     "choiceLater": "{{place}}: ankomst {{duration}} senare",
     "choiceEarlier": "{{place}}: ankomst {{duration}} tidigare",
     "choiceSame": "{{place}}: samma ankomsttid",
@@ -204,7 +204,7 @@
     "avoidPlaceholder": "Trafikföretagets namn, sedan Enter",
     "avoidSummary": "Utan {{operators}}",
     "remove": "Sluta undvika {{operator}}",
-    "allAvoided": "Alla resor använder ett undvikt trafikföretag: alla visas."
+    "allAvoided": "Alla resor omfattar minst ett trafikföretag som du vill undvika. Därför visas alla resor."
   },
   "modules": {
     "title": "Resa med",
@@ -214,11 +214,11 @@
       "notice": "Alla tåg visas; vid varje tåg anges om cyklar får följa med när trafikföretaget uppger det. Cykelplats måste ofta bokas (TGV, ICE, Intercity…).",
       "unsuitable": "{{train}}: cyklar ej tillåtna",
       "accepted": "Cykel tillåten på alla tåg",
-      "toCheck": "Cykel att kontrollera för {{trains}}"
+      "toCheck": "Kontrollera om du får ta med cykeln på följande tåg: {{trains}}"
     },
     "wheelchair": {
       "label": "Nedsatt rörlighet",
-      "notice": "Byten utan trappor där data finns (ofullständiga i vissa länder); minsta bytestid satt till 30 min. Boka assistans på stationen hos trafikföretaget.",
+      "notice": "När det finns uppgifter söker vi efter byten utan trappsteg. I vissa länder är uppgifterna ofullständiga. Minsta bytestid höjs till 30 minuter. Boka assistans på stationen hos trafikföretaget.",
       "unsuitable": "{{train}} är markerat som ej rullstolsanpassat"
     },
     "nightTrains": {
