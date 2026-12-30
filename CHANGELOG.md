@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.3](https://github.com/Skitourer/escale/compare/v1.1.2...v1.1.3) (2026-12-30)
+
+
+### Bug Fixes
+
+* **i18n:** Arabic wording from a native speaker's review ([#107](https://github.com/Skitourer/escale/issues/107)) ([f6664a0](https://github.com/Skitourer/escale/commit/f6664a0d2613000d26d159b48f5715e87b942412))
+* **i18n:** clearer stopover choice, bike and avoided-operator messages ([#108](https://github.com/Skitourer/escale/issues/108)) ([7dc0bc3](https://github.com/Skitourer/escale/commit/7dc0bc36ab8e1d70d359d8005f8287ca9d6dbddb))
+
 ## [1.1.2](https://github.com/Skitourer/escale/compare/v1.1.1...v1.1.2) (2026-12-26)
 
 
