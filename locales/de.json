@@ -1,6 +1,6 @@
 {
   "app": {
-    "tagline": "Zug fahren überall,<br />in Ihrem Tempo",
+    "tagline": "Überall mit dem Zug<br />in Ihrem Tempo",
     "description": "Zugreisen überallhin, mit den Zwischenstopps Ihrer Wahl."
   },
   "language": {
@@ -16,7 +16,7 @@
     "pickTitle": "Nächster Bahnhof zu diesem Punkt",
     "departHere": "Von hier abfahren",
     "arriveHere": "Hier ankommen",
-    "stopHere": "Hier eine Nacht Halt machen",
+    "stopHere": "Hier eine Übernachtung einplanen",
     "railways": "Bahnstrecken",
     "railwaysTitle": "Bahnstrecken ein- oder ausblenden (OpenRailwayMap)"
   },
@@ -95,7 +95,7 @@
   "results": {
     "segment": "Teilstrecke {{number}}",
     "tickets": "Tickets bei {{operator}}",
-    "choiceKept": "Gewählter Zwischenstopp: <b>{{place}}</b>, am frühesten am nächsten Punkt",
+    "choiceKept": "Zwischenstopp in <b>{{place}}</b> gewählt. So erreichen Sie das nächste Ziel am frühesten.",
     "choiceLater": "{{place}}: Ankunft {{duration}} später",
     "choiceEarlier": "{{place}}: Ankunft {{duration}} früher",
     "choiceSame": "{{place}}: gleiche Ankunftszeit",
@@ -204,7 +204,7 @@
     "avoidPlaceholder": "Name des Unternehmens, dann Enter",
     "avoidSummary": "Ohne {{operators}}",
     "remove": "{{operator}} nicht mehr meiden",
-    "allAvoided": "Alle Verbindungen nutzen ein gemiedenes Unternehmen: Sie werden alle angezeigt."
+    "allAvoided": "Alle Verbindungen enthalten mindestens einen ausgeschlossenen Anbieter. Deshalb werden alle Verbindungen angezeigt."
   },
   "modules": {
     "title": "Unterwegs mit",
@@ -214,11 +214,11 @@
       "notice": "Alle Züge werden angezeigt; jeder gibt an, ob Fahrräder mitfahren dürfen, wenn das Verkehrsunternehmen es angibt. Ein Fahrradstellplatz muss oft reserviert werden (TGV, ICE, IC…).",
       "unsuitable": "{{train}}: keine Fahrradmitnahme",
       "accepted": "Fahrradmitnahme in allen Zügen",
-      "toCheck": "Fahrradmitnahme prüfen für {{trains}}"
+      "toCheck": "Fahrradmitnahme bei folgenden Zügen prüfen: {{trains}}"
     },
     "wheelchair": {
       "label": "Eingeschränkte Mobilität",
-      "notice": "Stufenfreie Umstiege, soweit Daten vorliegen (in manchen Ländern lückenhaft); Mindestumsteigezeit auf 30 Min. erhöht. Hilfe am Bahnhof beim Verkehrsunternehmen anmelden.",
+      "notice": "Wenn Daten vorliegen, werden stufenfreie Umstiege berücksichtigt. In manchen Ländern sind die Angaben unvollständig. Die Mindestumsteigezeit steigt auf 30 Minuten. Buchen Sie die Hilfe am Bahnhof beim Verkehrsunternehmen.",
       "unsuitable": "{{train}} ist als nicht rollstuhlgerecht gekennzeichnet"
     },
     "nightTrains": {

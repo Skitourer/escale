@@ -97,7 +97,7 @@
   "results": {
     "segment": "Úsek {{number}}",
     "tickets": "Jízdenky: {{operator}}",
-    "choiceKept": "Zvolená zastávka: <b>{{place}}</b>, nejdříve v dalším bodě",
+    "choiceKept": "Zvolená zastávka: <b>{{place}}</b>, s nejdřívějším příjezdem do dalšího bodu",
     "choiceLater": "{{place}}: příjezd o {{duration}} později",
     "choiceEarlier": "{{place}}: příjezd o {{duration}} dříve",
     "choiceSame": "{{place}}: stejný čas příjezdu",
@@ -224,7 +224,7 @@
       "notice": "Zobrazují se všechny vlaky; u každého je uvedeno, zda přepravuje kola, pokud to dopravce uvádí. Místo pro kolo je často nutné rezervovat (TGV, ICE, Intercity…).",
       "unsuitable": "{{train}}: přeprava kol není povolena",
       "accepted": "Kolo povoleno ve všech vlacích",
-      "toCheck": "Kolo ověřit u {{trains}}"
+      "toCheck": "Ověřte, zda lze vzít kolo do vlaků: {{trains}}"
     },
     "wheelchair": {
       "label": "Omezená pohyblivost",

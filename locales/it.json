@@ -96,7 +96,7 @@
   "results": {
     "segment": "Tratta {{number}}",
     "tickets": "Biglietti di {{operator}}",
-    "choiceKept": "Tappa scelta: <b>{{place}}</b>, la prima ad arrivare al punto successivo",
+    "choiceKept": "Tappa scelta: <b>{{place}}</b>. Così arrivi prima alla tappa successiva.",
     "choiceLater": "{{place}}: arrivo {{duration}} più tardi",
     "choiceEarlier": "{{place}}: arrivo {{duration}} prima",
     "choiceSame": "{{place}}: stesso orario di arrivo",
@@ -209,7 +209,7 @@
     "avoidPlaceholder": "Nome dell'operatore, poi Invio",
     "avoidSummary": "Senza {{operators}}",
     "remove": "Non evitare più {{operator}}",
-    "allAvoided": "Tutti i viaggi usano un operatore evitato: sono mostrati tutti."
+    "allAvoided": "Tutti gli itinerari includono almeno un operatore che vuoi evitare. Per questo li mostriamo tutti."
   },
   "modules": {
     "title": "Viaggiare con",
@@ -219,11 +219,11 @@
       "notice": "Sono proposti tutti i treni; ciascuno indica se accetta biciclette quando l'operatore lo dichiara. Il posto bici spesso va prenotato (TGV, ICE, Intercity…).",
       "unsuitable": "{{train}}: bici non ammessa",
       "accepted": "Bici ammessa su tutti i treni",
-      "toCheck": "Bici da verificare per {{trains}}"
+      "toCheck": "Verifica se puoi portare la bici su questi treni: {{trains}}"
     },
     "wheelchair": {
       "label": "Mobilità ridotta",
-      "notice": "Cambi senza gradini quando i dati esistono (in alcuni paesi sono incompleti); tempo minimo di cambio portato a 30 min. Prenota l'assistenza in stazione presso l'operatore.",
+      "notice": "Se sono disponibili dati, vengono selezionati cambi senza gradini. In alcuni Paesi i dati sono incompleti. Il tempo minimo per il cambio sale a 30 minuti. Prenota l’assistenza in stazione con il gestore del servizio.",
       "unsuitable": "{{train}} risulta non accessibile in sedia a rotelle"
     },
     "nightTrains": {

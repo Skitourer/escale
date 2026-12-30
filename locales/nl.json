@@ -16,7 +16,7 @@
     "pickTitle": "Dichtstbijzijnde station bij dit punt",
     "departHere": "Hier vertrekken",
     "arriveHere": "Hier aankomen",
-    "stopHere": "Hier een nacht stoppen",
+    "stopHere": "Plan hier een overnachting",
     "railways": "Spoorlijnen",
     "railwaysTitle": "Spoorlijnen tonen of verbergen (OpenRailwayMap)"
   },
@@ -95,7 +95,7 @@
   "results": {
     "segment": "Deeltraject {{number}}",
     "tickets": "Tickets bij {{operator}}",
-    "choiceKept": "Gekozen tussenstop: <b>{{place}}</b>, het vroegst bij het volgende punt",
+    "choiceKept": "Tussenstop in <b>{{place}}</b> gekozen. Zo kom je het vroegst aan op de volgende bestemming.",
     "choiceLater": "{{place}}: aankomst {{duration}} later",
     "choiceEarlier": "{{place}}: aankomst {{duration}} eerder",
     "choiceSame": "{{place}}: zelfde aankomsttijd",
@@ -204,7 +204,7 @@
     "avoidPlaceholder": "Naam van de vervoerder, dan Enter",
     "avoidSummary": "Zonder {{operators}}",
     "remove": "{{operator}} niet meer vermijden",
-    "allAvoided": "Alle reizen gebruiken een vermeden vervoerder: ze worden allemaal getoond."
+    "allAvoided": "Elke reis gaat met minstens één vervoerder die je wilt vermijden. Daarom zie je alle reizen."
   },
   "modules": {
     "title": "Reizen met",
@@ -214,11 +214,11 @@
       "notice": "Alle treinen worden getoond; bij elke trein staat of fietsen mee mogen als de vervoerder dat opgeeft. Een fietsplaats moet vaak gereserveerd worden (TGV, ICE, Intercity…).",
       "unsuitable": "{{train}}: geen fietsen toegestaan",
       "accepted": "Fiets toegestaan in alle treinen",
-      "toCheck": "Fiets nog te controleren voor {{trains}}"
+      "toCheck": "Controleer of je fiets mee mag in deze treinen: {{trains}}"
     },
     "wheelchair": {
       "label": "Beperkte mobiliteit",
-      "notice": "Overstappen zonder trappen waar gegevens bestaan (in sommige landen onvolledig); minimale overstaptijd 30 min. Reserveer reisassistentie bij de vervoerder.",
+      "notice": "Als er gegevens beschikbaar zijn, wordt er gezocht naar overstappen zonder trappen of treden. In sommige landen zijn de gegevens onvolledig. De minimale overstaptijd gaat omhoog naar 30 minuten. Boek assistentie op het station bij de vervoerder.",
       "unsuitable": "{{train}} staat aangegeven als niet rolstoeltoegankelijk"
     },
     "nightTrains": {

@@ -96,7 +96,7 @@
   "results": {
     "segment": "Tronçon {{number}}",
     "tickets": "Billets chez {{operator}}",
-    "choiceKept": "Étape retenue : <b>{{place}}</b>, la plus tôt au point suivant",
+    "choiceKept": "Étape retenue : <b>{{place}}</b>, l'arrivée la plus tôt au point suivant",
     "choiceLater": "{{place}} : arrivée {{duration}} plus tard",
     "choiceEarlier": "{{place}} : arrivée {{duration}} plus tôt",
     "choiceSame": "{{place}} : même heure d'arrivée",
@@ -209,7 +209,7 @@
     "avoidPlaceholder": "Nom d'opérateur, puis Entrée",
     "avoidSummary": "Sans {{operators}}",
     "remove": "Ne plus éviter {{operator}}",
-    "allAvoided": "Tous les trajets passent par un opérateur évité : ils sont tous affichés."
+    "allAvoided": "Tous les trajets passent par un opérateur évité : ils sont donc tous affichés."
   },
   "modules": {
     "title": "Voyager avec",
@@ -219,7 +219,7 @@
       "notice": "Tous les trains sont proposés ; chacun indique s'il accepte les vélos quand l'opérateur le déclare. La place vélo est souvent à réserver (TGV, ICE, Intercités…).",
       "unsuitable": "{{train}} : vélo non admis",
       "accepted": "Vélo accepté dans tous les trains",
-      "toCheck": "Vélo à vérifier pour {{trains}}"
+      "toCheck": "Vérifiez si les vélos sont acceptés dans {{trains}}"
     },
     "wheelchair": {
       "label": "Mobilité réduite",
